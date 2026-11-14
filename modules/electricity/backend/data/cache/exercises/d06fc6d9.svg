@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420"
+     shape-rendering="geometricPrecision">
+  <style>
+    * { font-family: "DejaVu Sans", "Noto Sans CJK", Arial, sans-serif; }
+    .wire { stroke:#000; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+    .thin { stroke-width:2; }
+    .lbl { font-size:14px; fill:#000; }
+    .note { font-size:12px; fill:#555; }
+  </style>
+<rect x="110" y="100" width="580" height="220" class="wire"/>
+<line x1="392" y1="302" x2="392" y2="338" stroke="#000" stroke-width="2"/>
+<line x1="408" y1="292" x2="408" y2="348" stroke="#000" stroke-width="2"/>
+<text x="414" y="286" font-size="12" fill="#000">+</text>
+<text x="380" y="296" font-size="12" fill="#000">-</text>
+<circle cx="200" cy="100" r="18" fill="none" stroke="#000" stroke-width="2"/>
+<line x1="164" y1="100" x2="182" y2="100" stroke="#000" stroke-width="2"/>
+<line x1="218" y1="100" x2="236" y2="100" stroke="#000" stroke-width="2"/>
+<path d="M 188,94 L 192,106 L 196,94 L 200,106 L 204,94 L 208,106 L 212,94" stroke="#000" stroke-width="2" fill="none"/>
+<text x="195" y="92" font-size="14" fill="#000">A</text>
+<text x="188" y="124" font-size="12" fill="#555">10Ω</text>
+<text x="226" y="72" font-size="12" fill="#e74c3c">↑77%</text>
+<line x1="430" y1="100" x2="430" y2="200" class="wire"/>
+<line x1="610" y1="100" x2="610" y2="200" class="wire"/>
+<line x1="430" y1="130" x2="450" y2="130" class="wire"/>
+<line x1="450" y1="130" x2="460" y2="114" class="wire"/>
+<line x1="466" y1="130" x2="486" y2="130" class="wire"/>
+<circle cx="548" cy="130" r="18" fill="none" stroke="#000" stroke-width="2"/>
+<line x1="512" y1="130" x2="530" y2="130" stroke="#000" stroke-width="2"/>
+<line x1="566" y1="130" x2="584" y2="130" stroke="#000" stroke-width="2"/>
+<path d="M 536,124 L 540,136 L 544,124 L 548,136 L 552,124 L 556,136 L 560,124" stroke="#000" stroke-width="2" fill="none"/>
+<text x="543" y="122" font-size="14" fill="#000">B</text>
+<text x="536" y="154" font-size="12" fill="#555">10Ω</text>
+<text x="574" y="102" font-size="12" fill="#3498db">↓55%</text>
+<line x1="486" y1="130" x2="530" y2="130" class="wire"/>
+<line x1="566" y1="130" x2="610" y2="130" class="wire"/>
+<line x1="430" y1="190" x2="450" y2="190" class="wire"/>
+<line x1="450" y1="190" x2="460" y2="174" class="wire"/>
+<line x1="466" y1="190" x2="486" y2="190" class="wire"/>
+<circle cx="548" cy="190" r="18" fill="none" stroke="#000" stroke-width="2"/>
+<line x1="512" y1="190" x2="530" y2="190" stroke="#000" stroke-width="2"/>
+<line x1="566" y1="190" x2="584" y2="190" stroke="#000" stroke-width="2"/>
+<path d="M 536,184 L 540,196 L 544,184 L 548,196 L 552,184 L 556,196 L 560,184" stroke="#000" stroke-width="2" fill="none"/>
+<text x="543" y="182" font-size="14" fill="#000">C</text>
+<text x="536" y="214" font-size="12" fill="#555">10Ω</text>
+<text x="574" y="162" font-size="12" fill="#e74c3c">↑</text>
+<line x1="486" y1="190" x2="530" y2="190" class="wire"/>
+<line x1="566" y1="190" x2="610" y2="190" class="wire"/>
+<circle cx="520" cy="190" r="18" fill="none" stroke="#000" stroke-width="2"/>
+<line x1="484" y1="190" x2="502" y2="190" stroke="#000" stroke-width="2"/>
+<line x1="538" y1="190" x2="556" y2="190" stroke="#000" stroke-width="2"/>
+<path d="M 508,184 L 512,196 L 516,184 L 520,196 L 524,184 L 528,196 L 532,184" stroke="#000" stroke-width="2" fill="none"/>
+<text x="515" y="182" font-size="14" fill="#000">B</text>
+<text x="508" y="214" font-size="12" fill="#555">10Ω</text>
+<text x="546" y="162" font-size="12" fill="#3498db">↓55%</text>
+<line x1="430" y1="190" x2="502" y2="190" class="wire"/>
+<line x1="538" y1="190" x2="610" y2="190" class="wire"/>
+<circle cx="520" cy="190" r="18" fill="none" stroke="#000" stroke-width="2"/>
+<line x1="484" y1="190" x2="502" y2="190" stroke="#000" stroke-width="2"/>
+<line x1="538" y1="190" x2="556" y2="190" stroke="#000" stroke-width="2"/>
+<path d="M 508,184 L 512,196 L 516,184 L 520,196 L 524,184 L 528,196 L 532,184" stroke="#000" stroke-width="2" fill="none"/>
+<text x="515" y="182" font-size="14" fill="#000">C</text>
+<text x="508" y="214" font-size="12" fill="#555">10Ω</text>
+<text x="546" y="162" font-size="12" fill="#e74c3c">↑</text>
+<line x1="430" y1="190" x2="502" y2="190" class="wire"/>
+<line x1="538" y1="190" x2="610" y2="190" class="wire"/>
+</svg>

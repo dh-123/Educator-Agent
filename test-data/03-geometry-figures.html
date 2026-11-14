@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>03 几何与函数图形</title>
+    <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+    <link rel="stylesheet" href="assets/sheet.css" />
+    <script defer src="vendor/katex/katex.min.js"></script>
+    <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+    <script defer src="assets/render.js"></script>
+  </head>
+  <body>
+    <!-- 测试点：题干中的图形占位符 {{figure:f1}}、{{figure:f2}}；图形在文字右侧 / 文字下方；bbox 是否大致框住图形 -->
+    <div class="paper">
+      <h1>初二数学 几何与函数</h1>
+      <p class="subtitle">一、选择题</p>
+
+      <div class="q">
+        <div class="with-figure">
+          <div class="text">
+            <div>
+              7. 如图，在 $\triangle ABC$ 中，$AB=AC$，$D$ 是 $BC$ 的中点，连接 $AD$。若 $\angle BAD=35^{\circ}$，则
+              $\angle C$ 的度数为（　　）
+            </div>
+            <div class="opts-2x2">
+              <span>A. $35^{\circ}$</span>
+              <span>B. $45^{\circ}$</span>
+              <span>C. $55^{\circ}$</span>
+              <span>D. $65^{\circ}$</span>
+            </div>
+          </div>
+          <div>
+            <svg class="figure" width="220" height="190" viewBox="0 0 220 190" aria-label="三角形 ABC">
+              <g stroke="#111" stroke-width="1.6" fill="none">
+                <polygon points="110,20 20,165 200,165" />
+                <line x1="110" y1="20" x2="110" y2="165" />
+                <polyline points="110,155 120,155 120,165" stroke-width="1" />
+              </g>
+              <text x="104" y="14">A</text>
+              <text x="4" y="178">B</text>
+              <text x="204" y="178">C</text>
+              <text x="105" y="184">D</text>
+            </svg>
+            <p class="figure-caption">（第 7 题图）</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="q">
+        <div>8. 二次函数 $y=ax^{2}+bx+c$ 的图象如图所示，则下列结论正确的是（　　）</div>
+        <svg class="figure" width="220" height="170" viewBox="0 0 220 170" aria-label="开口向下的抛物线">
+          <g stroke="#111" stroke-width="1.4" fill="none">
+            <!-- 坐标轴 -->
+            <line x1="10" y1="115" x2="205" y2="115" />
+            <polyline points="198,111 205,115 198,119" />
+            <line x1="80" y1="160" x2="80" y2="8" />
+            <polyline points="76,15 80,8 84,15" />
+            <!-- 抛物线：开口向下，顶点在 y 轴右侧，与 y 轴交于正半轴 -->
+            <path d="M 40 160 Q 110 -60 180 160" stroke-width="1.8" />
+            <!-- 对称轴 -->
+            <line x1="110" y1="50" x2="110" y2="115" stroke-dasharray="4 3" stroke-width="1" />
+          </g>
+          <text x="208" y="128">x</text>
+          <text x="86" y="16">y</text>
+          <text x="66" y="130">O</text>
+        </svg>
+        <p class="figure-caption">（第 8 题图）</p>
+        <div class="opts-row">
+          <span>A. $a&gt;0$</span>
+          <span>B. $c&lt;0$</span>
+          <span>C. $b^{2}-4ac&lt;0$</span>
+          <span>D. $abc&lt;0$</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

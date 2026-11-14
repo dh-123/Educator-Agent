@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CircuTutor Expert Review</title>
+  <style>
+    body { font-family:'Segoe UI', Tahoma, sans-serif; background:#eef3f1; margin:0; color:#24313a; }
+    .shell { max-width:1280px; margin:0 auto; padding:24px; }
+    .topbar { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:14px; }
+    h1 { margin:0 0 6px; font-size:27px; color:#22313f; }
+    .meta { color:#60717d; font-size:13px; line-height:1.6; }
+    .expert-switch { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    select, textarea { border:1px solid #cfd9d4; border-radius:6px; padding:8px 10px; font:inherit; background:white; }
+    .layout { display:grid; grid-template-columns:300px minmax(0, 1fr); gap:16px; align-items:start; }
+    .panel { background:white; border:1px solid #dfe7e3; border-radius:8px; box-shadow:0 6px 18px rgba(35,49,63,.07); }
+    .side { position:sticky; top:16px; max-height:calc(100vh - 32px); overflow:auto; }
+    .side-head { padding:14px 14px 10px; border-bottom:1px solid #e3ebe7; }
+    .progress { font-weight:700; color:#2e7d52; }
+    .case-list { display:flex; flex-direction:column; }
+    .case-btn { border:0; border-bottom:1px solid #edf2ef; background:white; padding:11px 12px; text-align:left; cursor:pointer; color:#24313a; }
+    .case-btn:hover { background:#f5faf7; }
+    .case-btn.active { background:#e9f5f9; border-left:4px solid #2f80aa; padding-left:8px; }
+    .case-btn.saved::after { content:'Saved'; float:right; color:#2e7d52; font-size:11px; font-weight:700; }
+    .case-title { font-weight:700; font-size:13px; margin-bottom:3px; }
+    .case-sub { font-size:12px; color:#60717d; }
+    .content { padding:18px; }
+    .case-meta { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    .pill { background:#eef3f1; color:#40515d; border-radius:999px; padding:5px 9px; font-size:12px; font-weight:700; }
+    .section { border-top:1px solid #e3ebe7; padding-top:14px; margin-top:14px; }
+    .section h2 { margin:0 0 8px; font-size:18px; color:#22313f; }
+    .section h3 { margin:10px 0 6px; font-size:14px; color:#40515d; }
+    .text { line-height:1.58; font-size:14px; color:#31424d; white-space:pre-wrap; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .fact { background:#fbfdfc; border:1px solid #e3ebe7; border-radius:8px; padding:12px; }
+    .answer { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .answer .wrong { border-color:#f0c7c7; background:#fff8f8; }
+    .answer .right { border-color:#b9dfc8; background:#f5fcf8; }
+    .ratings { display:grid; gap:12px; }
+    .rating-row { border:1px solid #e3ebe7; border-radius:8px; padding:12px; background:#fbfdfc; }
+    .rating-title { font-weight:700; margin-bottom:8px; color:#22313f; }
+    .scale { display:flex; flex-wrap:wrap; gap:8px; }
+    .scale label { border:1px solid #cfd9d4; border-radius:6px; padding:7px 9px; cursor:pointer; background:white; min-width:36px; text-align:center; }
+    .scale input { margin-right:4px; }
+    textarea { width:100%; min-height:82px; box-sizing:border-box; resize:vertical; }
+    .actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:14px; }
+    button.primary, a.btn { background:#2f80aa; color:white; border:0; border-radius:6px; padding:10px 14px; cursor:pointer; font-weight:700; text-decoration:none; }
+    button.primary:hover, a.btn:hover { background:#256b90; }
+    button.secondary { background:#60717d; color:white; border:0; border-radius:6px; padding:10px 14px; cursor:pointer; font-weight:700; }
+    .status { min-height:20px; color:#2e7d52; font-weight:700; font-size:13px; }
+    .warning { color:#8a5b00; font-size:13px; }
+    .empty { padding:24px; color:#60717d; }
+    @media (max-width: 900px) { .layout, .two-col, .answer { grid-template-columns:1fr; } .side { position:static; max-height:none; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="topbar">
+      <div>
+        <h1>CircuTutor Expert Review</h1>
+        <div class="meta">Expert {{ expert_id }} · {{ progress.done }}/{{ progress.total }} cases saved · Scores use a 1-5 scale</div>
+      </div>
+      <div class="expert-switch">
+        <label for="expertSelect">Expert</label>
+        <select id="expertSelect">
+          <option value="phy01" {% if expert_id == 'phy01' %}selected{% endif %}>phy01</option>
+          <option value="phy02" {% if expert_id == 'phy02' %}selected{% endif %}>phy02</option>
+          <option value="phy03" {% if expert_id == 'phy03' %}selected{% endif %}>phy03</option>
+        </select>
+        <a class="btn" href="/expert_review?expert_id={{ expert_id }}">Reload</a>
+      </div>
+    </div>
+
+    {% if not cases %}
+    <section class="panel empty">No expert cases found. Generate <code>outputs/expert_review/expert_case_packet.csv</code> first.</section>
+    {% else %}
+    <div class="layout">
+      <aside class="panel side">
+        <div class="side-head">
+          <div class="progress" id="progressText">{{ progress.done }}/{{ progress.total }} saved</div>
+          <div class="meta">Select a case, review the material, then save ratings.</div>
+        </div>
+        <div class="case-list" id="caseList"></div>
+      </aside>
+
+      <section class="panel content">
+        <div class="case-meta" id="caseMeta"></div>
+        <section class="section" style="border-top:0;padding-top:0;margin-top:0">
+          <h2 id="taskTitle"></h2>
+          <div class="text" id="taskStem"></div>
+        </section>
+
+        <section class="section answer">
+          <div class="fact wrong">
+            <h3>Student Answer</h3>
+            <div class="text" id="studentAnswer"></div>
+          </div>
+          <div class="fact right">
+            <h3>Correct Answer</h3>
+            <div class="text" id="correctAnswer"></div>
+          </div>
+        </section>
+
+        <section class="section two-col">
+          <div class="fact">
+            <h3>Before Physics</h3>
+            <div class="text" id="beforePhysics"></div>
+          </div>
+          <div class="fact">
+            <h3>After Physics</h3>
+            <div class="text" id="afterPhysics"></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>System Feedback</h2>
+          <h3>Comparison Explanation</h3>
+          <div class="text" id="comparisonExplanation"></div>
+          <h3>Diagnosis</h3>
+          <div class="text" id="diagnosisText"></div>
+          <h3>Causal Chain</h3>
+          <div class="text" id="causalChain"></div>
+        </section>
+
+        <section class="section">
+          <h2>Follow-up Exercise</h2>
+          <div class="text" id="followupText"></div>
+          <div class="warning" id="followupWarning"></div>
+        </section>
+
+        <section class="section">
+          <h2>Ratings</h2>
+          <div class="ratings" id="ratingsBox"></div>
+          <label for="comments" class="rating-title" style="display:block;margin-top:12px">Comments</label>
+          <textarea id="comments" placeholder="Optional comments for this case"></textarea>
+          <div class="actions">
+            <button class="primary" id="saveBtn" type="button">Save Rating</button>
+            <button class="secondary" id="prevBtn" type="button">Previous</button>
+            <button class="secondary" id="nextBtn" type="button">Next</button>
+            <span class="status" id="saveStatus"></span>
+          </div>
+        </section>
+      </section>
+    </div>
+    {% endif %}
+  </main>
+
+  <script>
+    const CASES = {{ cases_json|safe }};
+    const RATINGS = {{ ratings_json|safe }};
+    const expertId = {{ expert_id|tojson }};
+    const dims = [
+      { key: 'physical_correctness', label: 'Physical correctness', help: 'Circuit physics, power/current/brightness evidence are correct.' },
+      { key: 'diagnostic_accuracy', label: 'Diagnostic accuracy', help: 'Diagnosis matches the student error.' },
+      { key: 'clarity', label: 'Clarity', help: 'Feedback is understandable for a learner.' },
+      { key: 'causal_completeness', label: 'Causal completeness', help: 'Causal chain is complete and coherent.' },
+      { key: 'remedial_relevance', label: 'Remedial relevance', help: 'Follow-up exercise targets the misconception.' },
+    ];
+    let currentIndex = 0;
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+
+    function isSaved(caseRow) {
+      return !!RATINGS[caseRow.case_id];
+    }
+
+    function renderCaseList() {
+      const box = document.getElementById('caseList');
+      if (!box) return;
+      box.innerHTML = CASES.map((c, i) => `
+        <button type="button" class="case-btn ${i === currentIndex ? 'active' : ''} ${isSaved(c) ? 'saved' : ''}" data-index="${i}">
+          <div class="case-title">${escapeHtml(c.review_case_id)} · ${escapeHtml(c.qid)} · ${escapeHtml(c.diagnosis_code)}</div>
+          <div class="case-sub">${escapeHtml(c.student_choice)} → ${escapeHtml(c.correct_choice)} · ${c.remedial_relevance_applicable === 'yes' ? 'follow-up' : 'no follow-up'}</div>
+        </button>`).join('');
+      box.querySelectorAll('.case-btn').forEach(btn => {
+        btn.onclick = () => { currentIndex = Number(btn.dataset.index); renderCurrentCase(); };
+      });
+    }
+
+    function ratingValue(name) {
+      const picked = document.querySelector(`input[name="${name}"]:checked`);
+      return picked ? picked.value : '';
+    }
+
+    function setRating(name, value) {
+      document.querySelectorAll(`input[name="${name}"]`).forEach(input => { input.checked = String(input.value) === String(value); });
+    }
+
+    function renderRatings(caseRow, saved) {
+      const box = document.getElementById('ratingsBox');
+      box.innerHTML = dims.map(dim => {
+        const allowNa = dim.key === 'remedial_relevance' && caseRow.remedial_relevance_applicable !== 'yes';
+        const radios = [1,2,3,4,5].map(v => `<label><input type="radio" name="${dim.key}" value="${v}"> ${v}</label>`).join('') +
+          (allowNa ? `<label><input type="radio" name="${dim.key}" value=""> N/A</label>` : '');
+        return `<div class="rating-row">
+          <div class="rating-title">${escapeHtml(dim.label)}</div>
+          <div class="meta">${escapeHtml(dim.help)}</div>
+          <div class="scale">${radios}</div>
+        </div>`;
+      }).join('');
+      dims.forEach(dim => {
+        if (saved && saved[dim.key] !== undefined) setRating(dim.key, saved[dim.key]);
+      });
+      document.getElementById('comments').value = saved?.comments || '';
+    }
+
+    function renderCurrentCase() {
+      const c = CASES[currentIndex];
+      const saved = RATINGS[c.case_id] || null;
+      document.getElementById('caseMeta').innerHTML = [
+        c.review_case_id, c.case_id, c.participant_id, c.session_id, c.qid, `attempt ${c.attempt_index}`, c.diagnosis_code
+      ].map(v => `<span class="pill">${escapeHtml(v)}</span>`).join('');
+      document.getElementById('taskTitle').textContent = c.task_title || c.qid;
+      document.getElementById('taskStem').textContent = c.task_stem || '';
+      document.getElementById('studentAnswer').textContent = `${c.student_choice}. ${c.student_answer_text}`;
+      document.getElementById('correctAnswer').textContent = `${c.correct_choice}. ${c.correct_answer_text}`;
+      document.getElementById('beforePhysics').textContent = c.before_physics || 'N/A';
+      document.getElementById('afterPhysics').textContent = c.after_physics || 'N/A';
+      document.getElementById('comparisonExplanation').textContent = c.comparison_explanation || 'N/A';
+      document.getElementById('diagnosisText').textContent = `${c.diagnosis_title}\n${c.diagnosis_explanation}`;
+      document.getElementById('causalChain').textContent = c.causal_chain || 'N/A';
+      const follow = c.followup_id
+        ? `ID: ${c.followup_id}\nStrategy/type: ${c.followup_strategy} / ${c.followup_type}\nTitle: ${c.followup_title}\nQuestion: ${c.followup_question}\nAnswer key: ${c.followup_answer_key}\nExplanation/hint: ${c.followup_explanation}`
+        : 'No generated follow-up is linked to this submitted answer.';
+      document.getElementById('followupText').textContent = follow;
+      document.getElementById('followupWarning').textContent = c.remedial_relevance_applicable === 'yes'
+        ? ''
+        : 'For this case, remedial_relevance can be marked N/A.';
+      document.getElementById('saveStatus').textContent = saved ? 'Saved rating loaded.' : '';
+      renderRatings(c, saved);
+      renderCaseList();
+    }
+
+    async function saveCurrentCase() {
+      const c = CASES[currentIndex];
+      const payload = { expert_id: expertId, case_id: c.case_id, comments: document.getElementById('comments').value };
+      for (const dim of dims) payload[dim.key] = ratingValue(dim.key);
+      const status = document.getElementById('saveStatus');
+      status.textContent = 'Saving...';
+      try {
+        const resp = await fetch('/api/expert_review/rating', {
+          method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)
+        });
+        const data = await resp.json();
+        if (!resp.ok || data.error) {
+          status.textContent = data.error || 'Save failed.';
+          status.style.color = '#9b2d2d';
+          return;
+        }
+        RATINGS[c.case_id] = payload;
+        status.style.color = '#2e7d52';
+        status.textContent = 'Saved.';
+        document.getElementById('progressText').textContent = `${data.progress.done}/${data.progress.total} saved`;
+        renderCaseList();
+      } catch (err) {
+        status.style.color = '#9b2d2d';
+        status.textContent = err.message || String(err);
+      }
+    }
+
+    document.getElementById('expertSelect')?.addEventListener('change', ev => {
+      window.location.href = `/expert_review?expert_id=${encodeURIComponent(ev.target.value)}`;
+    });
+    document.getElementById('saveBtn')?.addEventListener('click', saveCurrentCase);
+    document.getElementById('prevBtn')?.addEventListener('click', () => { currentIndex = Math.max(0, currentIndex - 1); renderCurrentCase(); });
+    document.getElementById('nextBtn')?.addEventListener('click', () => { currentIndex = Math.min(CASES.length - 1, currentIndex + 1); renderCurrentCase(); });
+    if (CASES.length) renderCurrentCase();
+  </script>
+</body>
+</html>

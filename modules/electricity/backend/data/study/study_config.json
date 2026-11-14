@@ -1,0 +1,281 @@
+{
+  "learning_tasks": ["q2", "q25", "q26", "q29"],
+  "paas_item": {
+    "instrument": "Paas",
+    "subscale": "mental_effort",
+    "item_id_prefix": "paas",
+    "prompt": "How much mental effort did this task require?",
+    "scale_min": 1,
+    "scale_max": 9,
+    "reverse_scored": false
+  },
+  "test_phases": {
+    "pretest": {
+      "title": "Pre-test",
+      "description": "Prior DC-circuit concept check before the learning tasks.",
+      "items": [
+        {
+          "item_id": "pre_01",
+          "item_type": "mcq",
+          "concept": "series_current",
+          "prompt": "Two identical bulbs are connected in series to a battery. How does the current through the two bulbs compare?",
+          "options": [
+            {"key": "A", "text": "The first bulb has more current."},
+            {"key": "B", "text": "The second bulb has more current."},
+            {"key": "C", "text": "Both bulbs have the same current."},
+            {"key": "D", "text": "No current flows after the first bulb."}
+          ],
+          "correct_answer": "C",
+          "max_score": 1
+        },
+        {
+          "item_id": "pre_02",
+          "item_type": "mcq",
+          "concept": "series_resistance",
+          "prompt": "A resistor is added in series while the battery voltage stays fixed. What happens to the total current?",
+          "options": [
+            {"key": "A", "text": "It increases."},
+            {"key": "B", "text": "It decreases."},
+            {"key": "C", "text": "It stays exactly the same."},
+            {"key": "D", "text": "It becomes independent of resistance."}
+          ],
+          "correct_answer": "B",
+          "max_score": 1
+        },
+        {
+          "item_id": "pre_03",
+          "item_type": "mcq",
+          "concept": "parallel_resistance",
+          "prompt": "A second identical branch is added in parallel to an existing branch. What happens to equivalent resistance of the parallel section?",
+          "options": [
+            {"key": "A", "text": "It decreases."},
+            {"key": "B", "text": "It increases."},
+            {"key": "C", "text": "It is unchanged."},
+            {"key": "D", "text": "It becomes infinite."}
+          ],
+          "correct_answer": "A",
+          "max_score": 1
+        },
+        {
+          "item_id": "pre_04",
+          "item_type": "mcq",
+          "concept": "power_brightness",
+          "prompt": "For the same bulb resistance, which quantity is most directly related to bulb brightness in these tasks?",
+          "options": [
+            {"key": "A", "text": "The label order in the diagram."},
+            {"key": "B", "text": "The electrical power dissipated by the bulb."},
+            {"key": "C", "text": "The physical size of the drawn bulb."},
+            {"key": "D", "text": "The number of wires nearby."}
+          ],
+          "correct_answer": "B",
+          "max_score": 1
+        },
+        {
+          "item_id": "pre_05",
+          "item_type": "mcq",
+          "concept": "whole_circuit_reasoning",
+          "prompt": "A switch closes a new branch in one part of a circuit. Which reasoning is usually safest?",
+          "options": [
+            {"key": "A", "text": "Only the nearest bulb can change."},
+            {"key": "B", "text": "Only bulbs after the switch can change."},
+            {"key": "C", "text": "Equivalent resistance and current distribution should be reconsidered for the whole circuit."},
+            {"key": "D", "text": "All bulbs must change in the same direction."}
+          ],
+          "correct_answer": "C",
+          "max_score": 1
+        },
+        {
+          "item_id": "pre_06",
+          "item_type": "mcq",
+          "concept": "voltage_division",
+          "prompt": "In a series circuit with fixed battery voltage, increasing one resistor usually does what to the loop current?",
+          "options": [
+            {"key": "A", "text": "It lowers the loop current."},
+            {"key": "B", "text": "It raises the loop current."},
+            {"key": "C", "text": "It makes current zero only in that resistor."},
+            {"key": "D", "text": "It leaves current fixed by the battery."}
+          ],
+          "correct_answer": "A",
+          "max_score": 1
+        }
+      ]
+    },
+    "posttest": {
+      "title": "Post-test",
+      "description": "Concept check after the four learning tasks.",
+      "items": [
+        {
+          "item_id": "post_01",
+          "item_type": "mcq",
+          "concept": "series_current",
+          "prompt": "Three bulbs are connected in one series loop. Which statement about current is correct?",
+          "options": [
+            {"key": "A", "text": "Each bulb carries the same loop current."},
+            {"key": "B", "text": "Current is consumed by each bulb."},
+            {"key": "C", "text": "The last bulb receives no current."},
+            {"key": "D", "text": "The brightest bulb always has the smallest current."}
+          ],
+          "correct_answer": "A",
+          "max_score": 1
+        },
+        {
+          "item_id": "post_02",
+          "item_type": "mcq",
+          "concept": "series_resistance",
+          "prompt": "A 12 V battery powers bulb A alone. An identical bulb B is added in series. What happens to A's power?",
+          "options": [
+            {"key": "A", "text": "It increases."},
+            {"key": "B", "text": "It decreases."},
+            {"key": "C", "text": "It stays the same."},
+            {"key": "D", "text": "It becomes zero."}
+          ],
+          "correct_answer": "B",
+          "max_score": 1
+        },
+        {
+          "item_id": "post_03",
+          "item_type": "mcq",
+          "concept": "parallel_resistance",
+          "prompt": "Closing a switch adds a parallel path around one branch section. What typically happens to the equivalent resistance of that section?",
+          "options": [
+            {"key": "A", "text": "It decreases."},
+            {"key": "B", "text": "It increases."},
+            {"key": "C", "text": "It is unchanged because voltage is fixed."},
+            {"key": "D", "text": "It cannot be determined from topology."}
+          ],
+          "correct_answer": "A",
+          "max_score": 1
+        },
+        {
+          "item_id": "post_04",
+          "item_type": "mcq",
+          "concept": "power_brightness",
+          "prompt": "A bulb's power changes from 3.6 W to 1.6 W. How should its brightness change?",
+          "options": [
+            {"key": "A", "text": "It brightens."},
+            {"key": "B", "text": "It dims."},
+            {"key": "C", "text": "It remains unchanged."},
+            {"key": "D", "text": "It must burn out."}
+          ],
+          "correct_answer": "B",
+          "max_score": 1
+        },
+        {
+          "item_id": "post_05",
+          "item_type": "mcq",
+          "concept": "whole_circuit_reasoning",
+          "prompt": "A new parallel branch lowers total resistance and increases main current. What can happen to a series bulb before the branch?",
+          "options": [
+            {"key": "A", "text": "It can brighten because the main current increases."},
+            {"key": "B", "text": "It must dim because a branch was added."},
+            {"key": "C", "text": "It cannot change because it is not inside the branch."},
+            {"key": "D", "text": "It turns off because current splits later."}
+          ],
+          "correct_answer": "A",
+          "max_score": 1
+        },
+        {
+          "item_id": "post_06",
+          "item_type": "mcq",
+          "concept": "current_power_confusion",
+          "prompt": "When one series resistance increases while voltage is fixed, why can neighboring bulbs dim?",
+          "options": [
+            {"key": "A", "text": "The loop current decreases, reducing their power."},
+            {"key": "B", "text": "The battery sends less voltage to only one bulb."},
+            {"key": "C", "text": "Current is permanently stored in the larger resistor."},
+            {"key": "D", "text": "All bulbs always share equal power."}
+          ],
+          "correct_answer": "A",
+          "max_score": 1
+        }
+      ]
+    },
+    "transfer": {
+      "title": "Transfer Test",
+      "description": "Unseen circuit variants that require the same DC reasoning principles.",
+      "items": [
+        {
+          "item_id": "transfer_01",
+          "item_type": "mcq",
+          "concept": "parallel_branch_transfer",
+          "prompt": "A bulb X is in series before a branch containing Y. A switch adds identical bulb Z in parallel with Y. What is the most likely change for X?",
+          "options": [
+            {"key": "A", "text": "X brightens because main current increases."},
+            {"key": "B", "text": "X dims because current splits after it."},
+            {"key": "C", "text": "X is unchanged because it is outside the new branch."},
+            {"key": "D", "text": "X turns off."}
+          ],
+          "correct_answer": "A",
+          "max_score": 1
+        },
+        {
+          "item_id": "transfer_02",
+          "item_type": "mcq",
+          "concept": "branch_power_transfer",
+          "prompt": "In the same circuit, what can happen to the original branch bulb Y after Z is added in parallel with it?",
+          "options": [
+            {"key": "A", "text": "Y can dim if the branch voltage drop decreases."},
+            {"key": "B", "text": "Y must brighten because total current increases."},
+            {"key": "C", "text": "Y cannot change because its resistance is unchanged."},
+            {"key": "D", "text": "Y receives all battery voltage."}
+          ],
+          "correct_answer": "A",
+          "max_score": 1
+        },
+        {
+          "item_id": "transfer_03",
+          "item_type": "mcq",
+          "concept": "series_addition_transfer",
+          "prompt": "A fixed-voltage source powers two series bulbs. A third bulb is added in series. What happens to total current?",
+          "options": [
+            {"key": "A", "text": "It decreases."},
+            {"key": "B", "text": "It increases."},
+            {"key": "C", "text": "It stays unchanged."},
+            {"key": "D", "text": "It becomes infinite."}
+          ],
+          "correct_answer": "A",
+          "max_score": 1
+        },
+        {
+          "item_id": "transfer_04",
+          "item_type": "mcq",
+          "concept": "resistance_change_transfer",
+          "prompt": "Two unchanged bulbs are in series with a variable resistor. The variable resistor is increased. What should be checked first to predict brightness?",
+          "options": [
+            {"key": "A", "text": "The new loop current and each bulb's power."},
+            {"key": "B", "text": "Only the physical position of the bulbs."},
+            {"key": "C", "text": "Whether the labels are alphabetical."},
+            {"key": "D", "text": "Only the number of switches."}
+          ],
+          "correct_answer": "A",
+          "max_score": 1
+        }
+      ]
+    }
+  },
+  "questionnaire": {
+    "items": [
+      {"instrument": "IMI", "subscale": "interest_enjoyment", "item_id": "imi_interest_01", "prompt": "The circuit activities were interesting to me.", "scale_min": 1, "scale_max": 7, "reverse_scored": false},
+      {"instrument": "IMI", "subscale": "interest_enjoyment", "item_id": "imi_interest_02", "prompt": "I enjoyed working through the circuit activities.", "scale_min": 1, "scale_max": 7, "reverse_scored": false},
+      {"instrument": "IMI", "subscale": "interest_enjoyment", "item_id": "imi_interest_03", "prompt": "The activities felt boring to me.", "scale_min": 1, "scale_max": 7, "reverse_scored": true},
+      {"instrument": "IMI", "subscale": "value_usefulness", "item_id": "imi_value_01", "prompt": "The activities were useful for understanding circuit behavior.", "scale_min": 1, "scale_max": 7, "reverse_scored": false},
+      {"instrument": "IMI", "subscale": "value_usefulness", "item_id": "imi_value_02", "prompt": "The activities helped me practice reasoning about current, voltage, and power.", "scale_min": 1, "scale_max": 7, "reverse_scored": false},
+      {"instrument": "IMI", "subscale": "value_usefulness", "item_id": "imi_value_03", "prompt": "The activities were not valuable for learning circuits.", "scale_min": 1, "scale_max": 7, "reverse_scored": true},
+      {"instrument": "SUS", "subscale": "usability", "item_id": "sus_01", "prompt": "I would like to use this learning interface frequently.", "scale_min": 1, "scale_max": 5, "reverse_scored": false},
+      {"instrument": "SUS", "subscale": "usability", "item_id": "sus_02", "prompt": "This learning interface was unnecessarily complex.", "scale_min": 1, "scale_max": 5, "reverse_scored": true},
+      {"instrument": "SUS", "subscale": "usability", "item_id": "sus_03", "prompt": "This learning interface was easy to use.", "scale_min": 1, "scale_max": 5, "reverse_scored": false},
+      {"instrument": "SUS", "subscale": "usability", "item_id": "sus_04", "prompt": "I would need technical support to use this learning interface.", "scale_min": 1, "scale_max": 5, "reverse_scored": true},
+      {"instrument": "SUS", "subscale": "usability", "item_id": "sus_05", "prompt": "The functions in this learning interface were well integrated.", "scale_min": 1, "scale_max": 5, "reverse_scored": false},
+      {"instrument": "SUS", "subscale": "usability", "item_id": "sus_06", "prompt": "This learning interface felt inconsistent.", "scale_min": 1, "scale_max": 5, "reverse_scored": true},
+      {"instrument": "SUS", "subscale": "usability", "item_id": "sus_07", "prompt": "Most students could learn to use this learning interface quickly.", "scale_min": 1, "scale_max": 5, "reverse_scored": false},
+      {"instrument": "SUS", "subscale": "usability", "item_id": "sus_08", "prompt": "This learning interface felt cumbersome to use.", "scale_min": 1, "scale_max": 5, "reverse_scored": true},
+      {"instrument": "SUS", "subscale": "usability", "item_id": "sus_09", "prompt": "I felt confident using this learning interface.", "scale_min": 1, "scale_max": 5, "reverse_scored": false},
+      {"instrument": "SUS", "subscale": "usability", "item_id": "sus_10", "prompt": "I needed to learn many things before using this learning interface.", "scale_min": 1, "scale_max": 5, "reverse_scored": true},
+      {"instrument": "component_feedback", "subscale": "comparison", "item_id": "component_comparison", "prompt": "The before-and-after comparison helped me understand brightness changes.", "scale_min": 1, "scale_max": 5, "reverse_scored": false, "condition": "experimental_only"},
+      {"instrument": "component_feedback", "subscale": "causal_chain", "item_id": "component_causal_chain", "prompt": "The causal reasoning chain supported step-by-step understanding.", "scale_min": 1, "scale_max": 5, "reverse_scored": false, "condition": "experimental_only"},
+      {"instrument": "component_feedback", "subscale": "diagnosis", "item_id": "component_diagnosis", "prompt": "The misconception diagnosis helped me recognize my error.", "scale_min": 1, "scale_max": 5, "reverse_scored": false, "condition": "experimental_only"},
+      {"instrument": "component_feedback", "subscale": "followup", "item_id": "component_followup", "prompt": "The adaptive follow-up exercise helped me correct similar reasoning.", "scale_min": 1, "scale_max": 5, "reverse_scored": false, "condition": "experimental_only"},
+      {"instrument": "open_feedback", "subscale": "interface_improvements", "item_id": "open_interface", "prompt": "What was unclear, too dense, or in need of interface improvement?", "scale_min": "", "scale_max": "", "reverse_scored": false, "input_type": "text", "condition": "experimental_only"}
+    ]
+  }
+}

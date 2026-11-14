@@ -1,0 +1,63 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# `pnpm dev:https` 生成的本地 HTTPS 证书和私钥
+certificates/
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.log
+
+# env files (can opt-in for committing if needed)
+.env*
+# 环境变量模板需要提交（不含真实密钥）
+!.env.example
+
+# Claude Code 本机权限设置（每台电脑不同，不提交）
+.claude/settings.local.json
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+**/.venv/
+**/__pycache__/
+**/*.pyc
+/exports/
+/modules/electricity/backend/data/logs/
+/modules/electricity/backend/data/experiment_tables/
+/modules/electricity/backend/data/archive/
+/modules/electricity/backend/outputs/
+/modules/electricity/backend/models/
+
+# 本地风格试验页（独立 HTML，非产品代码，不提交）
+/demo/
+/modules/electricity/backend/my paper/

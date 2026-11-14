@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dynamic Circuit Tutor</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background:#f4f7f6; padding:40px; }
+    h1 { color:#2c3e50; }
+    .card { background:white; border-radius:12px; padding:20px 24px; margin:12px 0; box-shadow:0 4px 12px rgba(0,0,0,.08); display:flex; justify-content:space-between; align-items:center; }
+    a { background:#3498db; color:white; padding:10px 20px; border-radius:6px; text-decoration:none; }
+    a:hover { background:#2980b9; }
+  </style>
+</head>
+<body>
+  <h1>⚡ Dynamic Circuit Tutor</h1>
+  <p>Select a task to enter the interactive simulation:</p>
+  <p><a href="/study?{{ study_query }}">Open controlled-study dashboard</a></p>
+  {% for q in questions %}
+    <div class="card">
+      <div>
+        <h3 style="margin:0">{{ q.id | upper }} · {{ q.title }}</h3>
+        <p style="color:#666; margin:6px 0 0">{{ q.stem }}</p>
+      </div>
+      <a href="/q/{{ q.id }}{% if query_string %}?{{ query_string }}{% endif %}">Enter -></a>
+    </div>
+  {% endfor %}
+  {% if not questions %}
+    <p style="color:#888">No question JSON files found under data/questions/.</p>
+  {% endif %}
+</body>
+</html>

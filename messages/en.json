@@ -1,0 +1,265 @@
+{
+  "Metadata": {
+    "title": "Intelligent Tutor",
+    "description": "Snap or upload a question to extract its text, formulas and figures."
+  },
+  "Header": {
+    "appName": "Intelligent Tutor"
+  },
+  "LanguageSwitcher": {
+    "groupLabel": "Interface language",
+    "en": "English",
+    "zh": "中文",
+    "switchToEn": "Switch the interface to English",
+    "switchToZh": "Switch the interface to Simplified Chinese"
+  },
+  "Home": {
+    "tagline": "Snap or upload a question. We'll extract the text, formulas and figures for you."
+  },
+  "Uploader": {
+    "title": "Add a question image",
+    "dropHint": "Drag and drop an image here, or paste a screenshot with Ctrl+V",
+    "dropActive": "Drop the image to upload",
+    "chooseFile": "Choose image",
+    "chooseFileLabel": "Choose an image file from your device",
+    "webCamera": "Use camera",
+    "webCameraLabel": "Open the camera in this page to take a photo",
+    "systemCamera": "Phone camera app",
+    "systemCameraLabel": "Take a photo with your phone's built-in camera app",
+    "formats": "JPG, PNG, WEBP or HEIC, up to 10 MB",
+    "errors": {
+      "UNSUPPORTED_TYPE": "Unsupported file type. Please use JPG, PNG, WEBP or HEIC.",
+      "FILE_TOO_LARGE": "The image is larger than 10 MB. Please choose a smaller one."
+    }
+  },
+  "Camera": {
+    "title": "Take a photo",
+    "previewLabel": "Live camera preview",
+    "starting": "Starting camera…",
+    "capture": "Capture",
+    "captureLabel": "Take a photo of the current camera view",
+    "switch": "Switch camera",
+    "switchLabel": "Switch between the front and back cameras",
+    "cancel": "Cancel",
+    "cancelLabel": "Close the camera",
+    "retry": "Try again",
+    "retryLabel": "Try to open the camera again",
+    "useSystemCamera": "Use phone camera app",
+    "useSystemCameraLabel": "Close this camera and use your phone's built-in camera app instead",
+    "qualityHint": "Blurry or out of focus? Your phone's camera app usually takes sharper photos.",
+    "errors": {
+      "NOT_ALLOWED": "Camera access was blocked. Allow camera access for this site in your browser settings, then tap Try again.",
+      "NOT_FOUND": "No camera was found on this device. You can upload an image instead.",
+      "INSECURE": "The camera only works over HTTPS (or on localhost). Open this page with an https:// address, or use your phone's camera app.",
+      "IN_USE": "The camera is being used by another app or couldn't be started. Close other apps using the camera and try again.",
+      "UNKNOWN": "Something went wrong with the camera. Please try again, or use your phone's camera app."
+    }
+  },
+  "Cropper": {
+    "title": "Crop and rotate",
+    "tip": "Select 1–3 questions at a time for better accuracy",
+    "instructions": "Drag the edges or corners of the box to frame the question area. Rotate the image if it's sideways.",
+    "previewAlt": "Question image being cropped",
+    "preparing": "Preparing preview…",
+    "previewFailed": "The preview couldn't be created. Please choose another image.",
+    "rotateLeft": "Left",
+    "rotateLeftLabel": "Rotate the image 90° counterclockwise",
+    "rotateRight": "Right",
+    "rotateRightLabel": "Rotate the image 90° clockwise",
+    "reset": "Reset",
+    "resetLabel": "Undo rotation and select the whole image",
+    "confirm": "Confirm",
+    "confirmLabel": "Use the selected area and continue",
+    "processing": "Processing…",
+    "replace": "Choose another image",
+    "replaceLabel": "Discard this image and choose another one",
+    "aria": {
+      "cropArea": "Selected area. Use the arrow keys to move it.",
+      "nwDragHandle": "Resize from the top-left corner",
+      "nDragHandle": "Resize from the top edge",
+      "neDragHandle": "Resize from the top-right corner",
+      "eDragHandle": "Resize from the right edge",
+      "seDragHandle": "Resize from the bottom-right corner",
+      "sDragHandle": "Resize from the bottom edge",
+      "swDragHandle": "Resize from the bottom-left corner",
+      "wDragHandle": "Resize from the left edge"
+    }
+  },
+  "Processing": {
+    "loading": "Loading image…",
+    "convertingHeic": "Converting the HEIC photo… This may take a few seconds.",
+    "processing": "Creating the high-resolution and compressed versions…",
+    "resultTitle": "Image ready",
+    "previewAlt": "Processed question image",
+    "versionsInfo": "High-resolution: {hdWidth}×{hdHeight}, {hdSize} MB · Compressed: {width}×{height}, {size} MB",
+    "hdDownscaled": "This photo was very large, so the high-resolution copy was scaled down to fit the browser's memory limit.",
+    "readyHint": "Check the image above, then tap Recognize to extract the questions.",
+    "recrop": "Crop again",
+    "recropLabel": "Go back and change the crop or rotation",
+    "replace": "Choose another image",
+    "replaceLabel": "Discard this image and choose another one",
+    "errors": {
+      "HEIC_CONVERT_FAILED": "This HEIC photo couldn't be converted. On iPhone, go to Settings → Camera → Formats and choose “Most Compatible”, or take a screenshot of the photo and upload that instead.",
+      "DECODE_FAILED": "This image couldn't be opened. It may be damaged or in an unsupported format. Please try another one.",
+      "PROCESS_FAILED": "Something went wrong while processing the image. Please try again, or crop a smaller area."
+    }
+  },
+  "Ocr": {
+    "recognize": "Recognize",
+    "recognizeLabel": "Send the image to recognize the questions",
+    "recognizeAgain": "Recognize again",
+    "recognizeAgainLabel": "Run recognition on this image again",
+    "recognizing": "Recognizing…",
+    "summary": "Found {count, plural, =0 {no questions} one {# question} other {# questions}} and {figures, plural, =0 {no figures} one {# figure} other {# figures}} in {seconds} s.",
+    "noQuestions": "The questions couldn't be extracted. Try recognizing again, or crop a smaller area.",
+    "rawJson": "Show raw JSON (formulas and figure positions)",
+    "enterAccessCode": "Enter access code",
+    "enterAccessCodeLabel": "Go to the access code page. The current image and results will be cleared.",
+    "errors": {
+      "RATE_LIMITED": "Too many requests. Please wait a minute and try again.",
+      "FILE_TOO_LARGE": "The image is too large to send for recognition. Please crop a smaller area.",
+      "UNSUPPORTED_TYPE": "This image format can't be sent for recognition. Please choose another image.",
+      "BAD_REQUEST": "The recognition request was invalid. Please choose the image again.",
+      "OCR_TIMEOUT": "Recognition took too long. Please try again, or crop fewer questions at a time.",
+      "OCR_FAILED": "Recognition failed. Please try again.",
+      "OCR_BUSY": "The recognition service is busy right now. Please try again in a moment.",
+      "OCR_BALANCE": "The recognition service account is out of credit. Please contact the site owner.",
+      "CONFIG_MISSING": "Recognition isn't set up on the server yet (missing API key). Please contact the site owner.",
+      "CONFIG_INVALID": "The server's recognition settings are invalid (API key or model name). Please contact the site owner.",
+      "UNAUTHORIZED": "Your access code is missing or has expired. Please enter it again.",
+      "NETWORK": "Couldn't reach the server. Check your internet connection and try again."
+    }
+  },
+  "Result": {
+    "title": "Recognition results",
+    "questionLabel": "Question {name}",
+    "types": {
+      "choice": "Multiple choice",
+      "fill": "Fill in the blank",
+      "answer": "Free response",
+      "unknown": "Other"
+    },
+    "edited": "Edited",
+    "edit": "Edit",
+    "editLabel": "Edit question {name}",
+    "done": "Done",
+    "doneLabel": "Finish editing question {name}",
+    "restore": "Restore original",
+    "restoreLabel": "Undo your edits to question {name} and restore the recognized text",
+    "editHint": "Edit the Markdown source. Write formulas in LaTeX: $...$ inline, $$...$$ on their own line.",
+    "editFigureHint": "Move {placeholder} to change where a figure appears.",
+    "stemLabel": "Question text",
+    "optionLabel": "Option {label}",
+    "preview": "Preview",
+    "figureLabel": "Figure {id}",
+    "figureWithDescription": "Figure {id}: {description}",
+    "figureNotLocated": "Couldn't locate this figure automatically. Tap to select it manually.",
+    "figureMissing": "Figure {id} wasn't found in the recognition result.",
+    "confirmRerun": "Recognizing again will replace your edits. Continue?",
+    "confirmDiscard": "This will clear the recognition results, including your edits to questions and figures. Continue?",
+    "rawTextTitle": "The model's original response"
+  },
+  "Figures": {
+    "cropping": "Cropping figure…",
+    "cropFailed": "This figure couldn't be cropped. Try adjusting its box.",
+    "zoomLabel": "Enlarge figure {id}",
+    "close": "Close",
+    "adjust": "Adjust",
+    "adjustLabel": "Adjust the box for figure {id}",
+    "delete": "Delete",
+    "deleteLabel": "Delete figure {id}",
+    "download": "Download PNG",
+    "downloadLabel": "Download figure {id} as a PNG image",
+    "fileName": "Q{question}_Figure{figure}.png",
+    "selectManuallyLabel": "Select figure {id} manually on the original image",
+    "showBoxes": "Show figure boxes",
+    "showBoxesLabel": "Show the detected figure boxes on the image",
+    "boxLabel": "Q{name} · {id}",
+    "addMissing": "Add missing figure",
+    "addMissingLabel": "Draw a box around a figure that wasn't detected",
+    "editor": {
+      "adjustTitle": "Adjust figure {id}",
+      "addTitle": "Add a missing figure",
+      "instructions": "Drag on the image to draw a box around the whole figure, including its letter labels. Drag the edges or corners to fine-tune. The figure is cropped exactly to your box.",
+      "imageAlt": "High-resolution question image",
+      "question": "Question",
+      "placement": "Position",
+      "placementStem": "At the end of the question text",
+      "placementOption": "As the figure for option {label}",
+      "noSelection": "Draw a box on the image first.",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saveLabel": "Save the box and crop the figure again"
+    }
+  },
+  "Export": {
+    "title": "Copy and export",
+    "copyText": "Copy plain text",
+    "copyTextLabel": "Copy the questions as plain text, with formulas kept as LaTeX source",
+    "copyMarkdown": "Copy Markdown",
+    "copyMarkdownLabel": "Copy the questions as Markdown, with figures marked as [Figure]",
+    "copyRich": "Copy with images",
+    "copyRichLabel": "Copy the questions with their figures, for pasting into Word or WPS",
+    "downloadAll": "Download all figures",
+    "downloadAllLabel": "Download all figures as a ZIP file",
+    "figureMark": "[Figure]",
+    "zipName": "figures.zip",
+    "working": "Preparing…",
+    "copied": "Copied",
+    "downloadStarted": "Download started",
+    "errors": {
+      "COPY_FAILED": "Couldn't copy. Your browser may have blocked clipboard access. Please try again.",
+      "RICH_UNSUPPORTED": "This browser can't copy text with images (it needs HTTPS or localhost and a recent browser). Use Copy plain text and Download all figures instead.",
+      "RICH_FAILED": "Couldn't copy with images. Please try again, or use Copy plain text and Download all figures instead.",
+      "ZIP_FAILED": "Couldn't create the ZIP file. Please try again, or download the figures one by one.",
+      "NO_FIGURES": "There are no cropped figures to download."
+    }
+  },
+  "Engine": {
+    "label": "Recognition engine",
+    "deepseek": "DeepSeek (online)",
+    "tesseract": "Tesseract (on this device, less accurate)",
+    "tesseractHint": "Runs in your browser, so the image never leaves your device. It's less accurate and doesn't support formulas or figures. The first run downloads a few MB of language data."
+  },
+  "Fallback": {
+    "offer": "You can try the backup engine instead. It runs in your browser, but it's less accurate and doesn't support formulas or figures.",
+    "useFallback": "Use the backup engine",
+    "useFallbackLabel": "Recognize this image with the backup engine on this device",
+    "loadingEngine": "Downloading the backup engine and language data… {percent}%",
+    "recognizing": "Recognizing on this device… {percent}%",
+    "progressLabel": "Recognition progress",
+    "notice": "The backup engine is less accurate and doesn't support formulas or figures.",
+    "summary": "Recognized on this device in {seconds} s.",
+    "textTitle": "Recognized text",
+    "empty": "No text was recognized. Try a clearer photo or crop a smaller area.",
+    "errors": {
+      "LOAD_FAILED": "Couldn't download the backup engine. Check your internet connection and try again.",
+      "FAILED": "The backup engine couldn't recognize this image. Please try again, or crop a smaller area."
+    }
+  },
+  "Access": {
+    "metaTitle": "Access · 智慧教材",
+    "title": "Enter your access code",
+    "description": "Your next discovery starts here.",
+    "label": "Access code",
+    "submit": "Continue",
+    "submitLabel": "Check the access code and continue",
+    "submitting": "Checking…",
+    "errors": {
+      "EMPTY": "Please enter the access code.",
+      "INVALID": "That access code isn't correct. Please check it and try again.",
+      "RATE_LIMITED": "Too many attempts. Please wait a minute and try again."
+    }
+  },
+  "ErrorPage": {
+    "title": "Something went wrong",
+    "description": "The page ran into an unexpected error. Try again, or reload the page if it keeps happening. Reloading clears the current image and results.",
+    "retry": "Try again",
+    "retryLabel": "Try to show the page again",
+    "reload": "Reload page",
+    "reloadLabel": "Reload the whole page"
+  },
+  "Footer": {
+    "privacy": "Privacy: images are sent only to DeepSeek for recognition. This site's server never stores your images, and figures are cropped in your browser."
+  }
+}

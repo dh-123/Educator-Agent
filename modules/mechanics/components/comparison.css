@@ -1,0 +1,32 @@
+.mmlab-comparison-anchor{scroll-margin-top:85px;min-width:0}
+.mmlab-comparison-player{background:#fff;border:1px solid #e1e5ec;border-radius:16px;padding:20px;color:#414654}
+.mmlab-comparison-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mmlab-comparison-heading h2{font-size:18px;font-weight:600;color:#252a34}
+.mmlab-comparison-heading p{font-size:12px;line-height:1.7;margin-top:6px;color:#636b78;max-width:660px}
+.mmlab-comparison-heading>strong{font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums;color:#365d88;padding:8px 12px;background:#eff6ff;border-radius:8px}
+.mmlab-comparison-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.mmlab-comparison-controls .mmlab-btn{flex:0 1 auto;min-width:100px}
+.mmlab-comparison-controls label{font-size:12px;padding:8px;color:#515866}
+.mmlab-comparison-controls select{margin-left:6px;border:1px solid #dce2ec;border-radius:6px;padding:5px;background:white}
+.mmlab-comparison-explanation{font-size:12px;line-height:1.7;margin:8px 0;color:#515866}
+.mmlab-comparison-differences,.mmlab-comparison-summary{font-size:12px;line-height:1.8;padding:10px 12px;margin:10px 0;border:1px solid #e1e6ef;border-radius:10px;background:#f5f7fb}
+.mmlab-comparison-summary{background:#eff7f2;border-color:#cfe4d7;color:#35684e}
+.mmlab-comparison-conditions mark{background:transparent;color:inherit;border-radius:3px}
+.mmlab-comparison-conditions mark.is-different{background:#fff0cf;color:#815c20;font-weight:600}
+.mmlab-comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.mmlab-comparison-lane{min-width:0;border:1px solid #dce2ec;border-top:3px solid #427dbd;background:#fafbfd;border-radius:12px;overflow:hidden}
+.mmlab-comparison-lane[data-trial=B]{border-top-color:#b98742}
+.mmlab-comparison-lane>header{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:52px;padding:10px 12px;border-bottom:1px solid #e4e8ef;background:#fff}
+.mmlab-comparison-lane h3{font-size:14px;font-weight:600;white-space:nowrap}
+.mmlab-comparison-lane header span{font-size:12px;line-height:1.5;text-align:right;font-variant-numeric:tabular-nums}
+.mmlab-comparison-lane[data-trial-status=arrived] header span{color:#28745b}
+.mmlab-comparison-lane[data-trial-status=stationary] header span{color:#636b78}
+.mmlab-comparison-conditions,.mmlab-comparison-values{font-size:12px;line-height:1.7;padding:8px 12px;min-height:56px;overflow-wrap:anywhere}
+.mmlab-comparison-values{min-height:58px;background:#f1f5fa;border-bottom:1px solid #e4e8ef;font-variant-numeric:tabular-nums}
+.mmlab-comparison-canvas{height:480px;width:100%;padding:4px;box-sizing:border-box}
+.mmlab-comparison-canvas svg{display:block;width:100%;height:100%}
+.mmlab-comparison-canvas .mmlab-motion-notice{height:54px;min-height:54px;box-sizing:border-box;align-self:stretch;overflow-y:auto}
+.mmlab-comparison-canvas .mmlab-scene-metrics{height:88px;box-sizing:border-box;align-content:flex-start;overflow-y:auto}
+.mmlab-comparison-canvas .mmlab-scene-caption{height:42px;box-sizing:border-box;overflow-y:auto}
+.mmlab-comparison-canvas .mmlab-scene-energy{height:74px;box-sizing:border-box}
+@media(max-width:700px){.mmlab-comparison-player{padding:12px}.mmlab-comparison-grid{grid-template-columns:minmax(0,1fr)}.mmlab-comparison-canvas{height:470px}.mmlab-comparison-controls{gap:8px}.mmlab-comparison-controls .mmlab-btn{min-width:0;flex:1 1 90px}.mmlab-comparison-heading h2{font-size:16px}}

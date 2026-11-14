@@ -1,0 +1,349 @@
+{
+  "id": "q2",
+  "title": "Power Change When Adding a Series Resistor",
+  "stem": "How does the power delivered to resistor A change when resistor B is added as shown in circuits 1 and 2 respectively?",
+  "reference_image": "my paper/2.png",
+  "measure_label": "Resistor",
+  "enable_counterfactual": false,
+  "components": [
+    {
+      "type": "V",
+      "id": "1",
+      "nodes": [
+        "in",
+        "0"
+      ],
+      "value": 12.0
+    },
+    {
+      "type": "R",
+      "id": "A",
+      "nodes": [
+        "in",
+        "n1"
+      ],
+      "value": 10.0
+    },
+    {
+      "type": "R",
+      "id": "B",
+      "nodes": [
+        "n1",
+        "0"
+      ],
+      "value": 10.0
+    }
+  ],
+  "comparison": {
+    "before": {
+      "label": "Circuit 1: A alone",
+      "components": [
+        {
+          "type": "V",
+          "id": "1",
+          "nodes": [
+            "in",
+            "0"
+          ],
+          "value": 12.0
+        },
+        {
+          "type": "R",
+          "id": "A",
+          "nodes": [
+            "in",
+            "0"
+          ],
+          "value": 10.0
+        }
+      ]
+    },
+    "after": {
+      "label": "Circuit 2: A and B in series",
+      "components": [
+        {
+          "type": "V",
+          "id": "1",
+          "nodes": [
+            "in",
+            "0"
+          ],
+          "value": 12.0
+        },
+        {
+          "type": "R",
+          "id": "A",
+          "nodes": [
+            "in",
+            "n1"
+          ],
+          "value": 10.0
+        },
+        {
+          "type": "R",
+          "id": "B",
+          "nodes": [
+            "n1",
+            "0"
+          ],
+          "value": 10.0
+        }
+      ]
+    }
+  },
+  "adjustable": [
+    {
+      "id": "1",
+      "label": "Supply voltage V1",
+      "min": 1,
+      "max": 24,
+      "step": 0.5,
+      "default": 12.0,
+      "unit": "V"
+    },
+    {
+      "id": "A",
+      "label": "Resistor A",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "default": 10.0,
+      "unit": "ohm"
+    },
+    {
+      "id": "B",
+      "label": "Resistor B",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "default": 10.0,
+      "unit": "ohm"
+    }
+  ],
+  "bulbs": [
+    {
+      "id": "A",
+      "spice": "R_A",
+      "x": 320,
+      "y": 160,
+      "label": "A"
+    },
+    {
+      "id": "B",
+      "spice": "R_B",
+      "x": 500,
+      "y": 160,
+      "label": "B"
+    }
+  ],
+  "wires": [
+    {
+      "path": [
+        [
+          220,
+          160
+        ],
+        [
+          600,
+          160
+        ],
+        [
+          600,
+          320
+        ],
+        [
+          220,
+          320
+        ],
+        [
+          220,
+          160
+        ]
+      ],
+      "branch": "main"
+    }
+  ],
+  "battery": {
+    "x": 410,
+    "y": 320,
+    "label": "12V"
+  },
+  "feedback_explanation": "Adding B in series increases the total resistance from R_A to R_A + R_B. With the same battery voltage, the circuit current decreases, so the power in A decreases.",
+  "causal_chain": [
+    {
+      "title": "B is added in series",
+      "desc": "Circuit 2 places resistor B in the same loop as resistor A, so current must pass through both components.",
+      "highlight": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "title": "Equivalent resistance increases",
+      "desc": "With equal 10 ohm resistors, total resistance changes from 10 ohm to 20 ohm.",
+      "highlight": [
+        "main"
+      ]
+    },
+    {
+      "title": "Circuit current decreases",
+      "desc": "For a 12 V source, current changes from 12/10 = 1.2 A to 12/20 = 0.6 A.",
+      "highlight": [
+        "main"
+      ]
+    },
+    {
+      "title": "Power in A decreases",
+      "desc": "A has the same resistance, but its current is smaller. Since P_A = I^2 R_A, A's power decreases from 14.4 W to 3.6 W.",
+      "highlight": [
+        "A"
+      ]
+    },
+    {
+      "title": "Conclusion",
+      "desc": "The power delivered to resistor A decreases when B is added in series.",
+      "highlight": [
+        "A"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "key": "A",
+      "text": "Increases",
+      "correct": false,
+      "claimed_powers": {
+        "A": 18.0,
+        "B": 3.6
+      },
+      "diagnosis": {
+        "code": "MC_ADDED_SERIES_INCREASES_POWER",
+        "title": "More-Components-More-Power Bias",
+        "explanation": "Adding a resistor in series does not give resistor A more power. It increases total resistance, lowers current, and therefore reduces A's power.",
+        "strategies": [
+          "param_explore",
+          "template_variant"
+        ]
+      }
+    },
+    {
+      "key": "B",
+      "text": "Decreases",
+      "correct": true,
+      "claimed_powers": {
+        "A": 3.6,
+        "B": 3.6
+      }
+    },
+    {
+      "key": "C",
+      "text": "Stays the same",
+      "correct": false,
+      "claimed_powers": {
+        "A": 14.4,
+        "B": 3.6
+      },
+      "diagnosis": {
+        "code": "MC_SERIES_ADDITION_NO_CHANGE",
+        "title": "Fixed-Voltage Means Fixed-Power Bias",
+        "explanation": "The battery voltage is fixed, but A is no longer alone in the circuit. Adding B in series lowers the loop current, so A's power changes.",
+        "strategies": [
+          "param_explore",
+          "template_variant"
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "MC_ADDED_SERIES_INCREASES_POWER": {
+      "default": {
+        "type": "mcq",
+        "title": "Follow-up: Added Series Resistance",
+        "question": "A 12 V battery powers resistor A alone. If an identical resistor B is added in series, what happens to the current through A?",
+        "options": [
+          {
+            "key": "A",
+            "text": "It increases because there are more components"
+          },
+          {
+            "key": "B",
+            "text": "It decreases because total resistance increases"
+          },
+          {
+            "key": "C",
+            "text": "It stays the same because the battery voltage is unchanged"
+          },
+          {
+            "key": "D",
+            "text": "It becomes zero because B blocks current"
+          }
+        ],
+        "answer_key": "B",
+        "explanation": "Adding B in series raises equivalent resistance. With the same voltage source, the loop current decreases, so A dissipates less power.",
+        "diagram_spec": {
+          "omit_diagram": true
+        }
+      }
+    },
+    "MC_SERIES_ADDITION_NO_CHANGE": {
+      "default": {
+        "type": "mcq",
+        "title": "Follow-up: Fixed Voltage Is Not Fixed Current",
+        "question": "Why does resistor A not keep the same power after B is added in series?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Because the current through A changes when total resistance changes"
+          },
+          {
+            "key": "B",
+            "text": "Because A's resistance disappears"
+          },
+          {
+            "key": "C",
+            "text": "Because the battery voltage doubles"
+          },
+          {
+            "key": "D",
+            "text": "Because B is in parallel with A"
+          }
+        ],
+        "answer_key": "A",
+        "explanation": "The source voltage is fixed, but adding series resistance lowers the current. Since P_A = I^2 R_A, A's power decreases.",
+        "diagram_spec": {
+          "omit_diagram": true
+        }
+      }
+    },
+    "GENERIC_MISCONCEPTION": {
+      "default": {
+        "type": "mcq",
+        "title": "Follow-up: Power in a Series Circuit",
+        "question": "In a series circuit with a fixed battery, what usually happens when total resistance increases?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Current decreases"
+          },
+          {
+            "key": "B",
+            "text": "Current increases"
+          },
+          {
+            "key": "C",
+            "text": "Current is unrelated to resistance"
+          },
+          {
+            "key": "D",
+            "text": "All components short out"
+          }
+        ],
+        "answer_key": "A",
+        "explanation": "Ohm's law gives I = V/R_total. For fixed V, larger R_total gives smaller current.",
+        "diagram_spec": {
+          "omit_diagram": true
+        }
+      }
+    }
+  }
+}

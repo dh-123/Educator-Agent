@@ -1,0 +1,17 @@
+services:
+  electricity:
+    build: ../modules/electricity/backend
+    ports:
+      - "127.0.0.1:5102:5102"
+    environment:
+      ELECTRICITY_SOLVER: nodal
+      ENABLE_LLM_DIAGNOSIS: "0"
+      ENABLE_DIFFUSION_COUNTERFACTUALS: "0"
+    volumes:
+      - electricity-logs:/app/data/logs
+      - electricity-tables:/app/data/experiment_tables
+      - electricity-cache:/app/data/cache
+volumes:
+  electricity-logs:
+  electricity-tables:
+  electricity-cache:

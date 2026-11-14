@@ -1,0 +1,30 @@
+{
+  "id": "chemistry",
+  "schemaVersion": 1,
+  "name": "化学",
+  "product": "ChemCorrector",
+  "publicEntries": {
+    "hostWorkspace": "./workspace.ts",
+    "legacyPreview": "./index.ts",
+    "server": "./server.ts"
+  },
+  "api": ["/api/chemistry"],
+  "assets": ["/chemcorrector/*"],
+  "environment": [
+    "TEXTBOOK_API_KEY",
+    "TEXTBOOK_API_BASE_URL",
+    "TEXTBOOK_PLAN_MODEL",
+    "TEXTBOOK_TUTOR_MODEL",
+    "TEXTBOOK_JSON_MODE"
+  ],
+  "runtime": {
+    "frontend": "Next.js App Router / React client workspace",
+    "api": "Next.js Node.js route handler",
+    "state": "Browser localStorage with server process memory for short-lived answer keys"
+  },
+  "dependencies": ["openai", "zod", "lucide-react"],
+  "notes": [
+    "Does not import mechanics or electricity business code.",
+    "The existing SubjectModule registration and preview remain compatible with the host."
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "Metadata": {
+    "title": "Intelligent Tutor",
+    "description": "拍照或上传题目，自动提取题目文字、公式和图形。"
+  },
+  "Header": {
+    "appName": "Intelligent Tutor"
+  },
+  "LanguageSwitcher": {
+    "groupLabel": "界面语言",
+    "en": "English",
+    "zh": "中文",
+    "switchToEn": "将界面切换为英文",
+    "switchToZh": "将界面切换为简体中文"
+  },
+  "Home": {
+    "tagline": "拍照或上传题目，自动提取题目文字、公式和图形。"
+  },
+  "Uploader": {
+    "title": "添加题目图片",
+    "dropHint": "把图片拖到这里，或按 Ctrl+V 粘贴截图",
+    "dropActive": "松开鼠标即可上传",
+    "chooseFile": "选择图片",
+    "chooseFileLabel": "从设备中选择图片文件",
+    "webCamera": "网页拍照",
+    "webCameraLabel": "在本页面打开摄像头拍照",
+    "systemCamera": "系统相机",
+    "systemCameraLabel": "用手机自带的相机应用拍照",
+    "formats": "支持 JPG、PNG、WEBP、HEIC，单张不超过 10 MB",
+    "errors": {
+      "UNSUPPORTED_TYPE": "不支持该文件格式，请使用 JPG、PNG、WEBP 或 HEIC。",
+      "FILE_TOO_LARGE": "图片超过 10 MB，请换一张小一点的图片。"
+    }
+  },
+  "Camera": {
+    "title": "网页拍照",
+    "previewLabel": "摄像头实时画面",
+    "starting": "正在打开摄像头…",
+    "capture": "拍照",
+    "captureLabel": "拍下当前画面",
+    "switch": "切换摄像头",
+    "switchLabel": "在前置和后置摄像头之间切换",
+    "cancel": "取消",
+    "cancelLabel": "关闭摄像头",
+    "retry": "重试",
+    "retryLabel": "重新尝试打开摄像头",
+    "useSystemCamera": "改用系统相机",
+    "useSystemCameraLabel": "关闭网页摄像头，改用手机自带的相机应用",
+    "qualityHint": "画面模糊或对不上焦？手机自带的系统相机通常拍得更清楚。",
+    "errors": {
+      "NOT_ALLOWED": "摄像头权限被拒绝。请在浏览器的网站设置中允许本网站使用摄像头，然后点“重试”。",
+      "NOT_FOUND": "这台设备上没有找到摄像头，可以改为上传图片。",
+      "INSECURE": "摄像头只能在 HTTPS 网址（或 localhost）下使用。请用 https:// 开头的网址打开本页面，或改用系统相机。",
+      "IN_USE": "摄像头正被其他应用占用，或无法启动。请关闭其他正在使用摄像头的应用后重试。",
+      "UNKNOWN": "摄像头出现了问题，请重试，或改用系统相机。"
+    }
+  },
+  "Cropper": {
+    "title": "裁剪和旋转",
+    "tip": "一次框选 1–3 道题，识别更准确",
+    "instructions": "拖动选框的边或角，框住题目区域。图片方向不对时可以旋转。",
+    "previewAlt": "正在裁剪的题目图片",
+    "preparing": "正在准备预览…",
+    "previewFailed": "无法生成预览，请换一张图片。",
+    "rotateLeft": "向左转",
+    "rotateLeftLabel": "将图片逆时针旋转 90°",
+    "rotateRight": "向右转",
+    "rotateRightLabel": "将图片顺时针旋转 90°",
+    "reset": "重置",
+    "resetLabel": "取消旋转并选中整张图片",
+    "confirm": "确认",
+    "confirmLabel": "使用选中的区域并继续",
+    "processing": "正在处理…",
+    "replace": "换一张图",
+    "replaceLabel": "放弃这张图片并重新选择",
+    "aria": {
+      "cropArea": "已选中的区域，可以用方向键移动",
+      "nwDragHandle": "从左上角调整大小",
+      "nDragHandle": "从上边调整大小",
+      "neDragHandle": "从右上角调整大小",
+      "eDragHandle": "从右边调整大小",
+      "seDragHandle": "从右下角调整大小",
+      "sDragHandle": "从下边调整大小",
+      "swDragHandle": "从左下角调整大小",
+      "wDragHandle": "从左边调整大小"
+    }
+  },
+  "Processing": {
+    "loading": "正在读取图片…",
+    "convertingHeic": "正在转换 HEIC 照片，可能需要几秒钟…",
+    "processing": "正在生成高清版和压缩版…",
+    "resultTitle": "图片已准备好",
+    "previewAlt": "处理后的题目图片",
+    "versionsInfo": "高清版 {hdWidth}×{hdHeight}，{hdSize} MB · 压缩版 {width}×{height}，{size} MB",
+    "hdDownscaled": "这张照片尺寸太大，高清版已按浏览器的内存上限等比缩小。",
+    "readyHint": "确认上面的图片无误后，点“开始识别”提取题目。",
+    "recrop": "重新裁剪",
+    "recropLabel": "返回修改裁剪范围或旋转方向",
+    "replace": "换一张图",
+    "replaceLabel": "放弃这张图片并重新选择",
+    "errors": {
+      "HEIC_CONVERT_FAILED": "无法转换这张 HEIC 照片。可以在 iPhone 的“设置 → 相机 → 格式”中改为“兼容性最佳”，或者对照片截图后上传截图。",
+      "DECODE_FAILED": "无法打开这张图片，文件可能已损坏或格式不受支持，请换一张。",
+      "PROCESS_FAILED": "处理图片时出错，请重试，或者框选小一点的区域。"
+    }
+  },
+  "Ocr": {
+    "recognize": "开始识别",
+    "recognizeLabel": "发送图片，识别其中的题目",
+    "recognizeAgain": "重新识别",
+    "recognizeAgainLabel": "对这张图片重新识别",
+    "recognizing": "正在识别…",
+    "summary": "识别出 {count} 道题、{figures} 个图形，用时 {seconds} 秒。",
+    "noQuestions": "没能提取出题目。可以重新识别，或者框选小一点的区域。",
+    "rawJson": "查看原始 JSON（公式和图形位置）",
+    "enterAccessCode": "输入访问码",
+    "enterAccessCodeLabel": "前往输入访问码的页面，当前的图片和识别结果会被清空",
+    "errors": {
+      "RATE_LIMITED": "请求太频繁了，请等一分钟后再试。",
+      "FILE_TOO_LARGE": "图片太大，无法发送识别，请框选小一点的区域。",
+      "UNSUPPORTED_TYPE": "这种图片格式无法发送识别，请换一张图片。",
+      "BAD_REQUEST": "识别请求无效，请重新选择图片。",
+      "OCR_TIMEOUT": "识别时间太长，请重试，或者一次少框选几道题。",
+      "OCR_FAILED": "识别失败，请重试。",
+      "OCR_BUSY": "识别服务正忙，请稍后再试。",
+      "OCR_BALANCE": "识别服务的账户余额不足，请联系网站管理员。",
+      "CONFIG_MISSING": "服务器还没有配置识别服务（缺少 API Key），请联系网站管理员。",
+      "CONFIG_INVALID": "服务器的识别配置无效（API Key 或模型名不对），请联系网站管理员。",
+      "UNAUTHORIZED": "还没有输入访问码，或者访问码已过期，请重新输入。",
+      "NETWORK": "无法连接服务器，请检查网络后重试。"
+    }
+  },
+  "Result": {
+    "title": "识别结果",
+    "questionLabel": "题目 {name}",
+    "types": {
+      "choice": "选择题",
+      "fill": "填空题",
+      "answer": "解答题",
+      "unknown": "其他"
+    },
+    "edited": "已修改",
+    "edit": "编辑",
+    "editLabel": "编辑题目 {name}",
+    "done": "完成",
+    "doneLabel": "完成编辑题目 {name}",
+    "restore": "恢复识别结果",
+    "restoreLabel": "撤销对题目 {name} 的修改，恢复识别出的原文",
+    "editHint": "直接修改 Markdown 源码。公式用 LaTeX：行内写 $...$，单独一行写 $$...$$。",
+    "editFigureHint": "移动 {placeholder} 可以调整图形的位置。",
+    "stemLabel": "题干",
+    "optionLabel": "选项 {label}",
+    "preview": "预览",
+    "figureLabel": "图 {id}",
+    "figureWithDescription": "图 {id}：{description}",
+    "figureNotLocated": "未能自动定位此图，点击手动框选",
+    "figureMissing": "识别结果里找不到图形 {id}。",
+    "confirmRerun": "重新识别会覆盖你的修改，确定继续吗？",
+    "confirmDiscard": "这样会清空识别结果，包括你对题目和图形的修改，确定继续吗？",
+    "rawTextTitle": "模型返回的原文"
+  },
+  "Figures": {
+    "cropping": "正在裁剪图形…",
+    "cropFailed": "这个图形裁剪失败，可以试试调整框选范围。",
+    "zoomLabel": "放大查看图 {id}",
+    "close": "关闭",
+    "adjust": "调整",
+    "adjustLabel": "调整图 {id} 的框选范围",
+    "delete": "删除",
+    "deleteLabel": "删除图 {id}",
+    "download": "下载 PNG",
+    "downloadLabel": "把图 {id} 下载为 PNG 图片",
+    "fileName": "第{question}题_图{figure}.png",
+    "selectManuallyLabel": "在原图上手动框选图 {id}",
+    "showBoxes": "显示识别框",
+    "showBoxesLabel": "在图片上显示识别出的图形框",
+    "boxLabel": "第{name}题 · {id}",
+    "addMissing": "添加遗漏的图形",
+    "addMissingLabel": "框选一个没有被识别出来的图形",
+    "editor": {
+      "adjustTitle": "调整图 {id}",
+      "addTitle": "添加遗漏的图形",
+      "instructions": "在图片上拖动，框住整个图形，包括图上的字母标注；拖动选框的边或角可以微调。图形会按你的选框原样裁剪。",
+      "imageAlt": "高清题目原图",
+      "question": "所属题目",
+      "placement": "放置位置",
+      "placementStem": "题干末尾",
+      "placementOption": "作为选项 {label} 的图形",
+      "noSelection": "请先在图片上画一个框。",
+      "cancel": "取消",
+      "save": "保存",
+      "saveLabel": "保存选框并重新裁剪图形"
+    }
+  },
+  "Export": {
+    "title": "复制与导出",
+    "copyText": "复制纯文本",
+    "copyTextLabel": "把题目复制为纯文本，公式保留 LaTeX 源码",
+    "copyMarkdown": "复制 Markdown",
+    "copyMarkdownLabel": "把题目复制为 Markdown，图形位置写成 [图]",
+    "copyRich": "复制为富文本（含图片）",
+    "copyRichLabel": "连同图形一起复制题目，可以直接粘贴到 Word 或 WPS",
+    "downloadAll": "下载全部图片",
+    "downloadAllLabel": "把所有图形打包成 ZIP 文件下载",
+    "figureMark": "[图]",
+    "zipName": "图形.zip",
+    "working": "正在准备…",
+    "copied": "已复制",
+    "downloadStarted": "已开始下载",
+    "errors": {
+      "COPY_FAILED": "复制失败，浏览器可能禁止了访问剪贴板，请重试。",
+      "RICH_UNSUPPORTED": "这个浏览器不支持复制带图片的内容（需要 HTTPS 或 localhost，以及较新的浏览器）。请改用“复制纯文本”和“下载全部图片”。",
+      "RICH_FAILED": "复制富文本失败。请重试，或改用“复制纯文本”和“下载全部图片”。",
+      "ZIP_FAILED": "打包失败。请重试，或者逐个下载图形。",
+      "NO_FIGURES": "没有可以下载的图形。"
+    }
+  },
+  "Engine": {
+    "label": "识别引擎",
+    "deepseek": "DeepSeek（在线）",
+    "tesseract": "Tesseract（本机，准确率较低）",
+    "tesseractHint": "在浏览器里运行，图片不会离开你的设备。准确率较低，不支持公式和图形。第一次使用需要下载几 MB 的语言包。"
+  },
+  "Fallback": {
+    "offer": "可以改用备选引擎识别。它在你的浏览器里运行，但准确率较低，不支持公式和图形。",
+    "useFallback": "改用备选识别",
+    "useFallbackLabel": "在本机用备选引擎识别这张图片",
+    "loadingEngine": "正在下载备选识别引擎和语言包… {percent}%",
+    "recognizing": "正在本机识别… {percent}%",
+    "progressLabel": "识别进度",
+    "notice": "备选引擎准确率较低，不支持公式和图形。",
+    "summary": "已在本机识别完成，用时 {seconds} 秒。",
+    "textTitle": "识别出的文字",
+    "empty": "没有识别出文字。可以换一张更清晰的照片，或者框选小一点的区域。",
+    "errors": {
+      "LOAD_FAILED": "备选识别引擎下载失败，请检查网络后重试。",
+      "FAILED": "备选引擎无法识别这张图片。请重试，或者框选小一点的区域。"
+    }
+  },
+  "Access": {
+    "metaTitle": "访问码 · 智慧教材",
+    "title": "请输入访问码",
+    "description": "输入访问码，开启你的科学探索。",
+    "label": "访问码",
+    "submit": "进入",
+    "submitLabel": "验证访问码并进入",
+    "submitting": "正在验证…",
+    "errors": {
+      "EMPTY": "请输入访问码。",
+      "INVALID": "访问码不正确，请检查后重试。",
+      "RATE_LIMITED": "尝试次数过多，请等一分钟后再试。"
+    }
+  },
+  "ErrorPage": {
+    "title": "页面出错了",
+    "description": "页面遇到了意外错误。请点“重试”；如果一直出错，可以重新加载页面（当前的图片和识别结果会被清空）。",
+    "retry": "重试",
+    "retryLabel": "重新显示页面",
+    "reload": "重新加载页面",
+    "reloadLabel": "重新加载整个页面"
+  },
+  "Footer": {
+    "privacy": "隐私说明：图片仅发送给 DeepSeek 用于识别，本站服务器不保存任何图片，图形裁剪全部在你的浏览器中完成。"
+  }
+}

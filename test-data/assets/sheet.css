@@ -1,0 +1,135 @@
+/* 测试题纸的公共样式：模仿打印出来的试卷，白底黑字、宋体 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: #e5e5e5;
+  font-family: "Songti SC", "STSong", "SimSun", "Times New Roman", serif;
+  color: #111;
+}
+
+.paper {
+  width: 760px;
+  margin: 0 auto;
+  padding: 40px 48px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.paper h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  text-align: center;
+}
+
+.paper .subtitle {
+  margin: 0 0 24px;
+  font-size: 14px;
+  text-align: center;
+  color: #444;
+}
+
+.section-title {
+  margin: 20px 0 8px;
+  font-weight: bold;
+}
+
+.q {
+  margin: 0 0 22px;
+}
+
+/* 选项一行四个 */
+.opts-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-left: 2em;
+}
+
+/* 选项两行两个 */
+.opts-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  padding-left: 2em;
+}
+
+/* 选项每行一个 */
+.opts-col {
+  padding-left: 2em;
+}
+
+/* 题干在左、图形在右 */
+.with-figure {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.with-figure > .text {
+  flex: 1;
+}
+
+.figure {
+  display: block;
+  margin: 8px auto;
+}
+
+.figure-caption {
+  margin: 0;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* 选项本身是图形 */
+.figure-opts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding-left: 2em;
+  text-align: center;
+}
+
+.blank {
+  display: inline-block;
+  width: 6em;
+  border-bottom: 1px solid #111;
+}
+
+table.data {
+  margin: 8px auto;
+  border-collapse: collapse;
+}
+
+table.data th,
+table.data td {
+  padding: 2px 14px;
+  border: 1px solid #111;
+  text-align: center;
+}
+
+svg text {
+  font-family: "Times New Roman", serif;
+  font-style: italic;
+  font-size: 15px;
+}
+
+/* 目录页 */
+.index li {
+  margin: 6px 0;
+}
+
+/* KaTeX 加载失败时 render.js 插入的提示条（截图前会看到，不会混进题纸） */
+.math-error {
+  max-width: 760px;
+  margin: 0 auto 16px;
+  padding: 10px 14px;
+  border: 1px solid #dc2626;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}

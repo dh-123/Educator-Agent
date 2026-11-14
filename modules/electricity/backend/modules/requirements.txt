@@ -1,0 +1,7 @@
+openai
+PySpice
+networkx
+matplotlib
+Pillow
+Flask
+Jinja2

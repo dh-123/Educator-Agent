@@ -1,0 +1,10 @@
+{
+  "id": "electricity",
+  "schemaVersion": 1,
+  "workspace": "modules/electricity/workspace.ts",
+  "backend": { "command": "python run.py", "directory": "modules/electricity/backend", "port": 5102, "health": "/api/electricity/backend/health" },
+  "hostRoutes": ["app/api/electricity/backend/[[...path]]/route.ts"],
+  "shared": ["modules/workspace-contracts.ts", "modules/shared/useBrowserDraft.ts"],
+  "capabilities": ["circuit-dc", "switches", "prediction", "diagnosis", "followup", "counterfactual", "study", "questionnaire", "expert-review"],
+  "optional": ["PySpice/ngspice", "LLM credentials", "diffusion models/GPU", "LaMa repository/checkpoints"]
+}

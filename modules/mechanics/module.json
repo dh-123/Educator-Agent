@@ -1,0 +1,8 @@
+{
+  "id": "mechanics", "schemaVersion": 1,
+  "workspace": "modules/mechanics/workspace.ts",
+  "shared": ["modules/shared/useBrowserDraft.ts"],
+  "hostRoutes": ["app/api/mechanics/derive/route.ts"],
+  "capabilities": ["incline", "pulley", "collision", "spring", "sandbox", "comparison", "derivation"],
+  "optional": ["DeepSeek credentials for manual AI derivation"]
+}

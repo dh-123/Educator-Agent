@@ -1,0 +1,8 @@
+-r requirements.txt
+torch
+diffusers
+transformers
+accelerate
+opencv-python
+safetensors
+# Optional LaMa additionally needs its repository/checkpoints, configured explicitly.

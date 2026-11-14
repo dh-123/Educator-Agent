@@ -1,0 +1,7 @@
+:root{color-scheme:light}
+body{font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif!important;background:#f7f9fb!important;color:#425b66!important;padding:20px!important;margin:0!important;box-sizing:border-box}
+button,input,select,textarea{font-family:inherit!important}
+button,a{border-radius:7px!important}
+.card{border:1px solid #dfe7ea!important;box-shadow:0 3px 12px #29495808!important}
+h1,h2,h3{color:#365c58!important}
+@media(max-width:600px){body{padding:12px!important}.card{flex-wrap:wrap;gap:10px}}

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ q.id|upper }} · {{ q.title }}</title>
+  <style>
+    body { font-family:'Segoe UI', Tahoma, sans-serif; background:#f4f7f6; margin:0; padding:24px; }
+    .container { max-width:980px; margin:0 auto; background:white; border-radius:12px; padding:28px; box-shadow:0 8px 24px rgba(0,0,0,.1); }
+    .back { color:#3498db; text-decoration:none; font-size:14px; }
+    h2 { margin:8px 0 4px; color:#2c3e50; }
+    .stem { color:#555; margin-bottom:16px; }
+    .dashboard { display:flex; gap:16px; background:#2c3e50; color:white; padding:14px 20px; border-radius:8px; flex-wrap:wrap; }
+    .dashboard div { flex:1; min-width:140px; }
+    .highlight { color:#f1c40f; font-size:1.25em; font-weight:bold; }
+    .dashboard.locked .highlight { color:#bdc3c7; }
+    .controls { display:grid; grid-template-columns:1fr 1fr; gap:14px 28px; margin:18px 0; }
+    .control { display:flex; flex-direction:column; gap:4px; }
+    .control label { font-size:14px; color:#555; }
+    .control input[type=range] { width:100%; }
+    .control .val { font-weight:bold; color:#2c3e50; }
+    .switch-row { margin:10px 0 16px; }
+    button { background:#3498db; color:white; border:none; padding:10px 20px; font-size:15px; border-radius:6px; cursor:pointer; transition:.2s; }
+    button:hover { background:#2980b9; }
+    button.red { background:#e74c3c; } button.red:hover { background:#c0392b; }
+    .reference-wrap { margin:14px 0 16px; padding:10px; border:1px solid #ddd; border-radius:8px; background:#fff; text-align:center; }
+    .reference-wrap img { max-width:100%; height:auto; display:block; margin:0 auto; }
+    .canvas-wrap { border:1px solid #ddd; border-radius:8px; overflow:hidden; background:#fafafa; }
+    .options { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
+    .options button { background:#ecf0f1; color:#2c3e50; text-align:left; }
+    .options button:hover { background:#d6dbdf; }
+    .options button.right { background:#27ae60; color:white; }
+    .options button.wrong { background:#e74c3c; color:white; }
+    .feedback { margin-top:14px; padding:12px; border-radius:8px; display:none; }
+    .feedback.show { display:block; }
+    .feedback.ok { background:#d4efdf; color:#1d6f42; }
+    .feedback.no { background:#fadbd8; color:#922b21; }
+    .mode-banner { margin:12px 0 14px; padding:10px 12px; border:1px solid #d8e2dd; border-radius:8px; background:#f8fbfa; color:#40515b; font-size:13px; }
+    .retry-note { margin-top:8px; color:#60717d; font-size:13px; min-height:18px; }
+    .paas-card, .task-next-card { display:none; margin-top:16px; border:1px solid #d8e2dd; border-radius:8px; background:#fbfdfc; padding:14px 16px; }
+    .paas-card.show, .task-next-card.show { display:block; }
+    .paas-scale { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+    .paas-scale button { background:#eef3f1; color:#2c3e50; border:1px solid #cfd9d4; padding:8px 11px; }
+    .paas-scale button.selected { background:#2f80aa; color:white; border-color:#2f80aa; }
+    .task-next-card a { display:inline-block; background:#60717d; color:white; padding:9px 12px; border-radius:6px; text-decoration:none; font-weight:700; margin-right:8px; }
+
+    /* ====== Comparison Panel ====== */
+    .comparison-panel { display:none; margin-top:20px; border:2px solid #ddd; border-radius:12px; overflow:hidden; background:#fff; }
+    .comparison-panel.show { display:block; animation: slideIn 0.5s ease; }
+    @keyframes slideIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    .comparison-header { background:#2c3e50; color:white; text-align:center; padding:12px; font-size:16px; font-weight:bold; }
+    .comparison-body { display:flex; gap:0; }
+    .comparison-side { flex:1; padding:20px 16px; position:relative; }
+    .comparison-side.before { background:#fef9e7; border-right:2px dashed #ccc; }
+    .comparison-side.after { background:#eafaf1; }
+    .side-title { text-align:center; font-weight:bold; font-size:15px; margin-bottom:14px; padding:6px 12px; border-radius:6px; }
+    .before .side-title { background:#f9e79f; color:#7d6608; }
+    .after .side-title { background:#82e0aa; color:#1e8449; }
+    .bulb-row { display:flex; align-items:center; gap:12px; margin:10px 0; padding:10px; border-radius:8px; background:rgba(255,255,255,0.7); }
+    .bulb-icon { width:44px; height:44px; border-radius:50%; border:3px solid #555; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:14px; color:#333; flex-shrink:0; position:relative; }
+    .bulb-info { flex:1; }
+    .bulb-name { font-weight:bold; font-size:14px; color:#2c3e50; }
+    .bulb-power { font-size:20px; font-weight:bold; margin:2px 0; }
+    .bulb-bar { height:10px; border-radius:5px; background:#ecf0f1; overflow:hidden; margin-top:4px; }
+    .bulb-bar-fill { height:100%; border-radius:5px; transition: width 1s ease; }
+    .bulb-change { font-size:12px; font-weight:bold; padding:2px 8px; border-radius:10px; display:inline-block; margin-top:4px; }
+    .change-up { background:#e74c3c; color:white; }
+    .change-down { background:#3498db; color:white; }
+    .change-same { background:#95a5a6; color:white; }
+    .comparison-footer { background:#f8f9fa; padding:12px 20px; border-top:1px solid #eee; }
+    .explanation-text { font-size:14px; color:#555; line-height:1.6; }
+    .arrow-col { display:flex; align-items:center; justify-content:center; font-size:28px; color:#2c3e50; padding:0 4px; flex-shrink:0; }
+
+    /* ====== Causal Reasoning Chain ====== */
+    .causal-chain { display:none; margin-top:20px; border:2px solid #3498db; border-radius:12px; overflow:hidden; background:#fff; }
+    .causal-chain.show { display:block; animation: slideIn 0.6s ease; }
+    .chain-header { background:#2980b9; color:white; padding:12px 20px; font-size:16px; font-weight:bold; display:flex; justify-content:space-between; align-items:center; }
+    .chain-header button { background:rgba(255,255,255,0.2); font-size:13px; padding:6px 14px; }
+    .chain-header button:hover { background:rgba(255,255,255,0.35); }
+    .chain-body { padding:20px 24px; }
+    .chain-steps { display:flex; flex-direction:column; gap:0; }
+    .chain-step { display:flex; align-items:stretch; gap:0; opacity:0.25; transform:translateX(-10px); transition: all 0.5s ease; }
+    .chain-step.active { opacity:1; transform:translateX(0); }
+    .chain-step.done { opacity:0.7; transform:translateX(0); }
+    .step-connector { width:36px; display:flex; flex-direction:column; align-items:center; flex-shrink:0; }
+    .step-dot { width:18px; height:18px; border-radius:50%; background:#bdc3c7; border:3px solid #fff; box-shadow:0 0 0 2px #bdc3c7; z-index:1; transition: all 0.4s; }
+    .chain-step.active .step-dot { background:#3498db; box-shadow:0 0 0 2px #3498db, 0 0 12px rgba(52,152,219,0.5); }
+    .chain-step.done .step-dot { background:#27ae60; box-shadow:0 0 0 2px #27ae60; }
+    .step-line { flex:1; width:3px; background:#ddd; min-height:10px; }
+    .chain-step.done .step-line { background:#27ae60; }
+    .step-content { flex:1; padding:8px 0 18px 12px; }
+    .step-title { font-weight:bold; font-size:15px; color:#2c3e50; }
+    .chain-step.active .step-title { color:#2980b9; }
+    .step-desc { font-size:13px; color:#777; margin-top:3px; line-height:1.5; }
+    .chain-step.active .step-desc { color:#555; }
+    .step-highlight { display:inline-block; padding:1px 6px; border-radius:3px; font-weight:bold; }
+    .hl-red { background:#fde8e8; color:#c0392b; }
+    .hl-green { background:#e8fde8; color:#1e8449; }
+    .hl-blue { background:#e8f0fd; color:#2471a3; }
+    .chain-progress { display:flex; align-items:center; gap:8px; margin-top:16px; padding-top:12px; border-top:1px solid #eee; }
+    .chain-progress-bar { flex:1; height:6px; background:#ecf0f1; border-radius:3px; overflow:hidden; }
+    .chain-progress-fill { height:100%; background:linear-gradient(90deg, #3498db, #27ae60); border-radius:3px; transition: width 0.5s; }
+    .chain-progress-text { font-size:12px; color:#888; min-width:60px; text-align:right; }
+
+
+    /* ====== Diagnosis Card & Follow-up Practice ====== */
+    .diag-card { display:none; margin-top:18px; border:2px solid #5dade2; border-radius:12px; overflow:hidden; background:#fff; }
+    .diag-card.show { display:block; animation: slideIn 0.6s ease; }
+    .diag-header { background:#5dade2; color:white; padding:12px 20px; font-size:16px; font-weight:bold; display:flex; justify-content:space-between; align-items:center; }
+    .diag-body { padding:16px 20px; color:#34495e; }
+    .diag-evidence { background:#f8f9fa; border:1px solid #e5e7eb; padding:12px; border-radius:8px; margin-top:10px; font-size:13px; color:#555; }
+    .followup-actions { margin-top:12px; display:flex; gap:10px; align-items:center; }
+    .followup-actions select { padding:6px 10px; border:1px solid #ccd; border-radius:6px; }
+
+    .exercise-card { display:none; margin-top:16px; border:2px solid #27ae60; border-radius:12px; overflow:hidden; background:#fff; }
+    .exercise-card.show { display:block; animation: slideIn 0.6s ease; }
+    .exercise-header { background:#27ae60; color:white; padding:12px 20px; font-size:16px; font-weight:bold; }
+    .exercise-body { padding:16px 20px; }
+    .exercise-goal { font-weight:bold; color:#2c3e50; }
+    .exercise-hint { margin-top:6px; color:#666; font-size:13px; }
+    .exercise-status { margin-top:10px; padding:10px; border-radius:8px; font-size:14px; }
+    .exercise-status.done { background:#d4efdf; color:#1d6f42; }
+    .exercise-status.pending { background:#f8f9fa; color:#7f8c8d; border:1px solid #e5e7eb; }
+
+    /* ====== AI Counterfactual Card (Diffusion + ControlNet) ====== */
+    .cf-card { display:none; margin-top:22px; border:1.5px dashed #b39ddb; border-radius:14px; padding:16px 18px 20px; background:linear-gradient(135deg, #f8f5ff 0%, #f4f7ff 45%, #fef8ff 100%); box-shadow:0 14px 32px rgba(91, 66, 178, 0.12); }
+    .cf-card.show { display:block; animation: slideIn 0.45s ease; }
+    .cf-head { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; flex-wrap:wrap; }
+    .cf-title { font-size:17px; font-weight:800; color:#5e35b1; letter-spacing:0.2px; }
+    .cf-sub { color:#5c6b7a; font-size:13px; line-height:1.6; max-width:640px; }
+    .cf-tags { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+    .cf-tag { background:#ede7f6; color:#5e35b1; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid #d6c8f4; }
+    .cf-rail { display:flex; gap:10px; align-items:center; color:#7b8a9a; font-size:12px; }
+    .cf-rail b { color:#34495e; }
+    .cf-meta { margin-top:12px; background:white; border:1px solid #e8eaf6; border-radius:12px; padding:12px; display:grid; gap:10px; }
+    .cf-meta-row { display:grid; grid-template-columns:96px 1fr; align-items:flex-start; gap:8px; }
+    .cf-meta-label { font-size:12px; color:#5e35b1; font-weight:700; letter-spacing:0.3px; }
+    .cf-meta code { display:block; background:#f6f7fb; border:1px solid #e1e4f2; color:#2c3e50; border-radius:8px; padding:8px 10px; font-size:12px; line-height:1.6; white-space:pre-wrap; word-break:break-word; }
+    .cf-meta-pill { display:inline-block; padding:4px 8px; background:#f0f4ff; color:#3451b2; border:1px solid #d7e0ff; border-radius:8px; font-size:12px; margin-right:6px; }
+    .cf-body { margin-top:12px; background:white; border-radius:12px; border:1px solid #e5e7eb; padding:14px; min-height:140px; }
+    .cf-loading { display:flex; align-items:center; gap:10px; color:#34495e; font-weight:600; }
+    .spinner { width:22px; height:22px; border:3px solid #dcd6f7; border-top-color:#5e35b1; border-radius:50%; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .cf-model-wrap { display:flex; flex-direction:column; gap:12px; }
+    .cf-model-hero { position:relative; overflow:hidden; border-radius:12px; background:#0f1116; border:1px solid #dfe3f5; }
+    .cf-model-hero::after { content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.04); pointer-events:none; }
+    .cf-model-img { width:100%; display:block; background:radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08), transparent 32%), #0d0e14; }
+    .cf-model-badge { position:absolute; top:12px; left:12px; background:rgba(94,53,177,0.92); color:white; padding:6px 10px; border-radius:10px; font-size:12px; font-weight:700; letter-spacing:0.3px; }
+    .cf-caption { font-size:13px; line-height:1.6; color:#4a5563; background:#f8f7ff; border:1px dashed #d7cbff; padding:10px 12px; border-radius:10px; }
+    .cf-toolbar { display:flex; gap:10px; flex-wrap:wrap; margin-top:4px; }
+    .cf-btn-ghost { border:1px solid #d6d8e6; background:#f5f7fb; color:#34495e; padding:8px 12px; border-radius:8px; cursor:pointer; font-size:13px; }
+    .cf-btn-ghost:hover { background:#eef1fb; border-color:#c8cbe0; }
+    .cf-label { font-size:12px; font-weight:700; color:#5e35b1; margin-bottom:6px; letter-spacing:0.2px; }
+    .cf-fallback { display:flex; flex-direction:column; gap:12px; }
+    .cf-fallback-legend { display:flex; justify-content:space-between; gap:10px; font-size:13px; color:#4b5563; background:#f9fafc; padding:10px; border-radius:10px; border:1px solid #e7e9f2; }
+    .cf-fallback-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .cf-fallback-column { background:#fbfcff; border:1px solid #edf0f8; border-radius:10px; padding:10px; display:flex; flex-direction:column; gap:8px; }
+    .cf-fallback-title { font-weight:700; color:#34495e; font-size:13px; }
+    .cf-fallback-bulb { background:#fff; border:1px solid #e7e9f2; border-radius:10px; padding:10px; }
+    .cf-bulb-visuals { display:flex; align-items:center; gap:12px; }
+    .cf-bulb-glow { width:70px; height:70px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-weight:800; color:#2c3e50; background:radial-gradient(circle at 50% 50%, rgba(255,220,120,0.9), rgba(255,220,120,0.3), rgba(255,255,255,0)); box-shadow:0 0 32px rgba(255, 200, 80, 0.25); border:1px solid #f1d5ff; }
+    .cf-bulb-glow.before { background:radial-gradient(circle at 50% 50%, rgba(166,200,255,0.8), rgba(166,200,255,0.15), rgba(255,255,255,0)); }
+    .cf-bulb-meta { font-size:12px; color:#4b5563; display:flex; flex-direction:column; gap:2px; }
+    .cf-bulb-change { display:inline-block; margin-top:6px; padding:4px 8px; border-radius:999px; font-size:12px; font-weight:700; }
+    .cf-change-same { background:#eef2f7; color:#6b7280; }
+    .cf-change-up { background:#fdecec; color:#c0392b; }
+    .cf-change-down { background:#eaf2ff; color:#2563eb; }
+    .cf-fallback-note { background:#f8f7ff; border:1px dashed #d7cbff; color:#5c6b7a; padding:10px 12px; border-radius:10px; font-size:12px; }
+    .cf-error { background:#fff5f5; border:1px solid #f8d7da; color:#a94442; padding:12px; border-radius:10px; font-weight:700; text-align:center; }
+    .cf-timeline { background:#0f1116; color:#d8e1ff; border-radius:12px; padding:12px; border:1px solid #1e2230; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.02); }
+    .cf-timeline-head { font-weight:800; letter-spacing:0.3px; margin-bottom:10px; color:#9bb2ff; }
+    .cf-timeline-gif { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:10px; }
+    .cf-timeline-step { background:linear-gradient(135deg, rgba(92,96,230,0.16), rgba(36,48,94,0.4)); border-radius:10px; padding:10px; border:1px solid rgba(130,160,255,0.22); position:relative; overflow:hidden; }
+    .cf-timeline-step::after { content:""; position:absolute; inset:0; border:1px solid rgba(255,255,255,0.03); border-radius:10px; pointer-events:none; }
+    .cf-timeline-bulb { font-weight:800; background:rgba(255,255,255,0.08); padding:8px 10px; border-radius:8px; margin-bottom:6px; color:#fefefe; box-shadow:0 0 12px rgba(255,255,255,0.08); }
+    .cf-timeline-bulb::before { content:"Light"; font-size:10px; letter-spacing:0.4px; color:#a5b5ff; margin-right:6px; text-transform:uppercase; }
+    .cf-timeline-meta { font-size:12px; color:#c7d2fe; display:flex; flex-direction:column; gap:2px; }
+    .cf-timeline-notes { margin:8px 0 0 0; padding-left:18px; color:#cdd6f8; font-size:12px; line-height:1.5; }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="{% if query_string %}/study?{{ query_string }}{% else %}/{% endif %}">← Back</a>
+    <h2>⚡ {{ q.id|upper }} · {{ q.title }}</h2>
+    <p class="stem">{{ q.stem }}</p>
+    <div class="mode-banner" id="modeBanner"></div>
+
+    {% if q.reference_image %}
+    <div class="reference-wrap">
+      <img src="/question_image/{{ q.id }}" alt="{{ q.id|upper }} circuit reference">
+    </div>
+    {% endif %}
+
+    <div class="dashboard locked" id="physicsDashboard">
+      <div>Main circuit current I<br><span id="val_i" class="highlight">--</span> A</div>
+      {% for b in q.bulbs %}
+      <div>{{ q.measure_label or 'Bulb' }} {{ b.label }} power<br><span id="val_p_{{ b.id }}" class="highlight">--</span> W</div>
+      {% endfor %}
+    </div>
+
+    <div class="controls">
+      {% for a in q.adjustable %}
+      <div class="control">
+        <label>{{ a.label }} = <span class="val" id="lbl_{{ a.id }}">{{ a.default }}</span> {{ a.unit }}</label>
+        <input type="range"
+               data-id="{{ a.id }}"
+               min="{{ a.min }}" max="{{ a.max }}" step="{{ a.step }}"
+               value="{{ a.default }}">
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if q.switch_id %}
+    <div class="switch-row">
+      <button id="switchBtn">🔌 Current state: switch open (click to close)</button>
+    </div>
+    {% endif %}
+
+    <div class="canvas-wrap">
+      <canvas id="circuitCanvas" width="800" height="400"></canvas>
+    </div>
+
+    <h3 style="margin-top:24px;color:#2c3e50">Your prediction:</h3>
+    <div class="options" id="optionsBox">
+      {% for o in q.options %}
+        <button data-key="{{ o.key }}">{{ o.key }}. {{ o.text }}</button>
+      {% endfor %}
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <div class="retry-note" id="retryNote"></div>
+
+    <div class="paas-card" id="paasCard">
+      <div style="font-weight:700;color:#2c3e50">Mental effort for this task</div>
+      <div style="font-size:13px;color:#60717d;margin-top:4px">1 = very low effort, 9 = very high effort</div>
+      <div class="paas-scale" id="paasScale"></div>
+      <div class="retry-note" id="paasStatus"></div>
+    </div>
+
+    <div class="task-next-card" id="taskNextCard"></div>
+
+    <!-- Misconception diagnosis card -->
+    <div class="diag-card" id="diagCard">
+      <div class="diag-header"><span>🧭 Misconception Diagnosis</span></div>
+      <div class="diag-body" id="diagBody"></div>
+    </div>
+
+    <!-- Follow-up practice card, shown after diagnosis -->
+    <div class="exercise-card" id="exerciseCard">
+      <div class="exercise-header">🎯 Adaptive Follow-up Practice</div>
+      <div class="exercise-body" id="exerciseBody"></div>
+    </div>
+
+    <!-- Comparison panel, generated after answer submission -->
+    <div class="comparison-panel" id="comparisonPanel">
+      <div class="comparison-header" id="compHeader">⚡ Physics-Based Comparison Feedback: Before -> After Switch Closure</div>
+      <div class="comparison-body">
+        <div class="comparison-side before">
+          <div class="side-title" id="beforeStateTitle">Switch Open (initial state)</div>
+          <div id="beforeBulbs"></div>
+        </div>
+        <div class="arrow-col">→</div>
+        <div class="comparison-side after">
+          <div class="side-title" id="afterStateTitle">Switch Closed (actual outcome)</div>
+          <div id="afterBulbs"></div>
+        </div>
+      </div>
+      <div class="comparison-footer">
+        <div class="explanation-text" id="explanationText"></div>
+      </div>
+    </div>
+
+    <!-- Causal reasoning chain, played step by step -->
+    <div class="causal-chain" id="causalChain">
+      <div class="chain-header">
+        <span>🔗 Causal Reasoning Chain: Why is this the answer?</span>
+        <div>
+          <button id="chainPrev">◀ Previous</button>
+          <button id="chainNext">Next ▶</button>
+          <button id="chainAuto">▶ Auto Play</button>
+        </div>
+      </div>
+      <div class="chain-body">
+        <div class="chain-steps" id="chainSteps"></div>
+        <div class="chain-progress">
+          <div class="chain-progress-bar"><div class="chain-progress-fill" id="chainProgressFill"></div></div>
+          <div class="chain-progress-text" id="chainProgressText">0 / 0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Counterfactual generation card; keeps only the model output area -->
+    <div class="cf-card" id="cfCard">
+      <div class="cf-toolbar" id="cfCtrlBar" style="justify-content:space-between">
+        <div style="display:flex;gap:8px;align-items:center">
+          <label style="font-size:12px;color:#4b5563">ControlNet mode</label>
+          <select id="cfControlMode" style="padding:6px 8px;border:1px solid #d6d8e6;border-radius:8px;font-size:12px;color:#34495e;">
+            <option value="canny">Canny standard</option>
+            <option value="canny_soft">Canny soft edges</option>
+            <option value="canny_sharp">Canny sharp edges</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span id="cfSeedLabel" style="font-size:12px;color:#4b5563">seed: —</span>
+          <button class="cf-btn-ghost" id="btnCfRetry">Retry seed</button>
+        </div>
+      </div>
+      <div class="cf-body" id="cfBody"></div>
+    </div>
+
+  </div>
+
+  <script id="q-data" type="application/json">{{ q_json | safe }}</script>
+  <script>
+    // Inject question config into JS by safely parsing the JSON script tag
+    window.QUESTION = JSON.parse(document.getElementById('q-data').textContent);
+  </script>
+  <script src="/static/circuit.js"></script>
+</body>
+</html>

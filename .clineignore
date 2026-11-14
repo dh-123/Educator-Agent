@@ -1,0 +1,15 @@
+# 含真实密钥的环境变量文件，禁止 AI 助手读取
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+# 注意：.env.example 是模板，不要在这里屏蔽它
+
+# `pnpm dev:https` 生成的本地 HTTPS 证书和私钥
+certificates/
+*.pem
+
+# 依赖与构建产物
+node_modules/
+.next/

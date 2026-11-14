@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Study Questionnaire</title>
+  <style>
+    body { font-family:'Segoe UI', Tahoma, sans-serif; background:#eef3f1; margin:0; padding:28px; color:#24313a; }
+    .shell { max-width:900px; margin:0 auto; background:white; border:1px solid #dfe7e3; border-radius:8px; padding:24px; box-shadow:0 6px 18px rgba(35,49,63,.07); }
+    a { color:#2f80aa; text-decoration:none; }
+    h1 { margin:8px 0 4px; color:#22313f; }
+    .meta { color:#60717d; font-size:13px; margin-bottom:18px; }
+    .item { border:1px solid #e3ebe7; border-radius:8px; padding:14px 16px; margin:12px 0; }
+    .prompt { font-weight:700; margin-bottom:10px; color:#22313f; }
+    .scale { display:flex; flex-wrap:wrap; gap:8px; }
+    .scale label { border:1px solid #cfd9d4; border-radius:6px; padding:8px 10px; cursor:pointer; background:#fbfdfc; }
+    textarea { width:100%; box-sizing:border-box; min-height:90px; resize:vertical; padding:10px; border:1px solid #cfd9d4; border-radius:6px; font:inherit; }
+    button { background:#2f80aa; color:white; border:none; border-radius:6px; padding:10px 16px; cursor:pointer; font-weight:700; }
+    button:hover { background:#256b90; }
+    .status { margin-top:14px; color:#2e7d52; font-weight:700; min-height:20px; }
+    .actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:16px; }
+    .btn { display:inline-block; background:#60717d; color:white; border-radius:6px; padding:10px 14px; text-decoration:none; font-weight:700; }
+  </style>
+</head>
+<body data-page="questionnaire" data-pid="{{ query_args.pid }}" data-sid="{{ query_args.sid }}" data-condition="{{ query_args.condition }}">
+  <main class="shell">
+    <a href="/study?{{ query_string }}">Back to study dashboard</a>
+    <h1>Study Questionnaire</h1>
+    <div class="meta">Participant {{ query_args.pid }} · Session {{ query_args.sid }} · {{ query_args.condition }}</div>
+    <form id="questionnaireForm">
+      {% for item in items %}
+      <section class="item"
+        data-instrument="{{ item.instrument }}"
+        data-subscale="{{ item.subscale }}"
+        data-item-id="{{ item.item_id }}"
+        data-item-text="{{ item.prompt }}"
+        data-scale-min="{{ item.scale_min }}"
+        data-scale-max="{{ item.scale_max }}"
+        data-reverse-scored="{{ 'true' if item.reverse_scored else 'false' }}">
+        <div class="prompt">{{ loop.index }}. {{ item.prompt }}</div>
+        {% if item.input_type == 'text' %}
+        <textarea name="{{ item.item_id }}"></textarea>
+        {% else %}
+        <div class="scale">
+          {% for val in range(item.scale_min, item.scale_max + 1) %}
+          <label><input type="radio" name="{{ item.item_id }}" value="{{ val }}" required> {{ val }}</label>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </section>
+      {% endfor %}
+      <div class="actions">
+        <button type="submit">Submit Questionnaire</button>
+        <a class="btn" href="/study?{{ query_string }}">Dashboard</a>
+      </div>
+      <div class="status" id="questionnaireStatus"></div>
+    </form>
+  </main>
+  <script src="/static/study.js"></script>
+</body>
+</html>

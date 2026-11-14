@@ -1,0 +1,7 @@
+.electricity-workspace{background:#fff;border:1px solid #dfe7ea;border-radius:13px;overflow:hidden;color:#4a6872}
+.electricity-toolbar{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:18px;border-bottom:1px solid #e6ecef}
+.electricity-toolbar strong{font-size:15px;color:#365c58}.electricity-toolbar p{font-size:12px;margin-top:6px;color:#82969e}
+.electricity-toolbar nav{display:flex;gap:8px;flex-wrap:wrap}.electricity-workspace button{padding:8px 12px;border:1px solid #dce6e9;border-radius:7px;background:#f7faf9;color:#46685c;cursor:pointer;font-size:12px}.electricity-workspace button:disabled{opacity:.5}
+.electricity-workspace iframe{width:100%;min-height:950px;height:80vh;border:0;display:block;background:#f7f9fb}.electricity-workspace>[role]{padding:16px;font-size:13px;line-height:1.8}
+.electricity-workspace [hidden]{display:none!important}.electricity-notes{padding:20px;font-size:13px;line-height:1.9}.electricity-notes textarea{display:block;width:100%;min-height:180px;box-sizing:border-box;padding:12px;margin:12px 0;border:1px solid #dfe7ea;border-radius:8px}
+@media(max-width:600px){.electricity-toolbar{padding:12px}.electricity-workspace iframe{min-height:900px}}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>04 选项是图形</title>
+    <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+    <link rel="stylesheet" href="assets/sheet.css" />
+    <script defer src="vendor/katex/katex.min.js"></script>
+    <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+    <script defer src="assets/render.js"></script>
+  </head>
+  <body>
+    <!-- 测试点：四个选项都是图形（options[].figureId），卡片窄时 2×2、宽时 1×4 网格 -->
+    <div class="paper">
+      <h1>高一数学 函数图象</h1>
+      <p class="subtitle">一、选择题</p>
+
+      <div class="q">
+        <div>9. 函数 $y=\dfrac{1}{x}$ 的大致图象是（　　）</div>
+        <div class="figure-opts">
+          <!-- A：反比例函数（正确答案） -->
+          <div>
+            <svg class="figure" width="120" height="100" viewBox="0 0 120 100" aria-label="A">
+              <g stroke="#111" stroke-width="1.2" fill="none">
+                <line x1="2" y1="50" x2="118" y2="50" />
+                <line x1="60" y1="98" x2="60" y2="2" />
+                <path d="M 64 4 Q 67 46 116 47" stroke-width="1.6" />
+                <path d="M 56 96 Q 53 54 4 53" stroke-width="1.6" />
+              </g>
+              <text x="108" y="64">x</text>
+              <text x="64" y="12">y</text>
+              <text x="48" y="64">O</text>
+            </svg>
+            <div>A</div>
+          </div>
+          <!-- B：过原点的直线 -->
+          <div>
+            <svg class="figure" width="120" height="100" viewBox="0 0 120 100" aria-label="B">
+              <g stroke="#111" stroke-width="1.2" fill="none">
+                <line x1="2" y1="50" x2="118" y2="50" />
+                <line x1="60" y1="98" x2="60" y2="2" />
+                <line x1="12" y1="92" x2="108" y2="8" stroke-width="1.6" />
+              </g>
+              <text x="108" y="64">x</text>
+              <text x="64" y="12">y</text>
+              <text x="48" y="64">O</text>
+            </svg>
+            <div>B</div>
+          </div>
+          <!-- C：开口向上的抛物线 -->
+          <div>
+            <svg class="figure" width="120" height="100" viewBox="0 0 120 100" aria-label="C">
+              <g stroke="#111" stroke-width="1.2" fill="none">
+                <line x1="2" y1="50" x2="118" y2="50" />
+                <line x1="60" y1="98" x2="60" y2="2" />
+                <path d="M 25 8 Q 60 92 95 8" stroke-width="1.6" />
+              </g>
+              <text x="108" y="64">x</text>
+              <text x="64" y="12">y</text>
+              <text x="48" y="64">O</text>
+            </svg>
+            <div>C</div>
+          </div>
+          <!-- D：指数函数 -->
+          <div>
+            <svg class="figure" width="120" height="100" viewBox="0 0 120 100" aria-label="D">
+              <g stroke="#111" stroke-width="1.2" fill="none">
+                <line x1="2" y1="50" x2="118" y2="50" />
+                <line x1="60" y1="98" x2="60" y2="2" />
+                <path d="M 4 47 Q 80 46 102 4" stroke-width="1.6" />
+              </g>
+              <text x="108" y="64">x</text>
+              <text x="64" y="12">y</text>
+              <text x="48" y="64">O</text>
+            </svg>
+            <div>D</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

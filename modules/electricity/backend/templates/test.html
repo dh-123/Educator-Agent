@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ phase_cfg.title }}</title>
+  <style>
+    body { font-family:'Segoe UI', Tahoma, sans-serif; background:#eef3f1; margin:0; padding:28px; color:#24313a; }
+    .shell { max-width:880px; margin:0 auto; background:white; border:1px solid #dfe7e3; border-radius:8px; padding:24px; box-shadow:0 6px 18px rgba(35,49,63,.07); }
+    a { color:#2f80aa; text-decoration:none; }
+    h1 { margin:8px 0 4px; color:#22313f; }
+    .meta { color:#60717d; font-size:13px; margin-bottom:18px; }
+    fieldset { border:1px solid #e3ebe7; border-radius:8px; padding:14px 16px; margin:12px 0; }
+    legend { font-weight:700; color:#22313f; padding:0 6px; }
+    .prompt { margin:4px 0 10px; line-height:1.5; }
+    label.option { display:block; margin:8px 0; color:#34495e; }
+    button { background:#2f80aa; color:white; border:none; border-radius:6px; padding:10px 16px; cursor:pointer; font-weight:700; }
+    button:hover { background:#256b90; }
+    .status { margin-top:14px; color:#2e7d52; font-weight:700; min-height:20px; }
+    .actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:16px; }
+    .btn { display:inline-block; background:#60717d; color:white; border-radius:6px; padding:10px 14px; text-decoration:none; font-weight:700; }
+  </style>
+</head>
+<body data-page="test" data-phase="{{ phase }}" data-pid="{{ query_args.pid }}" data-sid="{{ query_args.sid }}" data-condition="{{ query_args.condition }}">
+  <main class="shell">
+    <a href="/study?{{ query_string }}">Back to study dashboard</a>
+    <h1>{{ phase_cfg.title }}</h1>
+    <div class="meta">{{ phase_cfg.description }} · Participant {{ query_args.pid }} · {{ query_args.condition }}</div>
+    <form id="studyTestForm">
+      {% for item in phase_cfg["items"] %}
+      <fieldset class="study-item" data-item-id="{{ item.item_id }}">
+        <legend>{{ loop.index }} · {{ item.concept }}</legend>
+        <div class="prompt">{{ item.prompt }}</div>
+        {% for opt in item.options %}
+        <label class="option"><input type="radio" name="{{ item.item_id }}" value="{{ opt.key }}" required> {{ opt.key }}. {{ opt.text }}</label>
+        {% endfor %}
+      </fieldset>
+      {% endfor %}
+      <div class="actions">
+        <button type="submit">Submit {{ phase_cfg.title }}</button>
+        <a class="btn" href="/study?{{ query_string }}">Dashboard</a>
+      </div>
+      <div class="status" id="testStatus"></div>
+    </form>
+  </main>
+  <script src="/static/study.js"></script>
+</body>
+</html>

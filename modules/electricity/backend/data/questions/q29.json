@@ -1,0 +1,131 @@
+{
+  "id": "q29",
+  "title": "Effect of Closing the Switch on Bulb Brightness",
+  "stem": "In the circuit shown, after switch S is closed, how will the brightness of bulbs A, B, and C change?",
+  "image": "data/test_c3.png",
+  "image_bboxes": [
+    [505, 130, 575, 180],
+    [645, 170, 720, 220],
+    [645, 95, 720, 145]
+  ],
+  "components": [
+    {"type": "V",  "id": "1", "nodes": ["in", "0"],  "value": 12.0},
+    {"type": "R",  "id": "A", "nodes": ["in", "n1"], "value": 10.0},
+    {"type": "R",  "id": "B", "nodes": ["n1", "0"],  "value": 10.0},
+    {"type": "SW", "id": "S", "nodes": ["n1", "n2"], "closed": false},
+    {"type": "R",  "id": "C", "nodes": ["n2", "0"],  "value": 10.0}
+  ],
+  "adjustable": [
+    {"id": "1", "label": "Supply voltage V1", "min": 1, "max": 24, "step": 0.5, "default": 12.0, "unit": "V"},
+    {"id": "A", "label": "Bulb A resistance R_A", "min": 1, "max": 50, "step": 1, "default": 10.0, "unit": "Ω"},
+    {"id": "B", "label": "Bulb B resistance R_B", "min": 1, "max": 50, "step": 1, "default": 10.0, "unit": "Ω"},
+    {"id": "C", "label": "Bulb C resistance R_C", "min": 1, "max": 50, "step": 1, "default": 10.0, "unit": "Ω"}
+  ],
+  "switch_id": "S",
+  "bulbs": [
+    {"id": "A", "spice": "R_A", "x": 250, "y": 250, "label": "A"},
+    {"id": "B", "spice": "R_B", "x": 500, "y": 250, "label": "B"},
+    {"id": "C", "spice": "R_C", "x": 500, "y": 100, "label": "C"}
+  ],
+  "wires": [
+    {"path": [[150,250],[150,350],[650,350],[650,250],[150,250]], "branch": "main"},
+    {"path": [[350,250],[350,100],[650,100],[650,250]], "branch": "C"}
+  ],
+  "battery": {"x": 400, "y": 350, "label": "12V"},
+  "switch": {"x1": 400, "y1": 100, "x2": 460, "y2": 100},
+  "causal_chain": [
+    {
+      "title": "Switch S closes",
+      "desc": "Switch S changes from open to closed, so the branch containing bulb C <span class='step-highlight hl-blue'>is connected to the circuit</span>",
+      "highlight": ["switch"]
+    },
+    {
+      "title": "Bulb C joins the branch with B",
+      "desc": "C and B <span class='step-highlight hl-blue'>form a parallel branch</span>, with equivalent resistance R_parallel = R_B*R_C/(R_B+R_C) = 5 ohm",
+      "highlight": ["C", "B"]
+    },
+    {
+      "title": "Total circuit resistance decreases",
+      "desc": "Total resistance = R_A + R_parallel = 10 + 5 = <span class='step-highlight hl-green'>15 ohm</span> (previously R_A + R_B = 20 ohm)",
+      "highlight": ["A"]
+    },
+    {
+      "title": "Main circuit current increases",
+      "desc": "I = V/R_total = 12/15 = <span class='step-highlight hl-red'>0.8A</span> (previously 12/20 = 0.6A, a 33% increase)",
+      "highlight": ["main"]
+    },
+    {
+      "title": "Bulb A brightens",
+      "desc": "P_A = I^2*R_A = 0.8^2*10 = <span class='step-highlight hl-red'>6.4W</span> (previously 3.6W)<br>The main circuit current increases -> A's power increases -> <b>A brightens</b>",
+      "highlight": ["A"]
+    },
+    {
+      "title": "Bulb B dims",
+      "desc": "V_B = V - I*R_A = 12 - 0.8*10 = 4V (previously 6V)<br>P_B = V_B^2/R_B = 16/10 = <span class='step-highlight hl-blue'>1.6W</span> (previously 3.6W) -> <b>B dims</b>",
+      "highlight": ["B"]
+    },
+    {
+      "title": "Conclusion: A brightens, B dims",
+      "desc": "Closing the switch -> lower parallel equivalent resistance -> larger main current -> <span class='step-highlight hl-red'>A receives a larger voltage drop and brightens</span>, while <span class='step-highlight hl-blue'>B receives a smaller voltage drop and dims</span>",
+      "highlight": ["A", "B"]
+    }
+  ],
+  "options": [
+    {"key": "A", "text": "Bulb A brightens, and bulb B dims", "correct": true,
+     "claimed_powers": {"A": 6.4, "B": 1.6, "C": 1.6},
+     "claimed_labels": {"A": "A brighter 6.4W", "B": "B dimmer 1.6W", "C": "C lit 1.6W"},
+     "counterfactual_prompt": "bright glowing yellow light halo on circuit diagram",
+     "sd_bulb_prompts": [
+       {"bbox": [505, 130, 575, 180], "prompt": "bright intense golden glowing lightbulb, strong warm yellow radial light, high power on circuit schematic", "strength": 0.55},
+       {"bbox": [645, 170, 720, 220], "prompt": "dim faint lightbulb, very weak pale glow, low power barely lit on circuit schematic", "strength": 0.38},
+       {"bbox": [645, 95, 720, 145],  "prompt": "medium warm orange glowing lightbulb, moderate light on circuit schematic", "strength": 0.45}
+     ],
+     "bulb_effects": [
+       {"id": "A", "color": [255, 220, 60],  "intensity": 0.95, "label": "A brighter"},
+       {"id": "B", "color": [255, 80, 30],   "intensity": 0.2,  "label": "B dimmer"},
+       {"id": "C", "color": [255, 200, 50],  "intensity": 0.6,  "label": "C on"}
+     ]},
+    {"key": "B", "text": "Bulb A dims, and bulb B brightens", "correct": false,
+     "claimed_powers": {"A": 1.6, "B": 6.4, "C": 1.6},
+     "claimed_labels": {"A": "A dimmer 1.6W", "B": "B brighter 6.4W", "C": "C lit 1.6W"},
+     "counterfactual_prompt": "bright orange-red glow halo on circuit diagram",
+     "sd_bulb_prompts": [
+       {"bbox": [505, 130, 575, 180], "prompt": "dim faint lightbulb, very weak pale glow, low power barely lit on circuit schematic", "strength": 0.38},
+       {"bbox": [645, 170, 720, 220], "prompt": "bright intense golden glowing lightbulb, strong warm yellow radial light, high power on circuit schematic", "strength": 0.55},
+       {"bbox": [645, 95, 720, 145],  "prompt": "medium warm orange glowing lightbulb, moderate light on circuit schematic", "strength": 0.45}
+     ],
+     "bulb_effects": [
+       {"id": "A", "color": [255, 80, 30],   "intensity": 0.2,  "label": "A dimmer"},
+       {"id": "B", "color": [255, 220, 60],  "intensity": 0.95, "label": "B brighter"},
+       {"id": "C", "color": [255, 200, 50],  "intensity": 0.6,  "label": "C on"}
+     ]},
+    {"key": "C", "text": "All three bulbs remain at the same brightness", "correct": false,
+     "claimed_powers": {"A": 3.6, "B": 3.6, "C": 0.0},
+     "claimed_labels": {"A": "A same 3.6W", "B": "B same 3.6W", "C": "C still off"},
+     "counterfactual_prompt": "soft warm orange glow on circuit diagram",
+     "sd_bulb_prompts": [
+       {"bbox": [505, 130, 575, 180], "prompt": "medium warm steady orange glowing lightbulb, moderate even light on circuit schematic", "strength": 0.42},
+       {"bbox": [645, 170, 720, 220], "prompt": "medium warm steady orange glowing lightbulb, moderate even light on circuit schematic", "strength": 0.42},
+       {"bbox": [645, 95, 720, 145],  "prompt": "medium warm steady orange glowing lightbulb, moderate even light on circuit schematic", "strength": 0.42}
+     ],
+     "bulb_effects": [
+       {"id": "A", "color": [255, 180, 50],  "intensity": 0.5,  "label": "A same"},
+       {"id": "B", "color": [255, 180, 50],  "intensity": 0.5,  "label": "B same"},
+       {"id": "C", "color": [255, 180, 50],  "intensity": 0.5,  "label": "C same"}
+     ]},
+    {"key": "D", "text": "All three bulbs burn out", "correct": false,
+     "claimed_powers": {"A": 0.0, "B": 0.0, "C": 0.0},
+     "claimed_labels": {"A": "A burned out", "B": "B burned out", "C": "C burned out"},
+     "counterfactual_prompt": "charred burn marks, sparks on circuit diagram",
+     "sd_bulb_prompts": [
+       {"bbox": [505, 130, 575, 180], "prompt": "burnt out lightbulb, black charred glass, dark smoke wisps, broken filament on circuit schematic", "strength": 0.52},
+       {"bbox": [645, 170, 720, 220], "prompt": "burnt out lightbulb, black charred glass, dark smoke wisps, broken filament on circuit schematic", "strength": 0.52},
+       {"bbox": [645, 95, 720, 145],  "prompt": "burnt out lightbulb, black charred glass, dark smoke wisps, broken filament on circuit schematic", "strength": 0.52}
+     ],
+     "bulb_effects": [
+       {"id": "A", "color": [255, 60, 0],    "intensity": 1.0,  "label": "A burned!"},
+       {"id": "B", "color": [255, 60, 0],    "intensity": 1.0,  "label": "B burned!"},
+       {"id": "C", "color": [80, 80, 80],    "intensity": 0.8,  "label": "C burned!"}
+     ]}
+  ]
+}

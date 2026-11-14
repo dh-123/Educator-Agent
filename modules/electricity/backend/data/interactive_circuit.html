@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>动态电路交互支架 - TLT Paper Demo</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 800px; }
+        .header { text-align: center; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px; }
+        .dashboard { display: flex; justify-content: space-around; background: #2c3e50; color: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; font-size: 1.2em; font-weight: bold; }
+        .dashboard span { color: #e74c3c; }
+        .controls { display: flex; justify-content: space-around; margin-bottom: 20px; }
+        .control-group { display: flex; flex-direction: column; align-items: center; width: 40%; }
+        input[type=range] { width: 100%; margin: 10px 0; }
+        canvas { background: #fafafa; border: 1px solid #ddd; border-radius: 8px; cursor: crosshair; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>⚡ 神经符号交互电路支架 (Neuro-Symbolic Scaffolding)</h2>
+            <p>基于物理引擎实时解算：电流 I = V/R, 功率 P = V²/R</p>
+        </div>
+        
+        <div class="dashboard">
+            <div>电压 (V): <span id="val_v">3.0</span> V</div>
+            <div>电阻 (R): <span id="val_r">10.0</span> Ω</div>
+            <div>👉 当前电流 (I): <span id="val_i" style="color: #3498db;">0.00</span> A</div>
+            <div>🔥 发热功率 (P): <span id="val_p" style="color: #f1c40f;">0.00</span> W</div>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>调整电压源 (1.5V - 12.0V)</label>
+                <input type="range" id="slider_v" min="1.5" max="12.0" step="0.5" value="3.0">
+            </div>
+            <div class="control-group">
+                <label>调整负载电阻 (5Ω - 50Ω)</label>
+                <input type="range" id="slider_r" min="5" max="50" step="1" value="10.0">
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <canvas id="circuitCanvas" width="700" height="400"></canvas>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('circuitCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // DOM 元素
+        const sliderV = document.getElementById('slider_v');
+        const sliderR = document.getElementById('slider_r');
+        const valV = document.getElementById('val_v');
+        const valR = document.getElementById('val_r');
+        const valI = document.getElementById('val_i');
+        const valP = document.getElementById('val_p');
+
+        // 物理变量
+        let V = parseFloat(sliderV.value);
+        let R = parseFloat(sliderR.value);
+        let I = 0;
+        let P = 0;
+
+        // 动画变量
+        let particles = Array.from({length: 20}, (_, i) => i / 20); // 均匀分布的电子
+
+        function updatePhysics() {
+            V = parseFloat(sliderV.value);
+            R = parseFloat(sliderR.value);
+            I = V / R;
+            P = (V * V) / R;
+
+            valV.innerText = V.toFixed(1);
+            valR.innerText = R.toFixed(1);
+            valI.innerText = I.toFixed(3);
+            valP.innerText = P.toFixed(3);
+        }
+
+        // 获取路径上的坐标 (矩形回路)
+        function getPosOnPath(progress) {
+            const p = progress % 1;
+            const len = 400 + 200 + 400 + 200; // 矩形周长
+            const curr = p * len;
+            
+            // 左上角 (150, 100), 右上角 (550, 100), 右下角 (550, 300), 左下角 (150, 300)
+            if (curr < 400) return { x: 150 + curr, y: 100 }; // 上边 (向右)
+            if (curr < 600) return { x: 550, y: 100 + (curr - 400) }; // 右边 (向下)
+            if (curr < 1000) return { x: 550 - (curr - 600), y: 300 }; // 下边 (向左)
+            return { x: 150, y: 300 - (curr - 1000) }; // 左边 (向上)
+        }
+
+        function drawCircuit() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // 1. 绘制导线
+            ctx.beginPath();
+            ctx.rect(150, 100, 400, 200);
+            ctx.strokeStyle = '#2c3e50';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            // 2. 绘制电池 (左侧)
+            ctx.fillStyle = '#fafafa';
+            ctx.fillRect(130, 180, 40, 40); // 清除背景线
+            ctx.beginPath();
+            ctx.moveTo(130, 190); ctx.lineTo(170, 190); // 长线(正极)
+            ctx.lineWidth = 4; ctx.strokeStyle = 'black'; ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(140, 210); ctx.lineTo(160, 210); // 短线(负极)
+            ctx.lineWidth = 8; ctx.stroke();
+            ctx.fillStyle = 'black';
+            ctx.font = '20px Arial';
+            ctx.fillText(V.toFixed(1) + 'V', 80, 205);
+
+            // 3. 绘制电阻 (右侧) 及热力发光特效
+            ctx.fillStyle = '#fafafa';
+            ctx.fillRect(530, 150, 40, 100); // 清除背景线
+            
+            // 发光特效 (基于功率 P)
+            ctx.save();
+            if (P > 0) {
+                // 功率越高，发光越强、越偏向亮黄色
+                ctx.shadowBlur = Math.min(P * 20, 80); 
+                const heatColor = P > 1 ? '#f1c40f' : '#e74c3c'; // 超过1W变黄，否则红色
+                ctx.shadowColor = heatColor;
+                ctx.strokeStyle = heatColor;
+            } else {
+                ctx.strokeStyle = 'black';
+            }
+            
+            // 画锯齿形电阻
+            ctx.beginPath();
+            ctx.moveTo(550, 150);
+            ctx.lineTo(530, 165); ctx.lineTo(570, 185);
+            ctx.lineTo(530, 205); ctx.lineTo(570, 225);
+            ctx.lineTo(550, 240);
+            ctx.lineWidth = 4;
+            ctx.stroke();
+            ctx.restore();
+            
+            ctx.fillStyle = 'black';
+            ctx.fillText(R.toFixed(1) + 'Ω', 590, 205);
+
+            // 4. 绘制流动的电子 (基于电流 I)
+            ctx.fillStyle = '#3498db';
+            particles.forEach((p, index) => {
+                // 电子移动速度与电流成正比 (为了视觉效果乘以一个系数)
+                const speed = I * 0.005; 
+                particles[index] = (p + speed) % 1;
+                
+                const pos = getPosOnPath(particles[index]);
+                ctx.beginPath();
+                ctx.arc(pos.x, pos.y, 6, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            requestAnimationFrame(drawCircuit);
+        }
+
+        // 监听滑块变化
+        sliderV.addEventListener('input', updatePhysics);
+        sliderR.addEventListener('input', updatePhysics);
+
+        // 初始化
+        updatePhysics();
+        drawCircuit();
+    </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+{
+  "dependencies": { "next": "16.3.8", "react": "19.2.8", "react-dom": "19.2.8", "matter-js": "^0.20.0", "lucide-react": "^1.51.0", "openai": "^7.27.0", "zod": "^4.6.5" },
+  "devDependencies": { "typescript": "^5", "@types/matter-js": "^0.20.2", "@types/node": "^20", "@types/react": "^19", "@types/react-dom": "^19" }
+}

@@ -1,0 +1,449 @@
+{
+  "id": "q26",
+  "title": "Brightness After Increasing Series Resistance C",
+  "stem": "If you increase the resistance C, what happens to the brightness of bulbs A and B?",
+  "reference_image": "my paper/26.png",
+  "measure_label": "Bulb",
+  "enable_counterfactual": false,
+  "components": [
+    {
+      "type": "V",
+      "id": "1",
+      "nodes": [
+        "in",
+        "0"
+      ],
+      "value": 12.0
+    },
+    {
+      "type": "R",
+      "id": "A",
+      "nodes": [
+        "in",
+        "n1"
+      ],
+      "value": 10.0
+    },
+    {
+      "type": "R",
+      "id": "C",
+      "nodes": [
+        "n1",
+        "n2"
+      ],
+      "value": 10.0
+    },
+    {
+      "type": "R",
+      "id": "B",
+      "nodes": [
+        "n2",
+        "0"
+      ],
+      "value": 10.0
+    }
+  ],
+  "comparison": {
+    "before": {
+      "label": "Before: original C",
+      "components": [
+        {
+          "type": "V",
+          "id": "1",
+          "nodes": [
+            "in",
+            "0"
+          ],
+          "value": 12.0
+        },
+        {
+          "type": "R",
+          "id": "A",
+          "nodes": [
+            "in",
+            "n1"
+          ],
+          "value": 10.0
+        },
+        {
+          "type": "R",
+          "id": "C",
+          "nodes": [
+            "n1",
+            "n2"
+          ],
+          "value": 10.0
+        },
+        {
+          "type": "R",
+          "id": "B",
+          "nodes": [
+            "n2",
+            "0"
+          ],
+          "value": 10.0
+        }
+      ]
+    },
+    "after": {
+      "label": "After: C increased",
+      "components": [
+        {
+          "type": "V",
+          "id": "1",
+          "nodes": [
+            "in",
+            "0"
+          ],
+          "value": 12.0
+        },
+        {
+          "type": "R",
+          "id": "A",
+          "nodes": [
+            "in",
+            "n1"
+          ],
+          "value": 10.0
+        },
+        {
+          "type": "R",
+          "id": "C",
+          "nodes": [
+            "n1",
+            "n2"
+          ],
+          "value": 10.0
+        },
+        {
+          "type": "R",
+          "id": "B",
+          "nodes": [
+            "n2",
+            "0"
+          ],
+          "value": 10.0
+        }
+      ],
+      "adjustments": {
+        "C": {
+          "op": "scale",
+          "factor": 2.0
+        }
+      }
+    }
+  },
+  "adjustable": [
+    {
+      "id": "1",
+      "label": "Supply voltage V1",
+      "min": 1,
+      "max": 24,
+      "step": 0.5,
+      "default": 12.0,
+      "unit": "V"
+    },
+    {
+      "id": "A",
+      "label": "Bulb A resistance",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "default": 10.0,
+      "unit": "ohm"
+    },
+    {
+      "id": "C",
+      "label": "Resistor C",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "default": 10.0,
+      "unit": "ohm"
+    },
+    {
+      "id": "B",
+      "label": "Bulb B resistance",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "default": 10.0,
+      "unit": "ohm"
+    }
+  ],
+  "bulbs": [
+    {
+      "id": "A",
+      "spice": "R_A",
+      "x": 280,
+      "y": 160,
+      "label": "A"
+    },
+    {
+      "id": "C",
+      "spice": "R_C",
+      "x": 410,
+      "y": 160,
+      "label": "C"
+    },
+    {
+      "id": "B",
+      "spice": "R_B",
+      "x": 540,
+      "y": 160,
+      "label": "B"
+    }
+  ],
+  "wires": [
+    {
+      "path": [
+        [
+          200,
+          160
+        ],
+        [
+          620,
+          160
+        ],
+        [
+          620,
+          320
+        ],
+        [
+          200,
+          320
+        ],
+        [
+          200,
+          160
+        ]
+      ],
+      "branch": "main"
+    }
+  ],
+  "battery": {
+    "x": 410,
+    "y": 320,
+    "label": "12V"
+  },
+  "feedback_explanation": "A, C, and B are in series. Increasing C increases the total resistance, so the same current through A and B decreases. Since each bulb's power is I^2R, both A and B dim.",
+  "causal_chain": [
+    {
+      "title": "C increases",
+      "desc": "The middle resistance C becomes larger while the circuit remains a single series loop.",
+      "highlight": [
+        "C"
+      ]
+    },
+    {
+      "title": "Total resistance increases",
+      "desc": "For equal 10 ohm elements, total resistance changes from 30 ohm to 40 ohm when C doubles.",
+      "highlight": [
+        "main"
+      ]
+    },
+    {
+      "title": "Series current decreases",
+      "desc": "With a fixed 12 V source, current changes from 12/30 = 0.4 A to 12/40 = 0.3 A.",
+      "highlight": [
+        "main"
+      ]
+    },
+    {
+      "title": "A and B both carry the same smaller current",
+      "desc": "In a series circuit, A and B share the same loop current, so both bulbs receive less power.",
+      "highlight": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "title": "Conclusion",
+      "desc": "A and B both decrease in brightness.",
+      "highlight": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "key": "A",
+      "text": "A stays the same, B dims",
+      "correct": false,
+      "claimed_powers": {
+        "A": 1.6,
+        "B": 0.9,
+        "C": 0.9
+      },
+      "diagnosis": {
+        "code": "MC_INCREASED_RESISTANCE_LOCAL_ONLY",
+        "title": "Local-Only Effect Bias",
+        "explanation": "Increasing C affects the whole series-loop current, not only one bulb. A and B carry the same reduced current, so both dim.",
+        "strategies": [
+          "param_explore",
+          "template_variant"
+        ]
+      }
+    },
+    {
+      "key": "B",
+      "text": "A dims, B stays the same",
+      "correct": false,
+      "claimed_powers": {
+        "A": 0.9,
+        "B": 1.6,
+        "C": 0.9
+      },
+      "diagnosis": {
+        "code": "MC_INCREASED_RESISTANCE_LOCAL_ONLY",
+        "title": "Local-Only Effect Bias",
+        "explanation": "In a series loop, changing C changes the current through every component. B cannot keep the same brightness if the loop current decreases.",
+        "strategies": [
+          "param_explore",
+          "template_variant"
+        ]
+      }
+    },
+    {
+      "key": "C",
+      "text": "A and B increase",
+      "correct": false,
+      "claimed_powers": {
+        "A": 2.0,
+        "B": 2.0,
+        "C": 4.0
+      },
+      "diagnosis": {
+        "code": "MC_CURRENT_POWER_CONFUSION",
+        "title": "Resistance-Increase Means More-Brightness Bias",
+        "explanation": "Increasing one series resistance increases total resistance and lowers current. A and B do not get brighter; their power decreases.",
+        "strategies": [
+          "param_explore",
+          "template_variant"
+        ]
+      }
+    },
+    {
+      "key": "D",
+      "text": "A and B decrease",
+      "correct": true,
+      "claimed_powers": {
+        "A": 0.9,
+        "B": 0.9,
+        "C": 1.8
+      }
+    },
+    {
+      "key": "E",
+      "text": "A and B remain the same",
+      "correct": false,
+      "claimed_powers": {
+        "A": 1.6,
+        "B": 1.6,
+        "C": 1.6
+      },
+      "diagnosis": {
+        "code": "MC_SERIES_ADDITION_NO_CHANGE",
+        "title": "Constant-Current Bias",
+        "explanation": "Series current is not fixed by the circuit shape alone. When C increases, total resistance increases and the loop current decreases, so A and B dim.",
+        "strategies": [
+          "param_explore",
+          "template_variant"
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "MC_INCREASED_RESISTANCE_LOCAL_ONLY": {
+      "default": {
+        "type": "mcq",
+        "title": "Follow-up: Series Current Is Shared",
+        "question": "A, C, and B are in series. If C is increased, which quantity changes for both bulbs A and B?",
+        "options": [
+          {
+            "key": "A",
+            "text": "The same loop current through both bulbs decreases"
+          },
+          {
+            "key": "B",
+            "text": "Only the voltage of C changes; current stays fixed"
+          },
+          {
+            "key": "C",
+            "text": "A receives more current while B receives less"
+          },
+          {
+            "key": "D",
+            "text": "B is disconnected from the battery"
+          }
+        ],
+        "answer_key": "A",
+        "explanation": "All series components carry the same loop current. Increasing C raises total resistance, so that shared current decreases.",
+        "diagram_spec": {
+          "omit_diagram": true
+        }
+      }
+    },
+    "MC_CURRENT_POWER_CONFUSION": {
+      "default": {
+        "type": "mcq",
+        "title": "Follow-up: More Resistance Can Mean Less Current",
+        "question": "With a fixed battery, increasing one series resistance usually causes which change?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Total current decreases"
+          },
+          {
+            "key": "B",
+            "text": "Total current increases"
+          },
+          {
+            "key": "C",
+            "text": "Bulb powers must increase"
+          },
+          {
+            "key": "D",
+            "text": "Only the changed resistor has current"
+          }
+        ],
+        "answer_key": "A",
+        "explanation": "For fixed voltage, I = V/R_total. Raising R_total lowers current, which lowers power in unchanged series bulbs.",
+        "diagram_spec": {
+          "omit_diagram": true
+        }
+      }
+    },
+    "MC_SERIES_ADDITION_NO_CHANGE": {
+      "default": {
+        "type": "mcq",
+        "title": "Follow-up: Current Is Not Automatically Constant",
+        "question": "Why do A and B not remain the same brightness after C increases?",
+        "options": [
+          {
+            "key": "A",
+            "text": "The loop current decreases, so their powers decrease"
+          },
+          {
+            "key": "B",
+            "text": "Their resistances become zero"
+          },
+          {
+            "key": "C",
+            "text": "The battery voltage doubles"
+          },
+          {
+            "key": "D",
+            "text": "C becomes parallel with A and B"
+          }
+        ],
+        "answer_key": "A",
+        "explanation": "A and B have unchanged resistance, but their current decreases because total series resistance increases.",
+        "diagram_spec": {
+          "omit_diagram": true
+        }
+      }
+    }
+  }
+}

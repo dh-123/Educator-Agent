@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420"
+     shape-rendering="geometricPrecision">
+  <style>
+    * { font-family: "DejaVu Sans", "Noto Sans CJK", Arial, sans-serif; }
+    .wire { stroke:#000; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+    .thin { stroke-width:2; }
+    .lbl { font-size:14px; fill:#000; }
+    .note { font-size:12px; fill:#555; }
+  </style>
+<rect x="110" y="100" width="580" height="220" class="wire"/>
+<line x1="392" y1="302" x2="392" y2="338" stroke="#000" stroke-width="2"/>
+<line x1="408" y1="292" x2="408" y2="348" stroke="#000" stroke-width="2"/>
+<text x="414" y="286" font-size="12" fill="#000">+</text>
+<text x="380" y="296" font-size="12" fill="#000">-</text>
+<circle cx="230" cy="100" r="18" fill="none" stroke="#000" stroke-width="2"/>
+<line x1="194" y1="100" x2="212" y2="100" stroke="#000" stroke-width="2"/>
+<line x1="248" y1="100" x2="266" y2="100" stroke="#000" stroke-width="2"/>
+<path d="M 218,94 L 222,106 L 226,94 L 230,106 L 234,94 L 238,106 L 242,94" stroke="#000" stroke-width="2" fill="none"/>
+<text x="225" y="92" font-size="14" fill="#000">A</text>
+<text x="218" y="124" font-size="12" fill="#555">10Ω</text>
+<text x="256" y="72" font-size="12" fill="#e74c3c">↑77%</text>
+<line x1="430" y1="100" x2="430" y2="200" class="wire"/>
+<line x1="610" y1="100" x2="610" y2="200" class="wire"/>
+<line x1="446" y1="120" x2="466" y2="128" class="wire thin"/>
+<text x="440" y="104" class="note">S</text>
+<circle cx="520" cy="130" r="18" fill="none" stroke="#000" stroke-width="2"/>
+<line x1="484" y1="130" x2="502" y2="130" stroke="#000" stroke-width="2"/>
+<line x1="538" y1="130" x2="556" y2="130" stroke="#000" stroke-width="2"/>
+<path d="M 508,124 L 512,136 L 516,124 L 520,136 L 524,124 L 528,136 L 532,124" stroke="#000" stroke-width="2" fill="none"/>
+<text x="515" y="122" font-size="14" fill="#000">C</text>
+<text x="508" y="154" font-size="12" fill="#555">10Ω</text>
+<text x="546" y="102" font-size="12" fill="#e74c3c">↑</text>
+<circle cx="520" cy="170" r="18" fill="none" stroke="#000" stroke-width="2"/>
+<line x1="484" y1="170" x2="502" y2="170" stroke="#000" stroke-width="2"/>
+<line x1="538" y1="170" x2="556" y2="170" stroke="#000" stroke-width="2"/>
+<path d="M 508,164 L 512,176 L 516,164 L 520,176 L 524,164 L 528,176 L 532,164" stroke="#000" stroke-width="2" fill="none"/>
+<text x="515" y="162" font-size="14" fill="#000">B</text>
+<text x="508" y="194" font-size="12" fill="#555">10Ω</text>
+<text x="546" y="142" font-size="12" fill="#3498db">↓55%</text>
+</svg>
