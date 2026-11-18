@@ -1,10 +1,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { BookOpen, Check, Compass, NotebookPen, ArrowUpRight } from "lucide-react";
 import type { MechanicsHandle } from "@/modules/mechanics/components/MechanicsLab";
 import type { ExperimentConditions, ExperimentContext, MechanicsRecord } from "@/modules/mechanics/domain/experiment";
+import type { LearningEvent, LearningEventInput, WorkspaceProps } from "@/modules/workspace-contracts";
+import { assessLearning } from "@/modules/learning/assess";
+import MechanicsLearningSupport from "../components/MechanicsLearningSupport";
+import { appendMechanicsLearningEvent, readMechanicsLearningEvents } from "../learning/store";
 import { useBrowserDraft } from "../../shared/useBrowserDraft";
 import "./workspace.css";
 
@@ -12,28 +16,46 @@ const MechanicsLab = dynamic(() => import("@/modules/mechanics/lab").then(module
   loading: () => <div className="st-mechanics-loading" role="status">正在加载力学实验台…</div>,
 });
 
-export default function MechanicsWorkspace({ onRecord, restore, initialConditions, onConditionsChange }: {
-  onRecord: (record: MechanicsRecord) => void;
+export type MechanicsWorkspaceProps = Omit<WorkspaceProps, "onRecord"> & {
+  onRecord?: (record: MechanicsRecord) => void;
   restore?: { experiment: ExperimentConditions; id: number };
   initialConditions?: ExperimentConditions;
   onConditionsChange?: (experiment: ExperimentConditions) => void;
-}) {
+};
+
+export default function MechanicsWorkspace({ active = true, initialState, onStateChange, onRecord, onLearningEvent, controlRef, restore, initialConditions, onConditionsChange }: MechanicsWorkspaceProps) {
   const [tab, setTab] = useState("experiment");
+  const [learningEvents, setLearningEvents] = useState<LearningEvent[]>([]);
   const [context, setContext] = useState<ExperimentContext>({ model: restore?.experiment.model ?? "incline", title: "斜面上的力与运动", parameters: {} });
   const [drafts, setDrafts] = useBrowserDraft<Record<string, string>>("science.mechanics.notes.v1", {});
   const notes = typeof drafts[context.model] === "string" ? drafts[context.model] : "";
   const lab = useRef<MechanicsHandle | null>(null);
+  const learningSessionId = useRef("");
+  useEffect(() => { setLearningEvents(readMechanicsLearningEvents()); }, []);
+  const handleLearningEvent = useCallback((event: LearningEventInput) => {
+    if (!learningSessionId.current) learningSessionId.current = crypto.randomUUID();
+    setLearningEvents(appendMechanicsLearningEvent(event, learningSessionId.current));
+    onLearningEvent?.(event);
+  }, [onLearningEvent]);
+  const assessments = assessLearning(learningEvents, "mechanics");
+  const savedConditions = initialState?.module === "mechanics" ? initialState.state.conditions as ExperimentConditions | undefined : undefined;
+  useImperativeHandle(controlRef, () => ({ pause: () => lab.current?.pause() }), []);
+  useEffect(() => { if (!active) lab.current?.pause(); }, [active]);
   const onContextChange = useCallback((next: ExperimentContext) => {
     setContext(next);
-    if (next.model !== "sandbox") onConditionsChange?.({ model: next.model as ExperimentConditions["model"], parameters: next.parameters });
-  }, [onConditionsChange]);
+    if (next.model !== "sandbox") {
+      const conditions = { model: next.model as ExperimentConditions["model"], parameters: next.parameters };
+      onConditionsChange?.(conditions);
+      onStateChange?.({ module: "mechanics", schemaVersion: 1, experimentId: next.model, state: { conditions } });
+    }
+  }, [onConditionsChange, onStateChange]);
   function changeTab(next: string) {
     if (next !== "experiment") lab.current?.pause();
     setTab(next);
   }
   function saveNotes() {
     if (!notes.trim()) return;
-    onRecord({ name: `${context.title} · 观察笔记`, detail: notes,
+    onRecord?.({ name: `${context.title} · 观察笔记`, detail: notes,
       mechanics: context.model === "sandbox" ? undefined : { model: context.model as ExperimentConditions["model"], parameters: context.parameters } });
   }
   return <section className="st-mechanics-workspace" aria-label="力学完整实验工作台">
@@ -56,6 +78,7 @@ export default function MechanicsWorkspace({ onRecord, restore, initialCondition
         <button className="st-secondary-button" onClick={() => changeTab("experiment")}>回到实验</button>
       </div>}
     </div>
-    <div hidden={tab !== "experiment"}><MechanicsLab key={restore?.id ?? "default"} initialExperiment={restore?.experiment ?? initialConditions} appearance="studio" active={tab === "experiment"} controlRef={lab} onContextChange={onContextChange} onRecord={onRecord}/></div>
+    <div hidden={tab !== "experiment"}><MechanicsLab key={restore?.id ?? "default"} initialExperiment={restore?.experiment ?? savedConditions ?? initialConditions} appearance="studio" active={active && tab === "experiment"} controlRef={lab} onContextChange={onContextChange} onRecord={onRecord} onLearningEvent={handleLearningEvent}/></div>
+    <MechanicsLearningSupport events={learningEvents} assessments={assessments} onLearningEvent={handleLearningEvent}/>
   </section>;
 }

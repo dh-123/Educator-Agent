@@ -5,7 +5,7 @@ import "./workspace.css";
 import { useBrowserDraft } from "../../shared/useBrowserDraft";
 
 const prefix = "/api/electricity/backend";
-export default function ElectricityWorkspace({ active = true, initialState, onStateChange, onRecord, controlRef }: WorkspaceProps) {
+export default function ElectricityWorkspace({ active = true, initialState, onStateChange, onRecord, onLearningEvent, controlRef }: WorkspaceProps) {
   const frame = useRef<HTMLIFrameElement | null>(null);
   const [status, setStatus] = useState<"checking" | "ready" | "error">("checking");
   const [retry, setRetry] = useState(0);
@@ -29,6 +29,12 @@ export default function ElectricityWorkspace({ active = true, initialState, onSt
     const receive = (event: MessageEvent) => {
       if (event.origin !== location.origin || event.source !== frame.current?.contentWindow) return;
       if (event.data?.type === "science:electricity:notice" && typeof event.data.text === "string") setSaved(event.data.text);
+      if (event.data?.type === "science:electricity:learning-event") {
+        const candidate = event.data.event;
+        if (candidate && typeof candidate.knowledgeId === "string" && (candidate.outcome === "correct" || candidate.outcome === "incorrect")) {
+          onLearningEvent?.({ type: "answer.submitted", knowledgeId: candidate.knowledgeId, outcome: candidate.outcome, misconceptionId: typeof candidate.misconceptionId === "string" ? candidate.misconceptionId : undefined });
+        }
+      }
       if (event.data?.type === "science:electricity:ready") {
         send({ type: "science:active", active: active && tab === "experiment" });
         if (initialState?.module === "electricity") send({ type: "science:restore", snapshot: initialState });
@@ -44,7 +50,7 @@ export default function ElectricityWorkspace({ active = true, initialState, onSt
       }
     };
     window.addEventListener("message", receive); return () => window.removeEventListener("message", receive);
-  }, [active, tab, initialState, onRecord, onStateChange, send]);
+  }, [active, tab, initialState, onRecord, onStateChange, onLearningEvent, send]);
   return <section className="electricity-workspace" aria-label="电学完整实验工作台">
     <div className="electricity-toolbar"><div><strong>CircuTutor · 电学实验台</strong><p>电路仿真、答题诊断与后续练习，保留原有完整流程。</p></div><nav aria-label="电学功能入口">{[["/", "题目库"], ["/study", "学习实验"], ["/expert_review", "专家评价"]].map(([path, label]) => <button key={path} onClick={() => { setTab("experiment"); setEntry(path); setGeneration(n => n + 1); }}>{label}</button>)}<button aria-pressed={tab === "notes"} onClick={() => setTab("notes")}>观察笔记</button><button aria-pressed={tab === "goals"} onClick={() => setTab("goals")}>学习目标</button><button disabled={status !== "ready"} onClick={() => send({ type: "science:request-state", save: true })}>保存实验条件</button></nav></div>
     {tab !== "experiment" && <div className="electricity-notes"><button onClick={() => setTab("experiment")}>返回当前实验</button>{tab === "notes" ? <><h3>电学观察笔记</h3><p>实验动画已暂停；原工作台的笔记仍保留，草稿自动保存到本机。</p><textarea aria-label="电学观察笔记" value={notes} onChange={event => setNotes(event.target.value)}/><button disabled={!notes.trim()} onClick={() => { onRecord?.({ name: "电学 · 观察笔记", detail: notes }); setSaved("已保存电学观察笔记"); }}>保存观察</button></> : <><h3>电学学习目标</h3><ul><li>理解并联电路中各支路的独立性。</li><li>根据电路连接与开关状态，判断电压、电流及功率的变化。</li><li>用实验对比和因果推导检验预测，并通过后续练习巩固。</li></ul></>}</div>}

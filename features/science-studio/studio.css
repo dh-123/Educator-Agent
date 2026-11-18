@@ -27,3 +27,14 @@
 @media(min-width:1001px){.st-page-heading h1{font-size:28px}.st-overview-banner h2{font-size:29px}.st-subject-link{font-size:11px}.st-tutor-greeting{font-size:12px}.st-answer-options>button>strong{font-size:12px}}
 @media(max-width:650px){.st-page-heading h1{font-size:21px}.st-page-heading p{font-size:11px}.st-framework-card h2{color:#1d1d1f}.st-framework-card p{color:#6e6e73}}
 @media(max-width:440px){.st-step-time{display:none}.st-learning-steps>button>i{width:20px;margin:0 9px}.st-learning-steps{justify-content:space-between}}
+.st-learning-support {
+  margin: 0 0 16px;
+  padding: 16px 18px;
+  border: 1px solid rgba(99, 102, 241, .2);
+  border-radius: 16px;
+  background: linear-gradient(120deg, rgba(238, 242, 255, .88), rgba(248, 250, 252, .92));
+  color: #334155;
+}
+.st-learning-support > strong { display: block; margin-bottom: 8px; color: #4338ca; font-size: 13px; }
+.st-learning-support h3 { margin: 0 0 5px; color: #1e293b; font-size: 14px; }
+.st-learning-support p { margin: 4px 0 0; font-size: 12px; line-height: 1.6; }

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    {
+      "id": "chemistry",
+      "api": {
+        "namespace": "/api/modules/chemistry",
+        "routes": [
+          {
+            "method": "GET",
+            "path": "/"
+          },
+          {
+            "method": "POST",
+            "path": "/"
+          }
+        ],
+        "legacy": [
+          "/api/chemistry"
+        ]
+      },
+      "assets": {
+        "manifest": "./assets.json",
+        "publicBase": "/module-assets/chemistry"
+      },
+      "dependencies": {
+        "npm": [
+          "openai",
+          "zod",
+          "lucide-react"
+        ],
+        "optionalNpm": [],
+        "pythonRequirements": null
+      },
+      "environment": [
+        "TEXTBOOK_API_KEY",
+        "TEXTBOOK_API_BASE_URL",
+        "TEXTBOOK_PLAN_MODEL",
+        "TEXTBOOK_TUTOR_MODEL",
+        "TEXTBOOK_JSON_MODE"
+      ]
+    },
+    {
+      "id": "electricity",
+      "api": {
+        "namespace": "/api/modules/electricity",
+        "routes": [
+          {
+            "method": "ANY",
+            "path": "/backend/*",
+            "legacy": "/api/electricity/backend/*"
+          }
+        ]
+      },
+      "assets": {
+        "manifest": "./assets.json",
+        "publicBase": "/module-assets/electricity"
+      },
+      "dependencies": {
+        "npm": [],
+        "optionalNpm": [],
+        "pythonRequirements": "./backend/requirements.txt"
+      },
+      "environment": []
+    },
+    {
+      "id": "mechanics",
+      "api": {
+        "namespace": "/api/modules/mechanics",
+        "routes": [
+          {
+            "method": "POST",
+            "path": "/derive",
+            "legacy": "/api/mechanics/derive"
+          }
+        ]
+      },
+      "assets": {
+        "manifest": "./assets.json",
+        "publicBase": "/module-assets/mechanics"
+      },
+      "dependencies": {
+        "npm": [
+          "openai"
+        ],
+        "optionalNpm": [
+          "matter-js"
+        ],
+        "pythonRequirements": null
+      },
+      "environment": []
+    }
+  ]
+}

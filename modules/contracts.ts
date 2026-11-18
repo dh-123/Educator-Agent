@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 
-export type Subject = "electricity" | "mechanics" | "chemistry";
+import type { Subject } from "./subjects.generated";
+export type { Subject } from "./subjects.generated";
 export interface ExperimentSceneProps {
   running?: boolean;
   connected?: boolean;

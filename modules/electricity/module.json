@@ -1,7 +1,10 @@
 {
   "id": "electricity",
   "schemaVersion": 1,
-  "workspace": "modules/electricity/workspace.ts",
+  "workspace": "./workspace.ts",
+  "api": { "namespace": "/api/modules/electricity", "routes": [{ "method": "ANY", "path": "/backend/*", "legacy": "/api/electricity/backend/*" }] },
+  "assets": { "manifest": "./assets.json", "publicBase": "/module-assets/electricity" },
+  "dependencies": { "npm": [], "optionalNpm": [], "pythonRequirements": "./backend/requirements.txt" },
   "backend": { "command": "python run.py", "directory": "modules/electricity/backend", "port": 5102, "health": "/api/electricity/backend/health" },
   "hostRoutes": ["app/api/electricity/backend/[[...path]]/route.ts"],
   "shared": ["modules/workspace-contracts.ts", "modules/shared/useBrowserDraft.ts"],

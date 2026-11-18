@@ -7,7 +7,7 @@ export class LearningRequestError extends Error {
 }
 
 export async function chemistryRequest<T>(body: unknown, signal?: AbortSignal): Promise<T> {
-  const response = await fetch("/api/chemistry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal });
+  const response = await fetch("/api/modules/chemistry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal });
   const data = await response.json().catch(() => null);
   if (!response.ok) {
     if (response.status === 401) throw new LearningRequestError("访问验证已过期，请重新打开首页并验证访问码。", "UNAUTHORIZED");

@@ -1,0 +1,29 @@
+.mmlab-learning-support{margin:18px 0;padding:20px;border:1px solid #e6e8f1;border-radius:16px;background:linear-gradient(145deg,#fff,#f8f8fc);color:#30364a;box-shadow:0 8px 24px rgba(39,44,75,.05)}
+.mmlab-learning-support header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.mmlab-learning-support header span{color:#7772bd;font-size:10px;letter-spacing:.14em}
+.mmlab-learning-support h3{margin:3px 0 0;font-size:16px}
+.mmlab-learning-support header small,.mmlab-learning-stats small,.mmlab-learning-findings small{color:#85899a;font-size:11px}
+.mmlab-learning-empty{margin:0;color:#74798c;font-size:13px;line-height:1.7}
+.mmlab-learning-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+.mmlab-learning-stats article{display:grid;gap:3px;padding:11px;border-radius:11px;background:#f1f1f8}
+.mmlab-learning-stats article strong{font-size:13px;text-transform:capitalize}
+.mmlab-learning-stats article span{color:#5d599e;font-size:12px}
+.mmlab-learning-findings{display:grid;gap:10px;margin-top:12px}
+.mmlab-learning-findings article{padding:13px;border:1px solid #ececf3;border-radius:11px;background:#fff}
+.mmlab-learning-findings article>div{display:grid;gap:4px}
+.mmlab-learning-findings article>p{margin:6px 0;color:#62687b;font-size:12px;line-height:1.6}
+.mmlab-learning-findings .mmlab-misconception{color:#9b5b56}
+.mmlab-learning-button{margin-top:8px;padding:8px 12px;border:0;border-radius:9px;background:#625ca7;color:#fff;font-size:12px}
+.mmlab-learning-button:disabled{opacity:.5;cursor:not-allowed}
+.mmlab-targeted-practice{margin-top:14px;padding:15px;border-radius:12px;background:#f1f0fa}
+.mmlab-practice-title{display:flex;justify-content:space-between;align-items:center}
+.mmlab-practice-title button{border:0;background:none;color:#7772a7;font-size:12px}
+.mmlab-targeted-practice>p{margin:10px 0;font-size:13px;line-height:1.65}
+.mmlab-practice-options{display:grid;gap:7px}
+.mmlab-practice-options button{padding:9px 11px;border:1px solid #e2e1ef;border-radius:9px;background:white;text-align:left;color:#36394c;font-size:12px}
+.mmlab-practice-options button.is-selected{border-color:#7771bb;background:#f8f7ff}
+.mmlab-practice-options button.is-correct{border-color:#6bb18c;background:#edfaf2}
+.mmlab-practice-options button.is-incorrect{border-color:#d98787;background:#fff3f2}
+.mmlab-practice-feedback{font-size:12px;line-height:1.7}
+.mmlab-practice-feedback.is-correct{color:#347b56}
+.mmlab-practice-feedback.is-incorrect{color:#9b5656}

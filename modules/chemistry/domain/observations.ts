@@ -6,13 +6,13 @@ export const learningSteps = [
 ] as const;
 
 export const originalFrames = [1, 2, 3, 4].map((number) => ({
-  src: `/chemcorrector/original-0${number}.png`,
+  src: `/module-assets/chemistry/original-0${number}.png`,
   label: ["起始画面", "变化片段", "反应后段", "结束画面"][number - 1],
   alt: `原始生成材料关键帧 ${number}：烧杯内的蓝色液体`,
 }));
 
 export const referenceFrames = [1, 2, 3, 4].map((number) => ({
-  src: `/chemcorrector/reference-0${number}.png`,
+  src: `/module-assets/chemistry/reference-0${number}.png`,
   label: ["局部出现", "向下扩展", "絮状增多", "后续变化"][number - 1],
   alt: `反应参考图片 ${number}：试管内蓝色絮状沉淀的形态变化`,
 }));

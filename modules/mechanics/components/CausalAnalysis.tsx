@@ -32,7 +32,7 @@ function Analysis({ payload, standard, focused = false, stale = false, onResult 
     controller.current = abort;
     setLoading(true); setError("");
     try {
-      const response = await fetch("/api/mechanics/derive", { method: "POST", headers: { "Content-Type": "application/json" }, body: payload, signal: abort.signal });
+      const response = await fetch("/api/modules/mechanics/derive", { method: "POST", headers: { "Content-Type": "application/json" }, body: payload, signal: abort.signal });
       const body = await response.json();
       if (!response.ok) throw new Error(body.error || "生成失败，请稍后再试。");
       if (abort.signal.aborted) return;

@@ -52,6 +52,7 @@ next-env.d.ts
 **/__pycache__/
 **/*.pyc
 /exports/
+/public/module-assets/
 /modules/electricity/backend/data/logs/
 /modules/electricity/backend/data/experiment_tables/
 /modules/electricity/backend/data/archive/

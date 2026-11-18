@@ -1,6 +1,9 @@
 {
   "id": "mechanics", "schemaVersion": 1,
-  "workspace": "modules/mechanics/workspace.ts",
+  "workspace": "./workspace.ts",
+  "api": { "namespace": "/api/modules/mechanics", "routes": [{ "method": "POST", "path": "/derive", "legacy": "/api/mechanics/derive" }] },
+  "assets": { "manifest": "./assets.json", "publicBase": "/module-assets/mechanics" },
+  "dependencies": { "npm": ["openai"], "optionalNpm": ["matter-js"], "pythonRequirements": null },
   "shared": ["modules/shared/useBrowserDraft.ts"],
   "hostRoutes": ["app/api/mechanics/derive/route.ts"],
   "capabilities": ["incline", "pulley", "collision", "spring", "sandbox", "comparison", "derivation"],

@@ -6,12 +6,14 @@ import { reaction, type LearningPlan } from "@/modules/chemistry/domain/catalog"
 import ChemCorrectorStudio from "./ChemCorrectorStudio";
 import AdaptivePractice from "./AdaptivePractice";
 import { chemistryRequest, sessionSchema, type LearningSession } from "../client";
+import type { LearningEventInput } from "@/modules/workspace-contracts";
+import type { ModuleSnapshot } from "@/modules/workspace-contracts";
 import "../styles/learning.css";
 
 const SESSION_KEY = "intelligent-tutor:chemistry-session:v1";
 type PlanResponse = {status: "matched"; plan: LearningPlan} | {status: "unsupported" | "clarify"; message: string};
 
-export default function ChemistryWorkspace({ onSave }: {onSave: (detail: string) => void}) {
+export default function ChemistryWorkspace({ onSave, onLearningEvent, initialState, onStateChange }: {onSave: (detail: string) => void; onLearningEvent?: (event: LearningEventInput) => void; initialState?: ModuleSnapshot; onStateChange?: (snapshot: ModuleSnapshot) => void}) {
   const [input, setInput] = useState("");
   const [plan, setPlan] = useState<LearningPlan | null>(null);
   const [active, setActive] = useState<LearningSession | null>(null);
@@ -25,13 +27,15 @@ export default function ChemistryWorkspace({ onSave }: {onSave: (detail: string)
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       try {
+        const restored = initialState?.module === "chemistry" ? sessionSchema.safeParse(initialState.state.session) : null;
         const raw = localStorage.getItem(SESSION_KEY);
-        if (raw) { const parsed = sessionSchema.safeParse(JSON.parse(raw)); if (parsed.success) setActive(parsed.data); }
+        if (restored?.success) setActive(restored.data);
+        else if (raw) { const parsed = sessionSchema.safeParse(JSON.parse(raw)); if (parsed.success) setActive(parsed.data); }
       } catch { setStorageError(true); }
       setLoaded(true);
     });
     return () => { cancelAnimationFrame(frame); requestRef.current?.abort(); };
-  }, []);
+  }, [initialState]);
 
   useEffect(() => {
     if (!loaded || !active) return;
@@ -65,6 +69,7 @@ export default function ChemistryWorkspace({ onSave }: {onSave: (detail: string)
     if (!plan) return;
     const session = sessionSchema.parse(plan);
     try { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch { setStorageError(true); }
+    onStateChange?.({ module: "chemistry", schemaVersion: 1, experimentId: session.templateId, state: { session } });
     setActive(session); setPlan(null);
   }
 
@@ -86,7 +91,7 @@ export default function ChemistryWorkspace({ onSave }: {onSave: (detail: string)
         <div className="cl-plan-footer"><span><BookOpen size={15}/>本次使用反应图片开展观察与对照学习</span><button className="cc-button" onClick={confirmPlan}>确认方案，开始学习<ArrowRight size={15}/></button></div>
       </div>}
     </section>
-    {active ? <ChemCorrectorStudio key={active.id} storageKey={`intelligent-tutor:chemcorrector:${active.id}`} onSave={onSave} practice={<AdaptivePractice session={active}/>}/>
+    {active ? <ChemCorrectorStudio key={active.id} storageKey={`intelligent-tutor:chemcorrector:${active.id}`} onSave={onSave} practice={<AdaptivePractice session={active} onLearningEvent={onLearningEvent}/>}/>
       : <div className="cl-welcome"><span><FlaskConical size={30}/></span><h3>从一句好奇，走进一次反应。</h3><p>确认实验方案后，先留下自己的观察，再比较材料、解释现象。</p><div><span>01 确认反应</span><ArrowRight size={14}/><span>02 观察与对照</span><ArrowRight size={14}/><span>03 知识点练习</span></div></div>}
   </div>;
 }

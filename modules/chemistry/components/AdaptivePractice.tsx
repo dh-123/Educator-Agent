@@ -7,6 +7,7 @@ import { knowledge, TEMPLATE_ID } from "@/modules/chemistry/domain/catalog";
 import { gradingSchema, type Attempt, type Grading, type PublicQuestion } from "@/modules/chemistry/domain/contracts";
 import { nextFocus, summarize } from "@/modules/chemistry/domain/learning";
 import { chemistryRequest, downloadText, notebookSchema, practiceBatchSchema, type LearningSession, type Notebook, type PracticeBatch } from "../client";
+import type { LearningEventInput } from "@/modules/workspace-contracts";
 
 const NOTEBOOK_KEY = "intelligent-tutor:chemistry-notebook:v1";
 const resultSchema = gradingSchema.extend({ questionId: z.string().uuid(), explanation: z.string(), answer: z.string() });
@@ -15,7 +16,7 @@ const savedPracticeSchema = z.object({ batch: practiceBatchSchema, answers: resp
 type AnswerState = z.infer<typeof responseStateSchema>;
 const emptyAnswer = () => ({ answer: "", usedHint: false, result: null as Grading | null });
 
-export default function AdaptivePractice({ session }: {session: LearningSession}) {
+export default function AdaptivePractice({ session, onLearningEvent }: {session: LearningSession; onLearningEvent?: (event: LearningEventInput) => void}) {
   const [notebook, setNotebook] = useState<Notebook | null>(null);
   const [batch, setBatch] = useState<PracticeBatch | null>(null);
   const [answers, setAnswers] = useState<AnswerState>({});
@@ -94,6 +95,7 @@ export default function AdaptivePractice({ session }: {session: LearningSession}
       const result = resultSchema.parse(raw);
       if (current !== revision.current) return;
       const attempt: Attempt = { id: crypto.randomUUID(), questionId: question.id, knowledgeId: question.knowledgeId, answer: state.answer, usedHint: state.usedHint, outcome: result.outcome, feedback: result.feedback, at: new Date().toISOString() };
+      onLearningEvent?.({ type: "answer.submitted", knowledgeId: question.knowledgeId, outcome: result.outcome, usedHint: state.usedHint });
       const nextNotebook = { ...notebook, history: [...notebook.history, attempt].slice(-200) };
       const nextAnswers = { ...answers, [question.id]: { ...state, result } };
       setNotebook(nextNotebook); setAnswers(nextAnswers); store(nextNotebook, batch, nextAnswers);

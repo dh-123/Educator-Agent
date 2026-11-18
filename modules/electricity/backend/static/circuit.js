@@ -752,6 +752,11 @@
 
       currentCaseId = data.case_id || currentCaseId;
       const taskCompleted = !!data.correct || answerAttempts >= maxMainAttempts;
+      parent.postMessage({ type: "science:electricity:learning-event", event: {
+        knowledgeId: `circuit.${Q.id}`,
+        outcome: data.correct ? "correct" : "incorrect",
+        misconceptionId: data.diagnosis?.code || undefined,
+      } }, location.origin);
       logEvent("answer_result", {
         choice: key,
         correct: !!data.correct,

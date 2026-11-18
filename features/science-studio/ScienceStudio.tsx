@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   ArrowRight, ArrowUpRight, Atom, Beaker, Bell,
   BookOpen, Bookmark, ChartNoAxesCombined, Check, CheckCheck, ChevronDown,
@@ -14,7 +14,9 @@ import ExperimentScene from "./ExperimentScene";
 import MechanicsWorkspace from "./MechanicsWorkspace";
 import { ElectricityWorkspace } from "@/modules/electricity/workspace";
 import ChemistryWorkspace from "@/modules/chemistry/workspace";
-import type { ModuleSnapshot, WorkspaceRecord } from "@/modules/workspace-contracts";
+import type { ModuleId, ModuleSnapshot, WorkspaceRecord } from "@/modules/workspace-contracts";
+import type { LearningEvent, LearningEventInput } from "@/modules/workspace-contracts";
+import { assessLearning } from "@/modules/learning/assess";
 import { INTEGRATED_MECHANICS, INTEGRATED_ELECTRICITY, INTEGRATED_CHEMISTRY } from "./config";
 import { useBrowserDraft } from "./useBrowserDraft";
 import type { ExperimentConditions, MechanicsRecord } from "@/modules/mechanics/domain/experiment";
@@ -55,6 +57,9 @@ export default function ScienceStudio({ initialSubject = "electricity" }: { init
   const [activityName, setActivityName] = useState("");
   const [activities, setActivities] = useState<string[]>(["并联电路：一次支路探索", "从电流路径理解串联电路", "灯泡亮度与电功率"]);
   const [records, setRecords] = useBrowserDraft<LearningRecord[]>("science.records.v1", []);
+  const [snapshots, setSnapshots] = useBrowserDraft<Record<ModuleId, ModuleSnapshot | null>>("science.module-snapshots.v1", { mechanics: null, electricity: null, chemistry: null });
+  const [learningEvents, setLearningEvents] = useState<LearningEvent[]>([]);
+  const learningSessionIds = useRef<Partial<Record<ModuleId, string>>>({});
   const [notes, setNotes] = useBrowserDraft<string>(`science.notes.${subject}.v1`, "");
   const [mechanicsRestore, setMechanicsRestore] = useState<{ experiment: ExperimentConditions; id: number }>();
   const [electricityRestore, setElectricityRestore] = useState<{ state: ModuleSnapshot; id: number }>();
@@ -62,6 +67,7 @@ export default function ScienceStudio({ initialSubject = "electricity" }: { init
   const modalRef = useRef<HTMLDivElement>(null);
   const uploadRef = useRef<HTMLInputElement>(null);
   const data = subjects[subject];
+  const assessments = assessLearning(learningEvents, subject);
   const integratedMechanics = INTEGRATED_MECHANICS && subject === "mechanics";
   const integratedElectricity = INTEGRATED_ELECTRICITY && subject === "electricity";
   const integratedChemistry = INTEGRATED_CHEMISTRY && subject === "chemistry";
@@ -82,6 +88,17 @@ export default function ScienceStudio({ initialSubject = "electricity" }: { init
     setRecords(previous => [{ ...record, subject: "chemistry" as const, time: "刚刚", createdAt: Date.now() }, ...previous].slice(0, 100));
     setToast("已保存化学观察与推理记录到本机");
   }
+  function receiveLearningEvent(module: Subject, event: LearningEventInput) {
+    const sessionId = learningSessionIds.current[module] ?? (learningSessionIds.current[module] = crypto.randomUUID());
+    setLearningEvents((previous) => [...previous, { ...event, id: crypto.randomUUID(), module, sessionId, occurredAt: Date.now() }].slice(-120));
+  }
+  const saveModuleSnapshot = useCallback((module: ModuleId, snapshot: ModuleSnapshot) => {
+    if (snapshot.module !== module || snapshot.schemaVersion !== 1) return;
+    setSnapshots((previous) => ({ ...previous, [module]: snapshot }));
+  }, [setSnapshots]);
+  const saveMechanicsSnapshot = useCallback((snapshot: ModuleSnapshot) => saveModuleSnapshot("mechanics", snapshot), [saveModuleSnapshot]);
+  const saveElectricitySnapshot = useCallback((snapshot: ModuleSnapshot) => saveModuleSnapshot("electricity", snapshot), [saveModuleSnapshot]);
+  const saveChemistrySnapshot = useCallback((snapshot: ModuleSnapshot) => saveModuleSnapshot("chemistry", snapshot), [saveModuleSnapshot]);
   function openRecord(record: LearningRecord) {
     openLesson(record.subject);
     if (record.experiment?.module === "electricity") setElectricityRestore(previous => ({ state: record.experiment!, id: (previous?.id ?? 0) + 1 }));
@@ -173,13 +190,25 @@ export default function ScienceStudio({ initialSubject = "electricity" }: { init
           {view !== "teacher" && <div className="st-subject-tabs" role="tablist" aria-label="学科切换">{(Object.keys(subjects) as Subject[]).map(key => { const Icon=subjectIcons[key]; return <button key={key} role="tab" aria-selected={subject===key} className={`st-subject-tab ${subject===key ? "is-active" : ""}`} onClick={() => { chooseSubject(key); if(view !== "overview") navigate("lab"); }}><span className={`st-tab-icon ${key}`}><Icon size={17}/></span><strong>{subjects[key].name}</strong><span className="st-subject-product">{subjects[key].product}</span>{isPreview(key) ? <small>预览</small> : <span className="st-ready-dot"/>}</button>;})}<span className="st-tabs-description"><Network size={13}/>一个空间，多种科学视角</span></div>}
 
           {view === "lab" && integratedMechanics && <MechanicsWorkspace
+            active={view === "lab"}
+            initialState={snapshots.mechanics ?? undefined}
+            onStateChange={saveMechanicsSnapshot}
             restore={mechanicsRestore} initialConditions={mechanicsResume ?? undefined} onConditionsChange={setMechanicsResume}
             onRecord={saveMechanicsRecord}
+            onLearningEvent={(event) => receiveLearningEvent("mechanics", event)}
           />}
 
           {/* Original preview workspace retained verbatim for rollback via INTEGRATED_MECHANICS. */}
-          {view === "lab" && integratedElectricity && <ElectricityWorkspace key={electricityRestore?.id ?? "default"} initialState={electricityRestore?.state} onRecord={saveElectricityRecord}/>}
-          {view === "lab" && integratedChemistry && <ChemistryWorkspace onRecord={saveChemistryRecord}/>}
+          {view === "lab" && integratedElectricity && <ElectricityWorkspace key={electricityRestore?.id ?? "default"} active={view === "lab"} initialState={electricityRestore?.state ?? snapshots.electricity ?? undefined} onStateChange={saveElectricitySnapshot} onRecord={saveElectricityRecord} onLearningEvent={(event) => receiveLearningEvent("electricity", event)}/>}
+          {view === "lab" && integratedChemistry && <ChemistryWorkspace active={view === "lab"} initialState={snapshots.chemistry ?? undefined} onStateChange={saveChemistrySnapshot} onRecord={saveChemistryRecord} onLearningEvent={(event) => receiveLearningEvent("chemistry", event)}/>}
+          {view === "lab" && subject !== "mechanics" && assessments.length > 0 && <section className="st-learning-support" aria-live="polite" aria-label="个性化学习建议">
+            <strong>学习状态提示</strong>
+            {assessments.map((assessment) => <div key={assessment.knowledgeId}>
+              <h3>{assessment.summary}</h3>
+              <p>{assessment.evidence} 系统暂将其视为需要巩固的线索（置信度 {Math.round(assessment.confidence * 100)}%），不是对能力的定论。</p>
+              <p><b>建议：</b>{assessment.intervention}</p>
+            </div>)}
+          </section>}
           {/* Original generic chemistry preview remains available through INTEGRATED_CHEMISTRY=false. */}
           {view === "lab" && !integratedMechanics && !integratedElectricity && !integratedChemistry && <div className="st-workspace-grid">
             <section className="st-lab-column">

@@ -6,6 +6,7 @@ import type { MechanicsEvidence } from "../domain/types";
 import { CollisionScene, InclineScene, PulleyScene, SpringScene, type SceneProps } from "./scenes";
 import SandboxLab, { type SandboxHandle } from "./SandboxLab";
 import type { ExperimentConditions, ExperimentContext, MechanicsRecord } from "../domain/experiment";
+import type { LearningEventInput } from "@/modules/workspace-contracts";
 import { derivationRequestSchema } from "../domain/derivation";
 import ComparisonPlayer, { type ComparisonHandle } from "./ComparisonPlayer";
 import { pulleyMotion, springMotion } from "../simulation/analytic";
@@ -154,8 +155,9 @@ const ORDER = ["incline", "pulley", "collision", "spring"];
 
 export type { MechanicsRecord } from "../domain/experiment";
 export type MechanicsHandle = { pause: () => void };
-export default function MechanicsLab({ appearance = "standalone", active = true, onRecord, initialExperiment, controlRef, onContextChange }: {
+export default function MechanicsLab({ appearance = "standalone", active = true, onRecord, onLearningEvent, initialExperiment, controlRef, onContextChange }: {
   appearance?: "standalone" | "studio"; active?: boolean; onRecord?: (record: MechanicsRecord) => void;
+  onLearningEvent?: (event: LearningEventInput) => void;
   initialExperiment?: ExperimentConditions; controlRef?: Ref<MechanicsHandle>; onContextChange?: (context: ExperimentContext) => void;
 }) {
   const restored = initialExperiment && derivationRequestSchema.safeParse({ model: initialExperiment.model, parameters: initialExperiment.parameters });
@@ -585,7 +587,7 @@ export default function MechanicsLab({ appearance = "standalone", active = true,
                 }}>提交预测</button>
               ) : (
                 <div className="mmlab-predict-fb">
-                  {!revealed ? <div><p>预测已记录，先用实验检验你的判断。</p><button className="mmlab-btn" disabled={!observed} onClick={() => { pause(); setRevealed(true); }}>揭晓与解析</button>{!observed && <p>释放后暂停或完成一次实验，即可揭晓。</p>}</div> : predict.options[chosen!]?.correct
+                  {!revealed ? <div><p>预测已记录，先用实验检验你的判断。</p><button className="mmlab-btn" disabled={!observed} onClick={() => { pause(); setRevealed(true); const option = predict.options[chosen!]; onLearningEvent?.({ type: "prediction.revealed", knowledgeId: `${modelId}.prediction`, outcome: option?.correct ? "correct" : "incorrect", misconceptionId: option?.correct ? undefined : `${modelId}.option-${chosen}`, misconceptionLabel: option?.misconception }); }}>揭晓与解析</button>{!observed && <p>释放后暂停或完成一次实验，即可揭晓。</p>}</div> : predict.options[chosen!]?.correct
                     ? <div className="ok">✓ 预测与当前模型一致，可继续改变条件验证。</div>
                     : <div className="bad">✗ 这是常见误区：<b>{predict.options[chosen!]?.misconception}</b>
                       {predict.options[chosen!]?.remedy && (

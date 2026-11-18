@@ -1,6 +1,10 @@
 {
   "id": "chemistry",
   "schemaVersion": 1,
+  "workspace": "./workspace.ts",
+  "api": { "namespace": "/api/modules/chemistry", "routes": [{ "method": "GET", "path": "/" }, { "method": "POST", "path": "/" }], "legacy": ["/api/chemistry"] },
+  "assets": { "manifest": "./assets.json", "publicBase": "/module-assets/chemistry" },
+  "dependencies": { "npm": ["openai", "zod", "lucide-react"], "optionalNpm": [], "pythonRequirements": null },
   "name": "化学",
   "product": "ChemCorrector",
   "publicEntries": {
@@ -8,8 +12,7 @@
     "legacyPreview": "./index.ts",
     "server": "./server.ts"
   },
-  "api": ["/api/chemistry"],
-  "assets": ["/chemcorrector/*"],
+  "legacyAssets": ["/chemcorrector/*"],
   "environment": [
     "TEXTBOOK_API_KEY",
     "TEXTBOOK_API_BASE_URL",
@@ -22,7 +25,6 @@
     "api": "Next.js Node.js route handler",
     "state": "Browser localStorage with server process memory for short-lived answer keys"
   },
-  "dependencies": ["openai", "zod", "lucide-react"],
   "notes": [
     "Does not import mechanics or electricity business code.",
     "The existing SubjectModule registration and preview remain compatible with the host."
