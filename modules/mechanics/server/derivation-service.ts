@@ -25,6 +25,9 @@ export function createDerivationService(generate: GenerateExplanation, now = Dat
         overview: explanation.overview, pitfall: explanation.pitfall,
         steps: evidence.causalChain.map((s, i) => ({ step: s.step, law: s.law, formula: s.formula, explanation: explanation.steps[i].explanation })),
       };
+      if (request.focus === "prediction" && explanation.coachingQuestion) {
+        result.coachingQuestion = explanation.coachingQuestion;
+      }
       if (cache.size >= 100) cache.delete(cache.keys().next().value!);
       cache.set(key, { result, expires: now() + 30 * 60_000 });
       return result;

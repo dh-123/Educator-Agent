@@ -1,14 +1,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { useCallback, useEffect, useImperativeHandle, useRef, useState, useSyncExternalStore } from "react";
 import { BookOpen, Check, Compass, NotebookPen, ArrowUpRight } from "lucide-react";
 import type { MechanicsHandle } from "@/modules/mechanics/components/MechanicsLab";
 import type { ExperimentConditions, ExperimentContext, MechanicsRecord } from "@/modules/mechanics/domain/experiment";
-import type { LearningEvent, LearningEventInput, WorkspaceProps } from "@/modules/workspace-contracts";
+import type { LearningEventInput, WorkspaceProps } from "@/modules/workspace-contracts";
 import { assessLearning } from "@/modules/learning/assess";
-import MechanicsLearningSupport from "../components/MechanicsLearningSupport";
-import { appendMechanicsLearningEvent, readMechanicsLearningEvents } from "../learning/store";
+import MechanicsLearningSupport, { type MechanicsPracticeHandle } from "../components/MechanicsLearningSupport";
+import { appendMechanicsLearningEvent, getMechanicsLearningSnapshot, subscribeMechanicsLearningEvents } from "../learning/store";
 import { useBrowserDraft } from "../../shared/useBrowserDraft";
 import "./workspace.css";
 
@@ -25,19 +25,19 @@ export type MechanicsWorkspaceProps = Omit<WorkspaceProps, "onRecord"> & {
 
 export default function MechanicsWorkspace({ active = true, initialState, onStateChange, onRecord, onLearningEvent, controlRef, restore, initialConditions, onConditionsChange }: MechanicsWorkspaceProps) {
   const [tab, setTab] = useState("experiment");
-  const [learningEvents, setLearningEvents] = useState<LearningEvent[]>([]);
+  const learningEvents = useSyncExternalStore(subscribeMechanicsLearningEvents, getMechanicsLearningSnapshot, getMechanicsLearningSnapshot);
   const [context, setContext] = useState<ExperimentContext>({ model: restore?.experiment.model ?? "incline", title: "斜面上的力与运动", parameters: {} });
   const [drafts, setDrafts] = useBrowserDraft<Record<string, string>>("science.mechanics.notes.v1", {});
   const notes = typeof drafts[context.model] === "string" ? drafts[context.model] : "";
   const lab = useRef<MechanicsHandle | null>(null);
+  const practice = useRef<MechanicsPracticeHandle | null>(null);
   const learningSessionId = useRef("");
-  useEffect(() => { setLearningEvents(readMechanicsLearningEvents()); }, []);
   const handleLearningEvent = useCallback((event: LearningEventInput) => {
     if (!learningSessionId.current) learningSessionId.current = crypto.randomUUID();
-    setLearningEvents(appendMechanicsLearningEvent(event, learningSessionId.current));
+    appendMechanicsLearningEvent(event, learningSessionId.current);
     onLearningEvent?.(event);
   }, [onLearningEvent]);
-  const assessments = assessLearning(learningEvents, "mechanics");
+  const assessments = assessLearning(learningEvents.filter((event) => event.type === "prediction.revealed"), "mechanics");
   const savedConditions = initialState?.module === "mechanics" ? initialState.state.conditions as ExperimentConditions | undefined : undefined;
   useImperativeHandle(controlRef, () => ({ pause: () => lab.current?.pause() }), []);
   useEffect(() => { if (!active) lab.current?.pause(); }, [active]);
@@ -78,7 +78,10 @@ export default function MechanicsWorkspace({ active = true, initialState, onStat
         <button className="st-secondary-button" onClick={() => changeTab("experiment")}>回到实验</button>
       </div>}
     </div>
-    <div hidden={tab !== "experiment"}><MechanicsLab key={restore?.id ?? "default"} initialExperiment={restore?.experiment ?? savedConditions ?? initialConditions} appearance="studio" active={active && tab === "experiment"} controlRef={lab} onContextChange={onContextChange} onRecord={onRecord} onLearningEvent={handleLearningEvent}/></div>
-    <MechanicsLearningSupport events={learningEvents} assessments={assessments} onLearningEvent={handleLearningEvent}/>
+    <div hidden={tab !== "experiment"}><MechanicsLab key={restore?.id ?? "default"} initialExperiment={restore?.experiment ?? savedConditions ?? initialConditions} appearance="studio" active={active && tab === "experiment"} controlRef={lab} onContextChange={onContextChange} onRecord={onRecord} onLearningEvent={handleLearningEvent} onTargetedPractice={(misconception) => practice.current?.startInclineCheck(misconception)}/></div>
+    <MechanicsLearningSupport controlRef={practice} events={learningEvents} assessments={assessments} parameters={context.parameters} onLearningEvent={handleLearningEvent} onRecommendedExperiment={(misconception) => {
+      setTab("experiment");
+      lab.current?.openInclineGuidance(misconception);
+    }}/>
   </section>;
 }

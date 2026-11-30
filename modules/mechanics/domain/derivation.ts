@@ -13,6 +13,7 @@ export const explanationSchema = z.object({
   overview: z.string().trim().min(1).max(120),
   steps: z.array(z.object({ step: z.number().int().min(1).max(4), explanation: z.string().trim().min(1).max(160) }).strict()).min(1).max(4),
   pitfall: z.string().trim().min(1).max(100),
+  coachingQuestion: z.string().trim().min(1).max(120).optional(),
 }).strict();
 export type Explanation = z.infer<typeof explanationSchema>;
 export function solveDerivation(request: DerivationRequest) {
@@ -27,4 +28,5 @@ export type DerivationResult = {
   overview: string;
   steps: { step: number; law: string; formula: string; explanation: string }[];
   pitfall: string;
+  coachingQuestion?: string;
 };

@@ -35,14 +35,14 @@ const modules = readdirSync(modulesRoot, { withFileTypes: true })
 
 if (!modules.length) throw new Error("No modules with module.json were found");
 const known = new Set();
-for (const module of modules) {
-  if (known.has(module.id)) throw new Error(`Duplicate module id: ${module.id}`);
-  known.add(module.id);
+for (const entry of modules) {
+  if (known.has(entry.id)) throw new Error(`Duplicate module id: ${entry.id}`);
+  known.add(entry.id);
 }
 
 const importLines = modules.map(({ id }, index) => `import module${index} from "./${id}";`).join("\n");
 const recordLines = modules.map(({ id }, index) => `  ${JSON.stringify(id)}: module${index},`).join("\n");
-const registry = `${importLines}\nimport type { Subject, SubjectModule } from "./contracts";\n\nexport const subjectModules = {\n${recordLines}\n} satisfies Record<Subject, SubjectModule>;\nexport const subjects = Object.fromEntries(Object.entries(subjectModules).map(([id, module]) => [id, module.config])) as Record<Subject, SubjectModule["config"]>;\nexport const lessons = Object.values(subjectModules).map((module) => module.lesson);\n`;
+const registry = `${importLines}\nimport type { Subject, SubjectModule } from "./contracts";\n\nexport const subjectModules = {\n${recordLines}\n} satisfies Record<Subject, SubjectModule>;\nexport const subjects = Object.fromEntries(Object.entries(subjectModules).map(([id, module]) => [id, module.config])) as unknown as Record<Subject, SubjectModule["config"]>;\nexport const lessons = Object.values(subjectModules).map((module) => module.lesson);\n`;
 writeFileSync(path.join(modulesRoot, "registry.generated.ts"), registry, "utf8");
 writeFileSync(path.join(modulesRoot, "subjects.generated.ts"), `export const subjectIds = ${JSON.stringify(modules.map(({ id }) => id))} as const;\nexport type Subject = typeof subjectIds[number];\n`, "utf8");
 

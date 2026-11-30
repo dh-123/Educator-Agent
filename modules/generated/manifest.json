@@ -72,6 +72,11 @@
             "method": "POST",
             "path": "/derive",
             "legacy": "/api/mechanics/derive"
+          },
+          {
+            "method": "GET,POST",
+            "path": "/practice",
+            "legacy": "/api/mechanics/practice"
           }
         ]
       },

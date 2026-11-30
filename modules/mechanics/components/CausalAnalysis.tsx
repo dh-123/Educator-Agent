@@ -5,6 +5,12 @@ import type { CausalStep } from "../domain/types";
 import type { DerivationResult } from "../domain/derivation";
 
 const cache = new Map<string, DerivationResult>();
+export function PredictionAnalysis({ model, parameters, prediction }: {
+  model: string; parameters: Record<string, number>; prediction: number;
+}) {
+  const payload = JSON.stringify({ model, parameters, focus: "prediction", prediction });
+  return <Analysis key={payload} payload={payload} standard={[]} focused />;
+}
 export default function CausalAnalysis({ model, parameters, standard, prediction }: {
   model: string; parameters: Record<string, number>; standard: CausalStep[]; prediction?: number;
 }) {
@@ -53,6 +59,7 @@ function Analysis({ payload, standard, focused = false, stale = false, onResult 
     <p style={{ color: "#83829a", marginTop: 8 }}>仅点击时调用；相同参数复用结果。修改参数后需重新生成。</p>
     {error && <p role="alert">{error}</p>}
     {result && <section aria-label="AI 解题解析">
+      {focused && result.coachingQuestion && <p><strong>试着想一想：</strong>{result.coachingQuestion}</p>}
       <p><strong>解题思路：</strong>{result.overview}</p>
       <ol>{result.steps.map(s => <li key={s.step}><strong>{s.law}</strong>：{s.explanation}<br /><code>{s.formula}</code></li>)}</ol>
       <p><strong>易错点：</strong>{result.pitfall}</p>

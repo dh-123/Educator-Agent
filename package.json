@@ -17,7 +17,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:mechanics": "node --test tests/mechanics-simulation.test.mjs tests/mechanics-derivation.test.mjs"
+    "test:mechanics": "node --test tests/mechanics-simulation.test.mjs tests/mechanics-derivation.test.mjs tests/mechanics-practice.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

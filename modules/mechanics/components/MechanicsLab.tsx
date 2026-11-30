@@ -11,12 +11,15 @@ import { derivationRequestSchema } from "../domain/derivation";
 import ComparisonPlayer, { type ComparisonHandle } from "./ComparisonPlayer";
 import { pulleyMotion, springMotion } from "../simulation/analytic";
 import AnimatedScene, { type SceneHandle } from "./AnimatedScene";
-import { interpolateSnapshot } from "../simulation/presentation";
+import { inclineDiagram, interpolateSnapshot } from "../simulation/presentation";
 import { getPrediction } from "../domain/learning";
-import CausalAnalysis from "./CausalAnalysis";
+import CausalAnalysis, { PredictionAnalysis } from "./CausalAnalysis";
+import InclineGuidedComparison from "./InclineGuidedComparison";
+import { getInclineGuidance, isInclineMisconception, type InclineMisconception } from "../domain/incline-guidance";
 import ExperimentQuestion from "./ExperimentQuestion";
 import ParameterNumber from "./ParameterNumber";
 import ObservationExplanation from "./ObservationExplanation";
+import WrongPredictionMotion from "./WrongPredictionMotion";
 import type { Observation } from "../domain/observation";
 import { createSimulation, FIXED_STEP, type Simulation, type Snapshot } from "../simulation/engine";
 
@@ -154,10 +157,11 @@ const MODELS: Record<string, ModelDef> = {
 const ORDER = ["incline", "pulley", "collision", "spring"];
 
 export type { MechanicsRecord } from "../domain/experiment";
-export type MechanicsHandle = { pause: () => void };
-export default function MechanicsLab({ appearance = "standalone", active = true, onRecord, onLearningEvent, initialExperiment, controlRef, onContextChange }: {
+export type MechanicsHandle = { pause: () => void; openInclineGuidance: (misconception: InclineMisconception) => void };
+export default function MechanicsLab({ appearance = "standalone", active = true, onRecord, onLearningEvent, initialExperiment, controlRef, onContextChange, onTargetedPractice }: {
   appearance?: "standalone" | "studio"; active?: boolean; onRecord?: (record: MechanicsRecord) => void;
   onLearningEvent?: (event: LearningEventInput) => void;
+  onTargetedPractice?: (misconception: InclineMisconception) => void;
   initialExperiment?: ExperimentConditions; controlRef?: Ref<MechanicsHandle>; onContextChange?: (context: ExperimentContext) => void;
 }) {
   const restored = initialExperiment && derivationRequestSchema.safeParse({ model: initialExperiment.model, parameters: initialExperiment.parameters });
@@ -188,6 +192,7 @@ export default function MechanicsLab({ appearance = "standalone", active = true,
   const [notice, setNotice] = useState(initialExperiment ? "已恢复实验条件，请重新提交预测并释放。" : "");
   const [comparisons, setComparisons] = useState<{ model: string; slot: string; conditions: string; parameters: Values; time: string; stats: Stat[] }[]>([]);
   const comparisonRef = useRef<ComparisonHandle | null>(null);
+  const [guidedMisconception, setGuidedMisconception] = useState<InclineMisconception | null>(null);
   const comparisonSection = useRef<HTMLDivElement | null>(null);
   const drafts = useRef(new Map<string, { values: Values; chosen: number | null; submitted: boolean }>());
   const sandboxRef = useRef<SandboxHandle | null>(null);
@@ -211,8 +216,6 @@ export default function MechanicsLab({ appearance = "standalone", active = true,
     if (simulationRef.current) { const current = simulationRef.current.read(); setSnapshot(current); sceneRef.current?.publish(current, simulationRef.current.readTrail()); }
     else { setT(tRef.current); }
   }
-  useImperativeHandle(controlRef, () => ({ pause }));
-
   useEffect(() => {
     let raf = 0;
     let last = performance.now();
@@ -253,6 +256,7 @@ export default function MechanicsLab({ appearance = "standalone", active = true,
   }, []);
 
   function reset() {
+    setGuidedMisconception(null);
     setObservation(null);
     setObserved(false);
     stateRef.current.running = false;
@@ -275,7 +279,39 @@ export default function MechanicsLab({ appearance = "standalone", active = true,
     tRef.current = 0; setT(0); setRunning(false); setShowDerivation(false);
   }
 
+  useImperativeHandle(controlRef, () => ({
+    pause,
+    openInclineGuidance(misconception) {
+      pause();
+      switchModel("incline");
+      setGuidedMisconception(misconception);
+    },
+  }));
+
   const predict = getPrediction(modelId, evidence);
+  const wrongPrediction = submitted && chosen !== null && !!predict && !predict.options[chosen]?.correct;
+  const predictedMisconception = wrongPrediction && chosen !== null ? predict?.options[chosen]?.misconceptionId : undefined;
+  const inclineMisconception = isInclineMisconception(predictedMisconception) ? predictedMisconception : null;
+  const inclineRecommendation = inclineMisconception ? getInclineGuidance(inclineMisconception) : null;
+  const predictionRemedy = wrongPrediction && chosen !== null ? predict?.options[chosen]?.remedy : undefined;
+  const compactDiagramViewBox = wrongPrediction
+    ? modelId === "incline"
+      ? (() => {
+        const diagram = inclineDiagram(values.theta, evidence.answer.Gw, evidence.answer.N, evidence.answer.f);
+        const height = Number(diagram.viewBox.split(" ")[3]);
+        return `80 45 660 ${Math.max(300, height - 45)}`;
+      })()
+      : modelId === "pulley" ? "80 130 660 440"
+        : modelId === "collision" ? "45 175 800 280"
+          : "100 125 620 265"
+    : undefined;
+  const correctMotionAnalysis = modelId === "incline"
+    ? evidence.answer.sliding ? `静摩擦不足以平衡沿斜面向下的重力分力，合力沿斜面向下，因此滑块加速下滑（a = ${evidence.answer.a.toFixed(2)} m/s²）。` : "静摩擦力平衡沿斜面向下的重力分力，合力为零；从静止释放后滑块保持静止。"
+    : modelId === "pulley"
+      ? evidence.answer.moving ? "悬挂物向下加速，合力向下，所以 mB·g − T = mB·a > 0，张力小于悬挂物重力。" : "系统从静止释放后保持静止，悬挂物受力平衡，因此绳张力等于其重力。"
+      : modelId === "collision"
+        ? values.e === 1 ? "这是弹性碰撞，碰撞前后总动量和总动能均守恒；碰撞后小车分开运动。" : "这是完全非弹性碰撞，两车碰后粘在一起继续运动；总动量守恒，但部分动能转化为内能和形变能。"
+        : "振子经过平衡位置时，弹性势能为零，动能最大；继续运动时动能与弹性势能周期性转化，理想情况下总机械能保持不变。";
   const needPredict = learningMode === "guided" && !!predict && !submitted;
 
   function applyRemedy(preset?: Values) {
@@ -308,9 +344,23 @@ export default function MechanicsLab({ appearance = "standalone", active = true,
   const elapsed = snapshot?.time ?? t;
   const playLabel = running ? "⏸ 暂停" : state.done && canPlay ? "▶ 重播" : elapsed > 0 ? "▶ 继续" : "▶ 释放";
   const Scene = model.Scene;
+  function revealPrediction() {
+    if (revealed || !submitted || chosen === null || !predict) return;
+    const option = predict.options[chosen];
+    if (!option) return;
+    setRevealed(true);
+    onLearningEvent?.({
+      type: "prediction.revealed",
+      knowledgeId: `${modelId}.prediction`,
+      outcome: option.correct ? "correct" : "incorrect",
+      misconceptionId: option.correct ? undefined : option.misconceptionId ?? `${modelId}.option-${chosen}`,
+      misconceptionLabel: option.correct ? undefined : option.misconception,
+    });
+  }
   function showObservation() {
     pause();
     const measured = simulationRef.current?.read() ?? model.motion(tRef.current, evidence, values);
+    revealPrediction();
     setRevealed(true);
     setObservation({ data: { evidence, parameters: { ...values }, state: { ...measured }, time: measured.time ?? tRef.current }, revision: ++observationRevision.current });
   }
@@ -397,6 +447,18 @@ export default function MechanicsLab({ appearance = "standalone", active = true,
           background:linear-gradient(180deg,rgba(255,255,255,.9),transparent 22%); opacity:.7; }
         .mmlab-stage{ --diagram-offset:16px; flex:1 1 460px; min-width:0; padding:10px; position:sticky; top:var(--diagram-offset); display:flex; flex-direction:column; max-height:calc(100dvh - var(--diagram-offset) - 16px); }
         .mmlab-canvas{ position:relative; width:100%; height:clamp(300px,45vh,420px); min-height:240px; flex:0 1 auto; }
+        .mmlab-body-comparison{ display:grid; grid-template-columns:minmax(0,1fr); align-items:stretch; }
+        .mmlab-body-comparison>.mmlab-stage{ position:relative; top:auto; max-height:none; width:100%; }
+        .mmlab-body-comparison>.mmlab-panel{ width:100%; min-width:0; }
+        .mmlab-canvas-comparison{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; overflow:hidden; }
+        .mmlab-canvas-comparison>.mmlab-correct-motion,.mmlab-canvas-comparison>.mmlab-wrong-prediction-motion{ position:relative; width:100%; height:100%; min-width:0; min-height:0; box-sizing:border-box; }
+        .mmlab-correct-motion{ overflow:hidden; border-radius:10px; }
+        .mmlab-correct-motion>.mmlab-scene-layout{ width:100%; height:100%; }
+        .mmlab-scene-layout[data-compact="true"]{ gap:0; }
+        .mmlab-scene-layout[data-compact="true"] .mmlab-scene-viewport{ flex:1; min-height:0; }
+        .mmlab-motion-side-label{ position:absolute; z-index:2; top:8px; left:8px; max-width:calc(100% - 16px); padding:5px 8px; border:1px solid #dce8f5; border-radius:8px; background:rgba(255,255,255,.9); color:#365d88; font-size:11px; pointer-events:none; }
+        .mmlab-prediction-analysis{ flex:none; }
+        @media(max-width:640px){ .mmlab-canvas-comparison{ gap:5px; height:clamp(320px,55vh,460px); } .mmlab-motion-side-label{ top:5px; left:5px; font-size:9px; padding:4px 6px; } }
         .mmlab-transport{ padding:0 10px 10px; flex:none; }
         .mmlab-transport .mmlab-btns{ margin-top:8px; }
         .mmlab-scene-layout{ height:100%; display:flex; flex-direction:column; gap:8px; }
@@ -511,7 +573,7 @@ export default function MechanicsLab({ appearance = "standalone", active = true,
       {isSandbox ? (
         <div className="mmlab-card" style={{ padding: 18 }}><SandboxLab appearance={appearance} active={active} controlRef={sandboxRef} /></div>
       ) : (
-      <div className="mmlab-body">
+      <div className={`mmlab-body${wrongPrediction ? " mmlab-body-comparison" : ""}`}>
         <div className="mmlab-card mmlab-stage">
           <div className="mmlab-transport" aria-label="实验播放控制">
           <div className="mmlab-btns">
@@ -526,11 +588,29 @@ export default function MechanicsLab({ appearance = "standalone", active = true,
           </div>
           {needPredict && <button className="mmlab-link" onClick={() => { predictionRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); predictionRef.current?.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true }); }}>去完成预测 →</button>}
           </div>
-          <div className="mmlab-canvas">
-            <AnimatedScene ref={sceneRef} Scene={Scene} evidence={evidence} values={values} state={state} showForces={showForces} showReference={revealed} playing={running && active} elapsed={snapshot?.time ?? t} observed={observed} />
-
+          <div className={`mmlab-canvas${wrongPrediction ? " mmlab-canvas-comparison" : ""}`} aria-label={wrongPrediction ? "正确运动与错误预测动画对比" : undefined}>
+              {wrongPrediction && <div className="mmlab-correct-motion"><strong className="mmlab-motion-side-label">正确运动 · 当前物理模型</strong><AnimatedScene ref={sceneRef} Scene={Scene} evidence={evidence} values={values} state={state} showForces={showForces} showReference={revealed} diagramViewBox={compactDiagramViewBox} playing={running && active} elapsed={snapshot?.time ?? t} observed={observed} compact /></div>}
+              {!wrongPrediction && <AnimatedScene ref={sceneRef} Scene={Scene} evidence={evidence} values={values} state={state} showForces={showForces} showReference={revealed} playing={running && active} elapsed={snapshot?.time ?? t} observed={observed} />}
+              {wrongPrediction && predict && chosen !== null && <WrongPredictionMotion Scene={Scene} evidence={evidence} values={values} prompt={predict.question} selectedAnswer={predict.options[chosen]?.label ?? ""} diagramViewBox={compactDiagramViewBox} active={active}/>}
           </div>
           <div className="mmlab-stage-footer">
+            {wrongPrediction && <div className="mmlab-prediction-analysis"><strong>正确运动分析</strong><p>{correctMotionAnalysis}</p></div>}
+            {inclineMisconception && inclineRecommendation && <div className="mmlab-prediction-analysis" role="status">
+              <strong>下一步推荐 · {inclineRecommendation.title}</strong>
+              <p>{inclineRecommendation.hint}</p>
+              <button className="mmlab-btn" onClick={() => {
+                pause();
+                revealPrediction();
+                setGuidedMisconception(inclineMisconception);
+              }}>{inclineRecommendation.title}</button>
+            </div>}
+            {predictionRemedy && <div className="mmlab-prediction-analysis" role="status">
+              <strong>下一步推荐</strong>
+              <button className="mmlab-btn" onClick={() => {
+                revealPrediction();
+                applyRemedy(predictionRemedy.preset);
+              }}>{predictionRemedy.label}</button>
+            </div>}
             {state.done > 0 && canPlay && <div className="mmlab-end" role="status">{modelId === "spring" ? "已完成三个周期 · 可重播观察" : "到达测量边界 · 演示结束，末速度保留（并非撞停）"}</div>}
           <p style={{ fontSize: 11, color: "#83829a", marginBottom: 8 }}>受力箭头在同一画面中按统一比例显示；跨条件比较请以数值为准。</p>
           <div className="mmlab-legend">
@@ -582,18 +662,20 @@ export default function MechanicsLab({ appearance = "standalone", active = true,
               </div>
               {!submitted ? (
                 <button className="mmlab-btn primary" style={{ marginTop: 10 }} disabled={chosen === null} onClick={() => {
-                  pause(); reset(); setSubmitted(true); setObserved(false); setRevealed(false); setNotice("预测已记录，动画回到初态。请释放观察，再揭晓解析。");
+                  const wrong = !predict?.options[chosen!]?.correct;
+                  pause(); reset(); setSubmitted(true); setObserved(false); setRevealed(false); setNotice(wrong ? "已提交错误预测：左侧播放物理模型的正确运动，右侧展示该预测对应的运动示意。可观察后揭晓解析。" : "预测已记录。请释放观察，再揭晓解析。");
+                  if (wrong && model.canPlay(evidence, values)) setRunning(true);
+                  else if (wrong) setObserved(true);
                   onRecord?.({ name: model.title, mechanics: { model: modelId as ExperimentConditions["model"], parameters: { ...values }, prediction: chosen ?? undefined }, detail: `已提交预测 · ${predict?.options[chosen!]?.label}` });
                 }}>提交预测</button>
               ) : (
                 <div className="mmlab-predict-fb">
-                  {!revealed ? <div><p>预测已记录，先用实验检验你的判断。</p><button className="mmlab-btn" disabled={!observed} onClick={() => { pause(); setRevealed(true); const option = predict.options[chosen!]; onLearningEvent?.({ type: "prediction.revealed", knowledgeId: `${modelId}.prediction`, outcome: option?.correct ? "correct" : "incorrect", misconceptionId: option?.correct ? undefined : `${modelId}.option-${chosen}`, misconceptionLabel: option?.misconception }); }}>揭晓与解析</button>{!observed && <p>释放后暂停或完成一次实验，即可揭晓。</p>}</div> : predict.options[chosen!]?.correct
+                  {!revealed ? <div><p>预测已记录，先用实验检验你的判断。</p><button className="mmlab-btn" disabled={!observed} onClick={() => { pause(); revealPrediction(); }}>揭晓与解析</button>{!observed && <p>释放后暂停或完成一次实验，即可揭晓。</p>}</div> : predict.options[chosen!]?.correct
                     ? <div className="ok">✓ 预测与当前模型一致，可继续改变条件验证。</div>
                     : <div className="bad">✗ 这是常见误区：<b>{predict.options[chosen!]?.misconception}</b>
-                      {predict.options[chosen!]?.remedy && (
-                        <button className="mmlab-btn" style={{ marginTop: 8, width: "100%" }} onClick={() => applyRemedy(predict.options[chosen!]!.remedy!.preset)}>
-                          {predict.options[chosen!]!.remedy!.label}
-                        </button>)}
+                      {inclineMisconception && chosen !== null && <>
+                        <PredictionAnalysis model={modelId} parameters={values} prediction={chosen} />
+                      </>}
                     </div>}
                   <button className="mmlab-link" onClick={() => { reset(); setObserved(false); setRevealed(false); setSubmitted(false); setChosen(null); }}>重新预测</button>
                 </div>
@@ -674,12 +756,15 @@ export default function MechanicsLab({ appearance = "standalone", active = true,
 
 
           <div ref={derivationTarget} tabIndex={-1} aria-label="完整因果推导" className="mmlab-derivation-target" hidden={!showDerivation}>
-            <CausalAnalysis model={modelId} parameters={values} standard={evidence.causalChain} prediction={revealed ? chosen ?? undefined : undefined} />
+            <CausalAnalysis model={modelId} parameters={values} standard={evidence.causalChain} prediction={revealed && !inclineMisconception ? chosen ?? undefined : undefined} />
           </div>
         </div>
       </div>
       )}
       {!isSandbox && comparisonTrials.length === 2 && <div ref={comparisonSection} className="mmlab-comparison-anchor"><ComparisonPlayer key={JSON.stringify(comparisonTrials.map(trial => [trial.slot, trial.parameters]))} trials={comparisonTrials} active={active} onBeforePlay={pause} controlRef={comparisonRef}/></div>}
+      {guidedMisconception && <InclineGuidedComparison key={guidedMisconception} misconception={guidedMisconception} active={active} onBeforePlay={pause}
+        onObserved={() => onLearningEvent?.({ type: "comparison.observed", knowledgeId: "incline.prediction", outcome: "unscored", practiceTarget: guidedMisconception })}
+        onPractice={onTargetedPractice && (() => onTargetedPractice(guidedMisconception))} />}
     </div>
   );
 }

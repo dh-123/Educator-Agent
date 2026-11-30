@@ -1,6 +1,7 @@
 import type { MechanicsEvidence } from "./types";
+import { inclineMisconceptions } from "./incline-guidance";
 export type Remedy = { label: string; preset?: Record<string, number> };
-export type PredictOption = { label: string; correct?: boolean; misconception?: string; remedy?: Remedy };
+export type PredictOption = { label: string; correct?: boolean; misconception?: string; misconceptionId?: string; remedy?: Remedy };
 export type Prediction = { question: string; options: PredictOption[] };
 const predictions: Record<string, Prediction> = {
   incline: {
@@ -46,15 +47,15 @@ export function getPrediction(model: string, evidence: MechanicsEvidence): Predi
   if (model === "incline") return {
     question: "按当前倾角和摩擦条件，从静止释放滑块后，它会怎样运动？",
     options: evidence.answer.sliding ? [
-      { label: "保持静止", misconception: "当前沿斜面重力已超过最大静摩擦，不能保持静止。" },
-      { label: "沿斜面向上运动", misconception: "当前合力沿斜面向下。" },
+      { label: "保持静止", misconceptionId: inclineMisconceptions.threshold, misconception: "当前沿斜面重力已超过最大静摩擦，不能保持静止。" },
+      { label: "沿斜面向上运动", misconceptionId: inclineMisconceptions.force, misconception: "当前合力沿斜面向下。" },
       { label: "沿斜面加速下滑", correct: true },
-      { label: "沿斜面匀速下滑", misconception: "当前沿面合力不为零，速度会变化。" },
+      { label: "沿斜面匀速下滑", misconceptionId: inclineMisconceptions.force, misconception: "当前沿面合力不为零，速度会变化。" },
     ] : [
       { label: "保持静止", correct: true },
-      { label: "沿斜面向上运动", misconception: "静摩擦足以平衡沿面重力，不会自行向上运动。" },
-      { label: "沿斜面加速下滑", misconception: "从静止释放时需先判断最大静摩擦能否平衡沿面重力。" },
-      { label: "沿斜面匀速下滑", misconception: "没有初速度且沿面合力为零时保持静止。" },
+      { label: "沿斜面向上运动", misconceptionId: inclineMisconceptions.force, misconception: "静摩擦足以平衡沿面重力，不会自行向上运动。" },
+      { label: "沿斜面加速下滑", misconceptionId: inclineMisconceptions.threshold, misconception: "从静止释放时需先判断最大静摩擦能否平衡沿面重力。" },
+      { label: "沿斜面匀速下滑", misconceptionId: inclineMisconceptions.force, misconception: "没有初速度且沿面合力为零时保持静止。" },
     ],
   };
   if (model === "pulley") return {

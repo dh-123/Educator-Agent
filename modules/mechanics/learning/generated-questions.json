@@ -1,0 +1,489 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "prompt": "忽略摩擦，物体从静止释放在倾角30°的斜面上。取g=9.8 m/s²，沿斜面加速度是多少？",
+      "hint": "沿斜面重力分量为mg sinθ。",
+      "options": [
+        "0",
+        "4.9 m/s²",
+        "8.5 m/s²",
+        "9.8 m/s²"
+      ],
+      "answerIndex": 1,
+      "explanation": "a=g sin30°=9.8×0.5=4.9 m/s²。",
+      "misconceptionLabels": [
+        "误以为静止释放后合力为零",
+        null,
+        "混淆正弦余弦分量",
+        "未分解重力"
+      ],
+      "id": "ai-seed-incline-c1",
+      "knowledgeId": "incline.prediction",
+      "stage": "concept",
+      "misconceptionIds": [
+        "incline.zero-force",
+        null,
+        "incline.component",
+        "incline.decompose"
+      ],
+      "source": "ai",
+      "schemaVersion": 1,
+      "createdAt": 1795651200000
+    },
+    {
+      "prompt": "物块从静止放在30°斜面上，μk=0.20、μs=0.25，取g=9.8 m/s²。是否下滑？若下滑，加速度约为多少？",
+      "hint": "先判断sinθ是否大于μs cosθ，再用动摩擦计算加速度。",
+      "options": [
+        "静止",
+        "下滑，1.20 m/s²",
+        "下滑，3.20 m/s²",
+        "下滑，4.90 m/s²"
+      ],
+      "answerIndex": 2,
+      "explanation": "sin30°=0.5>μs cos30°≈0.217，物块下滑。a=9.8(0.5−0.2×0.866)≈3.20 m/s²。",
+      "misconceptionLabels": [
+        "静摩擦判据误用",
+        "摩擦力符号错误",
+        null,
+        "忽略动摩擦"
+      ],
+      "id": "ai-seed-incline-a1",
+      "knowledgeId": "incline.prediction",
+      "stage": "application",
+      "misconceptionIds": [
+        "incline.static-test",
+        "incline.friction-sign",
+        null,
+        "incline.ignore-friction"
+      ],
+      "source": "ai",
+      "schemaVersion": 1,
+      "createdAt": 1795651200000
+    },
+    {
+      "prompt": "滑块沿斜面向下运动，进入更粗糙区域后，摩擦力大于沿斜面向下的重力分力。刚进入后滑块如何运动？",
+      "hint": "判断加速度方向，并与当前速度方向比较。",
+      "options": [
+        "立即停止",
+        "立即反向上滑",
+        "继续下滑但减速",
+        "继续下滑且加速"
+      ],
+      "answerIndex": 2,
+      "explanation": "合力和加速度沿斜面向上，但速度仍向下，因此先继续下滑并减速，不会瞬间停止或反向。",
+      "misconceptionLabels": [
+        "认为速度瞬间归零",
+        "认为速度瞬间反向",
+        null,
+        "未比较合力方向"
+      ],
+      "id": "ai-seed-incline-t1",
+      "knowledgeId": "incline.prediction",
+      "stage": "transfer",
+      "misconceptionIds": [
+        "incline.instant-stop",
+        "incline.instant-reverse",
+        null,
+        "incline.net-force"
+      ],
+      "source": "ai",
+      "schemaVersion": 1,
+      "createdAt": 1795651200000
+    },
+    {
+      "prompt": "理想轻绳连接的悬挂物正在向下加速，绳张力T与重力mg的大小关系如何？",
+      "hint": "取向下为正，对悬挂物列牛顿第二定律。",
+      "options": [
+        "T=mg",
+        "T<mg",
+        "T>mg",
+        "无法比较"
+      ],
+      "answerIndex": 1,
+      "explanation": "mg−T=ma且a>0，因此T<mg。加速度向下说明合力向下，重力大于张力。",
+      "misconceptionLabels": [
+        "把平衡关系套用于加速运动",
+        null,
+        "混淆张力和加速度方向",
+        "忽视加速度方向"
+      ],
+      "id": "ai-seed-pulley-c1",
+      "knowledgeId": "pulley.prediction",
+      "stage": "concept",
+      "misconceptionIds": [
+        "pulley.tension-balance",
+        null,
+        "pulley.tension-direction",
+        "pulley.acceleration"
+      ],
+      "source": "ai",
+      "schemaVersion": 1,
+      "createdAt": 1795651200000
+    },
+    {
+      "prompt": "桌面物块A质量2kg，悬挂物B质量1kg，桌面动摩擦因数0.10，系统已运动且B向下。取g=9.8m/s²，加速度约为多少？",
+      "hint": "整体方程：a=(mB g−μmA g)/(mA+mB)。",
+      "options": [
+        "1.96m/s²",
+        "2.61m/s²",
+        "3.27m/s²",
+        "4.90m/s²"
+      ],
+      "answerIndex": 1,
+      "explanation": "a=9.8(1−0.1×2)/(2+1)=2.61m/s²。题目已说明运动中，使用动摩擦。",
+      "misconceptionLabels": [
+        "总质量计算错误",
+        null,
+        "摩擦方向错误",
+        "张力未正确消去"
+      ],
+      "id": "ai-seed-pulley-a1",
+      "knowledgeId": "pulley.prediction",
+      "stage": "application",
+      "misconceptionIds": [
+        "pulley.total-mass",
+        null,
+        "pulley.friction-direction",
+        "pulley.tension"
+      ],
+      "source": "ai",
+      "schemaVersion": 1,
+      "createdAt": 1795651200000
+    },
+    {
+      "prompt": "滑轮连接体仍在运动，悬挂物重力大于桌面摩擦力。逐渐增大桌面摩擦力，系统加速度如何变化？",
+      "hint": "沿绳方向合外力等于mB g−f。",
+      "options": [
+        "增大",
+        "减小但方向不变",
+        "不变",
+        "必定立刻反向"
+      ],
+      "answerIndex": 1,
+      "explanation": "a=(mB g−f)/(mA+mB)。摩擦增大使合力及加速度减小；题设仍有mB g>f，方向不变。",
+      "misconceptionLabels": [
+        "误把阻力当驱动力",
+        null,
+        "忽略合力改变",
+        "混淆加速度大小和方向"
+      ],
+      "id": "ai-seed-pulley-t1",
+      "knowledgeId": "pulley.prediction",
+      "stage": "transfer",
+      "misconceptionIds": [
+        "pulley.friction-effect",
+        null,
+        "pulley.net-force",
+        "pulley.acceleration-reversal"
+      ],
+      "source": "ai",
+      "schemaVersion": 1,
+      "createdAt": 1795651200000
+    },
+    {
+      "prompt": "两车发生完全非弹性碰撞并粘在一起，若系统外力冲量可忽略，哪项正确？",
+      "hint": "分别判断动量与动能的守恒条件。",
+      "options": [
+        "总动量守恒，动能通常减少",
+        "总动量和动能都守恒",
+        "动量不守恒，动能守恒",
+        "两者都增加"
+      ],
+      "answerIndex": 0,
+      "explanation": "外力冲量可忽略时系统总动量守恒；完全非弹性碰撞中部分动能转化为内能等，动能减少。",
+      "misconceptionLabels": [
+        null,
+        "混淆动量和动能守恒",
+        "动量守恒条件判断错误",
+        "认为碰撞凭空增加能量"
+      ],
+      "id": "ai-seed-collision-c1",
+      "knowledgeId": "collision.prediction",
+      "stage": "concept",
+      "misconceptionIds": [
+        null,
+        "collision.momentum-energy",
+        "collision.momentum-condition",
+        "collision.energy-increase"
+      ],
+      "source": "ai",
+      "schemaVersion": 1,
+      "createdAt": 1795651200000
+    },
+    {
+      "prompt": "两辆质量均为1kg的小车一维弹性碰撞。A以4m/s向右运动，B初始静止。碰后速度如何？",
+      "hint": "一维弹性碰撞中，等质量小车交换速度。",
+      "options": [
+        "A为4、B为0m/s",
+        "A为0、B为4m/s",
+        "两车均为2m/s",
+        "A为−4、B为4m/s"
+      ],
+      "answerIndex": 1,
+      "explanation": "等质量一维弹性碰撞且一车初始静止时交换速度，因此A停止，B以4m/s向右运动。",
+      "misconceptionLabels": [
+        "以为碰撞前速度不变",
+        null,
+        "套用完全非弹性碰撞结果",
+        "方向判断错误"
+      ],
+      "id": "ai-seed-collision-a1",
+      "knowledgeId": "collision.prediction",
+      "stage": "application",
+      "misconceptionIds": [
+        "collision.no-change",
+        null,
+        "collision.inelastic-result",
+        "collision.direction"
+      ],
+      "source": "ai",
+      "schemaVersion": 1,
+      "createdAt": 1795651200000
+    },
+    {
+      "prompt": "2kg小车以3m/s向右撞上静止的1kg小车，碰后两车粘在一起。忽略外力冲量，系统损失多少动能？",
+      "hint": "先用动量守恒求共同速度，再比较碰撞前后的动能。",
+      "options": [
+        "0J",
+        "3J",
+        "6J",
+        "9J"
+      ],
+      "answerIndex": 1,
+      "explanation": "共同速度v=2×3/3=2m/s。碰前动能9J，碰后动能6J，损失3J。",
+      "misconceptionLabels": [
+        "误认为动能守恒",
+        null,
+        "把碰后动能当作损失",
+        "把碰前全部动能当作损失"
+      ],
+      "id": "ai-seed-collision-t1",
+      "knowledgeId": "collision.prediction",
+      "stage": "transfer",
+      "misconceptionIds": [
+        "collision.kinetic-conserved",
+        null,
+        "collision.final-energy",
+        "collision.all-energy"
+      ],
+      "source": "ai",
+      "schemaVersion": 1,
+      "createdAt": 1795651200000
+    },
+    {
+      "prompt": "理想弹簧振子经过平衡位置时，弹性势能和动能分别如何？",
+      "hint": "平衡位置位移为零，速度大小最大。",
+      "options": [
+        "势能最大、动能为零",
+        "势能最小、动能最大",
+        "两者都最大",
+        "两者都为零"
+      ],
+      "answerIndex": 1,
+      "explanation": "以平衡位置为势能零点，x=0时弹性势能最小；速度最大，所以动能最大。",
+      "misconceptionLabels": [
+        "混淆平衡位置和端点",
+        null,
+        "认为两种能量同时最大",
+        "认为平衡位置没有能量"
+      ],
+      "id": "ai-seed-spring-c1",
+      "knowledgeId": "spring.prediction",
+      "stage": "concept",
+      "misconceptionIds": [
+        "spring.equilibrium-endpoint",
+        null,
+        "spring.energy-max",
+        "spring.zero-energy"
+      ],
+      "source": "ai",
+      "schemaVersion": 1,
+      "createdAt": 1795651200000
+    },
+    {
+      "prompt": "弹簧振子k=200N/m，质量m=0.50kg，振幅A=0.10m。通过平衡位置时速度大小是多少？",
+      "hint": "ω=√(k/m)，vmax=ωA。",
+      "options": [
+        "0.50m/s",
+        "1.00m/s",
+        "2.00m/s",
+        "4.00m/s"
+      ],
+      "answerIndex": 2,
+      "explanation": "ω=√(200/0.50)=20rad/s，因此vmax=ωA=20×0.10=2.00m/s。",
+      "misconceptionLabels": [
+        "频率计算错误",
+        "遗漏振幅因子",
+        null,
+        "把角频率当作速度"
+      ],
+      "id": "ai-seed-spring-a1",
+      "knowledgeId": "spring.prediction",
+      "stage": "application",
+      "misconceptionIds": [
+        "spring.frequency",
+        "spring.amplitude-factor",
+        null,
+        "spring.omega-speed"
+      ],
+      "source": "ai",
+      "schemaVersion": 1,
+      "createdAt": 1795651200000
+    },
+    {
+      "prompt": "理想弹簧振子振幅变为原来的2倍，质量与劲度系数不变。最大速度和总机械能分别怎样变化？",
+      "hint": "vmax正比于A；总能量E=½kA²。",
+      "options": [
+        "最大速度变2倍，能量变4倍",
+        "最大速度变4倍，能量变2倍",
+        "二者都变2倍",
+        "二者不变"
+      ],
+      "answerIndex": 0,
+      "explanation": "角频率不变，vmax=ωA故最大速度加倍；E=½kA²，振幅加倍使能量变为4倍。",
+      "misconceptionLabels": [
+        null,
+        "混淆一次与平方关系",
+        "误以为能量正比于振幅",
+        "忽略振幅对能量的影响"
+      ],
+      "id": "ai-seed-spring-t1",
+      "knowledgeId": "spring.prediction",
+      "stage": "transfer",
+      "misconceptionIds": [
+        null,
+        "spring.scaling-reverse",
+        "spring.energy-linear",
+        "spring.amplitude-independent"
+      ],
+      "source": "ai",
+      "schemaVersion": 1,
+      "createdAt": 1795651200000
+    },
+    {
+      "prompt": "箱子从静止放在斜坡上。沿斜坡向下的重力分量是 24 N，最大静摩擦力是 18 N，滑动摩擦力不超过最大静摩擦力。松手后，箱子会怎样？",
+      "hint": "比较维持静止所需的摩擦力与最大静摩擦力。",
+      "options": [
+        "加速下滑",
+        "保持静止",
+        "沿斜面向上滑",
+        "匀速下滑"
+      ],
+      "answerIndex": 0,
+      "explanation": "24 N 大于最大静摩擦力 18 N。静摩擦不足以使箱子保持平衡，箱子从静止开始下滑。",
+      "misconceptionLabels": [
+        null,
+        "未比较静摩擦上限",
+        "误判沿面合力方向",
+        "混淆静止与匀速运动"
+      ],
+      "id": "ai-incline.prediction-a4c6d0be-dbf2-4da2-8fb3-f9e7063a41ab",
+      "knowledgeId": "incline.prediction",
+      "stage": "concept",
+      "target": "incline.static-friction-threshold",
+      "misconceptionIds": [
+        null,
+        "incline.static-friction-threshold",
+        "incline.static-friction-threshold",
+        "incline.static-friction-threshold"
+      ],
+      "source": "ai",
+      "schemaVersion": 1,
+      "createdAt": 1795760411144
+    },
+    {
+      "prompt": "甲、乙两个滑块均沿斜面向下运动。甲的质量为 3 kg、沿斜面向下的合力为 7 N；乙的质量为 5 kg、沿斜面向下的合力为 13 N。谁的加速度更大？",
+      "hint": "分别计算两组的沿面合力与质量之比。",
+      "options": [
+        "甲更大",
+        "两者相同",
+        "乙更大",
+        "两者的加速度都为零"
+      ],
+      "answerIndex": 2,
+      "explanation": "由牛顿第二定律，甲的加速度为 7/3 m/s²，乙为 13/5 m/s²。乙更大，方向均沿斜面向下。",
+      "misconceptionLabels": [
+        "未分别比较合力与质量的比值",
+        "未核算两个比值是否相等",
+        null,
+        "忽略了沿面非零合力"
+      ],
+      "id": "ai-incline.prediction-89e7e91a-a1c7-40c5-a732-957af007462a",
+      "knowledgeId": "incline.prediction",
+      "stage": "concept",
+      "target": "incline.force-motion-direction",
+      "misconceptionIds": [
+        "incline.force-motion-direction",
+        "incline.force-motion-direction",
+        null,
+        "incline.force-motion-direction"
+      ],
+      "source": "ai",
+      "schemaVersion": 1,
+      "createdAt": 1795765447229
+    },
+    {
+      "prompt": "甲、乙两个滑块均沿斜面向下运动。甲的质量为 2 kg、沿斜面向下的合力为 6 N；乙的质量为 4 kg、沿斜面向下的合力为 15 N。谁的加速度更大？",
+      "hint": "分别计算两组的沿面合力与质量之比。",
+      "options": [
+        "甲更大",
+        "两者相同",
+        "乙更大",
+        "两者的加速度都为零"
+      ],
+      "answerIndex": 2,
+      "explanation": "由牛顿第二定律，甲的加速度为 6/2 m/s²，乙为 15/4 m/s²。乙更大，方向均沿斜面向下。",
+      "misconceptionLabels": [
+        "未分别比较合力与质量的比值",
+        "未核算两个比值是否相等",
+        null,
+        "忽略了沿面非零合力"
+      ],
+      "id": "ai-incline.prediction-1c62cb6b-1a67-404f-91f6-53289a2b56f7",
+      "knowledgeId": "incline.prediction",
+      "stage": "concept",
+      "target": "incline.force-motion-direction",
+      "misconceptionIds": [
+        "incline.force-motion-direction",
+        "incline.force-motion-direction",
+        null,
+        "incline.force-motion-direction"
+      ],
+      "source": "ai",
+      "schemaVersion": 1,
+      "createdAt": 1795765484375
+    },
+    {
+      "prompt": "甲、乙两个滑块均沿斜面向下运动。甲的质量为 1 kg、沿斜面向下的合力为 9 N；乙的质量为 4 kg、沿斜面向下的合力为 20 N。谁的加速度更大？",
+      "hint": "分别计算两组的沿面合力与质量之比。",
+      "options": [
+        "甲更大",
+        "两者相同",
+        "乙更大",
+        "两者的加速度都为零"
+      ],
+      "answerIndex": 0,
+      "explanation": "由牛顿第二定律，甲的加速度为 9/1 m/s²，乙为 20/4 m/s²。甲更大，方向均沿斜面向下。",
+      "misconceptionLabels": [
+        null,
+        "未核算两个比值是否相等",
+        "仅凭质量或合力大小判断",
+        "忽略了沿面非零合力"
+      ],
+      "id": "ai-incline.prediction-985fbcd8-52d8-40dc-836f-4139f68f0bf8",
+      "knowledgeId": "incline.prediction",
+      "stage": "concept",
+      "target": "incline.force-motion-direction",
+      "misconceptionIds": [
+        null,
+        "incline.force-motion-direction",
+        "incline.force-motion-direction",
+        "incline.force-motion-direction"
+      ],
+      "source": "ai",
+      "schemaVersion": 1,
+      "createdAt": 1795766974948
+    }
+  ]
+}

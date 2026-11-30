@@ -8,5 +8,5 @@ export const subjectModules = {
   "electricity": module1,
   "mechanics": module2,
 } satisfies Record<Subject, SubjectModule>;
-export const subjects = Object.fromEntries(Object.entries(subjectModules).map(([id, module]) => [id, module.config])) as Record<Subject, SubjectModule["config"]>;
+export const subjects = Object.fromEntries(Object.entries(subjectModules).map(([id, module]) => [id, module.config])) as unknown as Record<Subject, SubjectModule["config"]>;
 export const lessons = Object.values(subjectModules).map((module) => module.lesson);

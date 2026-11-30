@@ -2,13 +2,27 @@ import type { Ref } from "react";
 export type ModuleId = "mechanics" | "electricity" | "chemistry";
 export type ModuleSnapshot = { module: ModuleId; schemaVersion: 1; experimentId: string; state: Record<string, unknown> };
 export type LearningOutcome = "correct" | "partial" | "incorrect" | "unscored";
+export type LearningPracticeStage = "concept" | "application" | "transfer";
+export type LearningQuestionSnapshot = { prompt: string; options: string[]; correctAnswerIndex: number };
 export type LearningEventInput = {
-  type: "answer.submitted" | "prediction.revealed";
+  type: "answer.submitted" | "prediction.revealed" | "comparison.observed";
   knowledgeId: string;
   outcome: LearningOutcome;
   misconceptionId?: string;
   misconceptionLabel?: string;
   usedHint?: boolean;
+  /** Optional learning-practice metadata; existing module events may omit it. */
+  questionId?: string;
+  questionSlotId?: string;
+  practiceStage?: LearningPracticeStage;
+  practiceTarget?: string;
+  practiceRound?: number;
+  practiceRunId?: string;
+  answerIndex?: number;
+  questionSnapshot?: LearningQuestionSnapshot;
+  questionDifficulty?: LearningPracticeStage;
+  questionSource?: "curated" | "ai";
+  responseTimeMs?: number;
 };
 export type LearningEvent = LearningEventInput & {
   id: string;

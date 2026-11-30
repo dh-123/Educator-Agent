@@ -102,7 +102,7 @@ export function InclineScene({ evidence, state, showForces, diagramViewBox, forc
   </DiagramSVG>;
 }
 
-export function PulleyScene({ evidence, state, showForces, forceScale }: SceneProps) {
+export function PulleyScene({ evidence, state, showForces, forceScale, diagramViewBox }: SceneProps) {
   const { T, f, N, GA, GB } = evidence.answer;
   const along = state.along, ax = 200 + along, ay = 274, bx = 562, by = 340 + along;
   const scale = forceScale ?? fitVectorScale([0, 138].flatMap(a => [
@@ -110,7 +110,7 @@ export function PulleyScene({ evidence, state, showForces, forceScale }: ScenePr
     { x: 200 + a, y: ay, dx: 0, dy: -N }, { x: 200 + a, y: ay, dx: 0, dy: GA },
     { x: bx, y: 340 + a, dx: 0, dy: -T }, { x: bx, y: 340 + a, dx: 0, dy: GB },
   ]), 105 / Math.max(T, f, N, GA, GB, 1e-8), { left: 70, top: 145, right: 730, bottom: 540 });
-  return <DiagramSVG viewBox="70 130 680 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="滑轮连接体受力图，A 在桌面，B 悬挂">
+  return <DiagramSVG viewBox={diagramViewBox ?? "70 130 680 440"} preserveAspectRatio="xMidYMid meet" role="img" aria-label="滑轮连接体受力图，A 在桌面，B 悬挂">
     <line x1="90" y1="500" x2="730" y2="500" stroke="#b7bbc6" strokeWidth="1.5"/>
     <rect x="120" y="300" width="420" height="16" rx="5" fill="#daddeb"/>
     <path d="M156 316V500M506 316V500" stroke="#daddeb" strokeWidth="12"/>
@@ -132,7 +132,7 @@ export function PulleyScene({ evidence, state, showForces, forceScale }: ScenePr
   </DiagramSVG>;
 }
 
-export function CollisionScene({ evidence, state, showForces, showReference = true }: SceneProps) {
+export function CollisionScene({ evidence, state, showForces, showReference = true, diagramViewBox }: SceneProps) {
   const { x1, x2, v1, v2 } = state;
   const velocityScale = 12; // Fixed throughout every run: approaching a boundary never shortens velocity arrows.
   const cart = (x: number, initial: number, label: string, fill: string) => <g transform={`translate(${x} 318)`}>
@@ -140,7 +140,7 @@ export function CollisionScene({ evidence, state, showForces, showReference = tr
     {[-26, 26].map(offset => <g key={offset} transform={`translate(${offset} 22) rotate(${(x - initial) / 10 * 180 / Math.PI})`}><circle r="10" fill="#818bad"/><path d="M-7 0H7M0-7V7" stroke="#f0edf8" strokeWidth="1.5"/></g>)}
     <text x="0" y="5" textAnchor="middle" fill={C.ink} fontSize="15" fontWeight="600">{label}</text>
   </g>;
-  return <DiagramSVG viewBox="0 175 900 280" preserveAspectRatio="xMidYMid meet" role="img" aria-label="小车碰撞，速度箭头使用固定比例">
+  return <DiagramSVG viewBox={diagramViewBox ?? "0 175 900 280"} preserveAspectRatio="xMidYMid meet" role="img" aria-label="小车碰撞，速度箭头使用固定比例">
     <line data-track="collision" x1="20" y1="350" x2="880" y2="350" stroke="#b7bbc6" strokeWidth="1.5"/>
     {[65, 740].map(x => <g key={x}><line data-measurement="end" x1={x} y1="285" x2={x} y2="365" stroke="#949ba6" strokeDasharray="4 4"/><text className="mmlab-scene-label" x={x} y="390" fontSize="13" textAnchor="middle" fill="#515866">测量边界</text></g>)}
     {cart(x1, 180, "m₁", "#b8abe6")}{cart(x2, 520, "m₂", "#d0c6f0")}
@@ -152,13 +152,13 @@ export function CollisionScene({ evidence, state, showForces, showReference = tr
   </DiagramSVG>;
 }
 
-export function SpringScene({ evidence, state, showForces, forceScale }: SceneProps) {
+export function SpringScene({ evidence, state, showForces, forceScale, diagramViewBox }: SceneProps) {
   const wall = 150, y = 280, equilibrium = 480, x = equilibrium + state.blockX;
   const end = x - 22, segment = (end - wall - 10) / 12;
   let path = `M${wall + 10} ${y}`;
   for (let i = 0; i < 12; i++) path += `L${wall + 10 + segment * (i + 0.5)} ${y + (i % 2 ? -20 : 20)} L${wall + 10 + segment * (i + 1)} ${y}`;
   const springForceScale = forceScale ?? 90 / (evidence.answer.k * evidence.answer.amplitude);
-  return <DiagramSVG viewBox="80 105 660 295" preserveAspectRatio="xMidYMid meet" role="img" aria-label="弹簧振子，回复力指向平衡位置">
+  return <DiagramSVG viewBox={diagramViewBox ?? "80 105 660 295"} preserveAspectRatio="xMidYMid meet" role="img" aria-label="弹簧振子，回复力指向平衡位置">
     <line data-track="spring" x1="110" y1="302" x2="710" y2="302" stroke="#b7bbc6" strokeWidth="1.5"/>
     <rect x={wall - 14} y="195" width="14" height="125" rx="4" fill="#cfd6e6"/>
     <line x1={equilibrium} y1="160" x2={equilibrium} y2="310" stroke="#8d82c5" strokeDasharray="5 5"/>

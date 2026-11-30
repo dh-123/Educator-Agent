@@ -14,8 +14,9 @@ const scenes = { incline: InclineScene, pulley: PulleyScene, collision: Collisio
 const parameterNames: Record<string,string> = { theta:"倾角 θ",mass:"质量 m",mu:"动摩擦 μ",muStatic:"静摩擦 μs",mA:"质量 A",mB:"质量 B",m1:"质量 m₁",m2:"质量 m₂",v0:"初速度",e:"恢复系数",k:"劲度系数",amplitude:"振幅" };
 const units: Record<string,string> = { theta:"°",mass:" kg",mA:" kg",mB:" kg",m1:" kg",m2:" kg",v0:" m/s",k:" N/m",amplitude:" m" };
 
-export default function ComparisonPlayer({ trials, active, onBeforePlay, controlRef }: {
+export default function ComparisonPlayer({ trials, active, onBeforePlay, controlRef, onObserved }: {
   trials: ComparisonTrial[]; active: boolean; onBeforePlay: () => void; controlRef: Ref<ComparisonHandle>;
+  onObserved?: () => void;
 }) {
   // Parent keys this component by model + saved parameters. Equivalent saves must not
   // silently destroy a paused runner while leaving its last frame on screen.
@@ -102,6 +103,7 @@ export default function ComparisonPlayer({ trials, active, onBeforePlay, control
     </div>
     <div className="mmlab-comparison-differences"><strong>{differing.length === 0 ? "两组条件相同，可修改一个参数后重新保存 B" : `差异条件：${differing.map(key => parameterNames[key] ?? key).join("、")}`}</strong><p>{differing.length > 1 ? "当前改变了多个条件，无法把结果差异单独归因于其中一项。建议一次只改变一个条件；静、动摩擦联动时也请一并核对。" : "建议一次只改变一个条件，其余条件保持一致。"}</p></div>
     {summary && <div className="mmlab-comparison-summary" role="status"><strong>对比发现</strong><p>{summary}</p>{differing.length > 1 && <p>以上描述整体结果；本次存在多个变量差异。</p>}</div>}
+    {onObserved && frame.time >= 0.25 && <button className="mmlab-btn" onClick={() => { pause(); onObserved(); }}>完成观察，检查理解</button>}
     {kind === "incline" && <p className="mmlab-comparison-explanation">两组从静止释放，沿面距离均为 {COMPARISON_DISTANCE.toFixed(3)} m，按滑块前缘到达坡脚计时。加速度 a = 合力 ÷ 质量；受力不同，不一定意味着加速度不同。</p>}
     {kind === "incline" && !allStatic && Math.abs(trials[0].evidence.answer.a - trials[1].evidence.answer.a) < 1e-8 && <p className="mmlab-comparison-explanation">当前两组加速度相同，因此应同时到达底端；不会为了视觉差异人为调整速度。</p>}
     <div className="mmlab-comparison-grid">{trials.map((trial, i) => {
